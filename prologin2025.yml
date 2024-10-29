@@ -1,0 +1,240 @@
+```yaml
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2025 Association Prologin <association@prologin.org>
+
+name: prologin2024
+rules_type: turnbased
+player_count: 2
+
+constant:
+  -
+    cst_name: NBR_MAX_NOEUDS
+    cst_val: 1000
+    cst_comment: "Nombre maximal de nœuds"
+  -
+    cst_name: NBR_MIN_NOEUDS
+    cst_val: 3
+    cst_comment: "Nombre minimal de nœuds"
+  -
+    cst_name: Y_MAX
+    cst_val: 1000000000
+    cst_comment: "Ordonnée maximale d'un nœud"
+  -
+    cst_name: Y_MIN
+    cst_val: -1000000000
+    cst_comment: "Ordonnée minimale d'un nœud"
+  -
+    cst_name: X_MAX
+    cst_val: 1000000000
+    cst_comment: "Abscisse maximale d'un nœud"
+  -
+    cst_name: X_MIN
+    cst_val: -1000000000
+    cst_comment: "Abscisse minimale d'un nœud"
+  -
+    cst_name: GAINS_MAX
+    cst_val: 100
+    cst_comment: "Gains maximum d'un nœud"
+  -
+    cst_name: GAINS_MIN
+    cst_val: -100
+    cst_comment: "Gains minimum d'un nœud"
+  -
+    cst_name: NBR_COULEUR_MAX
+    cst_val: 10
+    cst_comment: "Nombre maximum de couleurs"
+  -
+    cst_name: NBR_COULEUR_MIN
+    cst_val: 1
+    cst_comment: "Nombre minimum de couleurs"
+  -
+    cst_name: MALUS
+    cst_val: -1
+    cst_comment: "Malus appliqué lorsqu'un tour est sauté"
+
+    
+
+
+enum:
+  -
+    enum_name: erreur
+    enum_summary: "Erreurs possibles après avoir effectué une action"
+    enum_field:
+      - [ok, "L'action a été effectuée avec succès"]
+      - [deja_capture, "Vous avez déjà capturé pendant ce tour"]
+      - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer"]
+  -
+    enum_name: appartenance
+    enum_summary: "Appartenance d'une arrête"
+    enum_field:
+      - [personne, "N'appartient à aucun joueur"]
+      - [inexistant, "N'existe plus"]
+      - [joueur_1, "Appartient au joueur 1"]
+      - [joueur_2, "Appartient au joueur 2"]
+  -
+    enum_name: stylo_debug
+    enum_summary: "Type de stylo de debug"
+    enum_field:
+      - [pas_de_stylo, "Aucun stylo, enlève le stylo présent"]
+      - [stylo_bleu, "Stylo bleu"]
+      - [stylo_jaune, "Stylo jaune"]
+      - [stylo_rouge, "Stylo rouge"]
+      - [stylo_vert, "Stylo vert"]
+
+
+struct:
+  -
+    str_name: noeud
+    str_summary: "Information d'un noeud"
+    str_tuple: no
+    str_field:
+      - [id, int, "Identifiant du nœud"]
+      - [x, int, "Abscisse du nœud"]
+      - [y, int, "Ordonnée du nœud"]
+      - [couleur, int, "Couleur du nœud"]
+  -
+    str_name: arete
+    str_summary: "Information d'une arête"
+    str_tuple: no
+    str_field:
+      - [id, int, "Identifiant de l'arête"]
+      - [bout_0, int, "Identifiant du bout 0 de l'arête"]
+      - [bout_1, int, "Identifiant du bout 1 de l'arête"]
+      - [couleur, int, "Couleur de l'arête"]
+  -
+    str_name: carte
+    str_summary: "Information de la darte"
+    str_tuple: no
+    str_field:
+      - [noeuds, noeud array, "Liste des nœuds actifs"]
+      - [aretes, arete array, "Liste des arêtes actives"]
+  -
+    str_name: couleurs
+    str_summary: "Couleurs à jouer"
+    str_tuple: yes
+    str_field:
+      - [couleur_1, int, "Couleur 1"]
+      - [couleur_2, int, "Couleur 2"]
+  -
+    str_name: tour_adverse
+    str_summary: "Information quand au tour du joueur adverse"
+    str_tuple: no
+    str_field:
+      - [aretes, arete array, "Liste des arêtes capturées par l'adversaire"]
+      - [noeuds_fusionnes, int array, "Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse"] # On récupère les "nouveaux" noeuds en appelant info_noeud sur un noeud suxpprimé
+      - [aretes_fusionnees, int array, "Liste des indentifiants dess arêtes à mettre à jour suite à la fusion lors du tour adverse"] # On récupère les arêtes maj/supprimées en appelant info_arete
+
+
+function:
+# Actions
+  -
+    fct_name: capturer_arete
+    fct_summary: "Capture d'une arête"
+    fct_ret_type: erreur
+    fct_action: yes
+    fct_arg:
+      - [arete, int, "Identifiant de l'arête à capturer"]
+
+
+# Fonctions de requête de l'état du jeu
+  -
+    fct_name: info_noeud
+    fct_summary: "Renvoie les informations concernant un nœud."
+    fct_ret_type: noeud # Si l'ID diffère c'est le représentant d'un noeud supprimé
+    fct_arg:
+      - [id, int, "Identifiant du nœud"]
+  -
+    fct_name: info_arete
+    fct_summary: "Renvoie les informations concernant une arête."
+    # Si l'ID diffère, envoie le représentant par fusion
+    # ID = -1 pour arête supprimée
+    fct_ret_type: arete
+    fct_arg:
+      - [id, int, "Identifiant de l'arête"]
+  -
+    fct_name: info_carte
+    fct_summary: "Renvoie la liste des arêtes."
+    fct_ret_type: carte
+    fct_arg: []
+  -
+    fct_name: info_couleur_a_jouer
+    fct_summary: "Renvoie les deux couleurs à jouer."
+    fct_ret_type: couleurs
+    fct_arg: []
+  -
+    fct_name: info_tour_adverse
+    fct_summary: "Renvoie les précédents tours de l'adverse."
+    fct_ret_type: tour_adverse
+    fct_arg: []
+  -
+    fct_name: score
+    fct_summary: Renvoie le score d'un joueur.
+                 Renvoie -1 si le joueur est invalide.
+    fct_ret_type: int
+    fct_arg:
+      - [joueur, int, "Identifiant du joueur"]
+
+
+
+  
+# Debug
+  -
+    fct_name: debug_poser_stylo
+    fct_summary: Pose un stylo de debug sur la case indiquée
+    fct_ret_type: erreur
+    fct_action: yes
+    fct_arg:
+      - [pos, position, "Case où poser le stylo"]
+      - [stylo, stylo_debug, "Type du stylo"]
+
+  
+# Historique
+  -
+
+# Utilitaire
+  -
+    fct_name: constante_k
+    fct_summary: "Renvoie un nombre pseudo aléatoire."
+    fct_ret_type: int
+    fct_arg: []
+
+# Autres
+  -
+    fct_name: moi
+    fct_summary: "Renvoie votre numéro de joueur.""
+    fct_ret_type: int
+    fct_arg: []
+  -
+    fct_name: adversaire
+    fct_summary: "Renvoie le numéro du joueur adverse.""
+    fct_ret_type: int
+    fct_arg: []
+  -
+    fct_name: annuler
+    fct_summary: Annule la dernière action.
+                 Renvoie faux quand il n'y a pas d'action à annuler ce tour-ci.
+    fct_ret_type: bool
+    fct_arg: []
+  -
+    fct_name: tour_actuel
+    fct_summary: Retourne le numéro du tour actuel.
+    fct_ret_type: int
+    fct_arg: []
+
+user_function:
+  -
+    fct_name: partie_init
+    fct_summary: Fonction appelée au début de la partie.
+    fct_ret_type: void
+    fct_arg: []
+  -
+    fct_name: jouer_tour
+    fct_summary: Fonction appelée à chaque tour.
+    fct_ret_type: void
+    fct_arg: []
+  -
+    fct_name: partie_fin
+    fct_summary: Fonction appelée à la fin de la partie.
+    fct_ret_type: void
+    fct_arg: []
+```
