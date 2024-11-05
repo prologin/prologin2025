@@ -1,8 +1,7 @@
-```yaml
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2025 Association Prologin <association@prologin.org>
 
-name: prologin2024
+name: prologin2025
 rules_type: turnbased
 player_count: 2
 
@@ -84,23 +83,29 @@ enum:
 
 struct:
   -
+    str_name: position
+    str_summary: Position dans la carte, donnée par deux coordonnées
+    str_tuple: yes
+    str_field:
+      - [x, int, "Abscisse"]
+      - [y, int, "Ordonnée"]
+  -
     str_name: noeud
     str_summary: "Information d'un noeud"
     str_tuple: no
     str_field:
-      - [id, int, "Identifiant du nœud"]
-      - [x, int, "Abscisse du nœud"]
-      - [y, int, "Ordonnée du nœud"]
-      - [couleur, int, "Couleur du nœud"]
+      - [id_noeud, int, "Identifiant du nœud"]
+      - [pos, position, "Position du nœud"]
+      - [couleur_noeud, int, "Couleur du nœud"]
   -
     str_name: arete
     str_summary: "Information d'une arête"
     str_tuple: no
     str_field:
-      - [id, int, "Identifiant de l'arête"]
+      - [id_arete, int, "Identifiant de l'arête"]
       - [bout_0, int, "Identifiant du bout 0 de l'arête"]
       - [bout_1, int, "Identifiant du bout 1 de l'arête"]
-      - [couleur, int, "Couleur de l'arête"]
+      - [couleur_arete, int, "Couleur de l'arête"]
   -
     str_name: carte
     str_summary: "Information de la darte"
@@ -113,14 +118,14 @@ struct:
     str_summary: "Couleurs à jouer"
     str_tuple: yes
     str_field:
+      - [couleur_0, int, "Couleur 0"]
       - [couleur_1, int, "Couleur 1"]
-      - [couleur_2, int, "Couleur 2"]
   -
     str_name: tour_adverse
     str_summary: "Information quand au tour du joueur adverse"
     str_tuple: no
     str_field:
-      - [aretes, arete array, "Liste des arêtes capturées par l'adversaire"]
+      - [aretes_capturees, arete array, "Liste des arêtes capturées par l'adversaire"]
       - [noeuds_fusionnes, int array, "Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse"] # On récupère les "nouveaux" noeuds en appelant info_noeud sur un noeud suxpprimé
       - [aretes_fusionnees, int array, "Liste des indentifiants dess arêtes à mettre à jour suite à la fusion lors du tour adverse"] # On récupère les arêtes maj/supprimées en appelant info_arete
 
@@ -133,7 +138,7 @@ function:
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
-      - [arete, int, "Identifiant de l'arête à capturer"]
+      - [id, int, "Identifiant de l'arête à capturer"]
 
 
 # Fonctions de requête de l'état du jeu
@@ -173,9 +178,6 @@ function:
     fct_ret_type: int
     fct_arg:
       - [joueur, int, "Identifiant du joueur"]
-
-
-
   
 # Debug
   -
@@ -185,11 +187,10 @@ function:
     fct_action: yes
     fct_arg:
       - [pos, position, "Case où poser le stylo"]
-      - [stylo, stylo_debug, "Type du stylo"]
+      - [stylo, stylo_debug, "Type du stylo"]  
 
-  
 # Historique
-  -
+
 
 # Utilitaire
   -
@@ -201,12 +202,12 @@ function:
 # Autres
   -
     fct_name: moi
-    fct_summary: "Renvoie votre numéro de joueur.""
+    fct_summary: "Renvoie votre numéro de joueur."
     fct_ret_type: int
     fct_arg: []
   -
     fct_name: adversaire
-    fct_summary: "Renvoie le numéro du joueur adverse.""
+    fct_summary: "Renvoie le numéro du joueur adverse."
     fct_ret_type: int
     fct_arg: []
   -
@@ -237,4 +238,4 @@ user_function:
     fct_summary: Fonction appelée à la fin de la partie.
     fct_ret_type: void
     fct_arg: []
-```
+
