@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (c) 2012-2020 Association Prologin <association@prologin.org>
+
+#pragma once
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include <rules/api.hh>
+#include <rules/player.hh>
+
+#include "actions.hh"
+#include "constant.hh"
+#include "game_state.hh"
+
+/**
+ * The methods of this class are exported through 'interface.cc'
+ * to be called by the clients
+ */
+class Api final : public rules::Api<GameState, error>
+{
+public:
+    Api(std::unique_ptr<GameState> game_state,
+        std::shared_ptr<rules::Player> player);
+    ~Api() {}
+
+    /// Capture d'une arête
+    ApiActionFunc<ActionCapturerArete> capturer_arete{this};
+
+    /// Renvoie les informations concernant un nœud.
+    noeud info_noeud(int id);
+
+    /// Renvoie les informations concernant une arête.
+    arete info_arete(int id);
+
+    /// Renvoie la liste des arêtes.
+    carte info_carte();
+
+    /// Renvoie les deux couleurs à jouer.
+    couleurs info_couleur_a_jouer();
+
+    /// Renvoie les précédents tours de l'adverse.
+    tour_adverse info_tour_adverse();
+
+    /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
+    int score(int joueur);
+
+    /// Pose un stylo de debug sur la case indiquée
+    ApiActionFunc<ActionDebugPoserStylo> debug_poser_stylo{this};
+
+    /// Renvoie un nombre pseudo aléatoire.
+    int constante_k();
+
+    /// Renvoie votre numéro de joueur.
+    int moi();
+
+    /// Renvoie le numéro du joueur adverse.
+    int adversaire();
+
+    /// Annule la dernière action. Renvoie faux quand il n'y a pas d'action à
+    /// annuler ce tour-ci.
+    bool annuler();
+
+    /// Retourne le numéro du tour actuel.
+    int tour_actuel();
+
+    /// Affiche le contenu d'une valeur de type erreur
+    void afficher_erreur(erreur v);
+
+    /// Affiche le contenu d'une valeur de type appartenance
+    void afficher_appartenance(appartenance v);
+
+    /// Affiche le contenu d'une valeur de type stylo_debug
+    void afficher_stylo_debug(stylo_debug v);
+
+    /// Affiche le contenu d'une valeur de type position
+    void afficher_position(position v);
+
+    /// Affiche le contenu d'une valeur de type noeud
+    void afficher_noeud(noeud v);
+
+    /// Affiche le contenu d'une valeur de type arete
+    void afficher_arete(arete v);
+
+    /// Affiche le contenu d'une valeur de type carte
+    void afficher_carte(carte v);
+
+    /// Affiche le contenu d'une valeur de type couleurs
+    void afficher_couleurs(couleurs v);
+
+    /// Affiche le contenu d'une valeur de type tour_adverse
+    void afficher_tour_adverse(tour_adverse v);
+
+};
