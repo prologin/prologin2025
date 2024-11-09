@@ -19,7 +19,7 @@ Couleur ID_1 ID_2
 ## Dump
 - ``Joueur`` est le joueur qui a joué durant ce tour.
 - ``Joueur`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
-- ``Hisorique_contraction`` peut être vide.
+- ``Historique_contraction`` peut être vide.
 - ``Patoune`` est un entier entre 0 et 3 inclus.
 ```toml
 [Tour 1]
@@ -39,7 +39,7 @@ Debug = """
 X Y Patoune
 ...
 """
-Hisorique_contraction = """
+Historique_contraction = """
 Represantant ID_1 ID_2 ...
 ...
 """
