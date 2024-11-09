@@ -1,0 +1,52 @@
+# Format carte et dump
+- La ligne ``i`` des noeud et des arêtes correspond à l'id ``i-1``.
+- ``Couleur`` est un entier positif commençant à 0.
+- ``X`` et ``Y`` sont des entiers relatifs.
+- ``Gain`` est un entier relatif.
+
+## Carte
+```toml
+[Carte]
+Noeuds = """
+Couleur X Y Gain
+...
+"""
+Aretes = """
+Couleur ID_1 ID_2
+...
+"""
+```
+## Dump
+- ``Joueur`` est le joueur qui a joué durant ce tour.
+- ``Joueur`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
+- ``Hisorique_contraction`` peut être vide.
+- ``Patoune`` est un entier entre 0 et 3 inclus.
+```toml
+[Tour 1]
+Noeuds = """
+Couleur X Y Gain Représentant
+...
+"""
+Aretes = """
+Couleur ID_1 ID_2 Joueur
+...
+"""
+Joueur = int
+Score_J1 = int
+Score_J2 = int
+Historique_aretes = int
+Debug = """
+X Y Patoune
+...
+"""
+Hisorique_contraction = """
+Represantant ID_1 ID_2 ...
+...
+"""
+Couleurs = """
+Couleur_1
+Couleur_2
+"""
+[Tour 2]
+...
+```
