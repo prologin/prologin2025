@@ -23,6 +23,7 @@ Couleur ID_1 ID_2
 - ``Joueur`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
 - ``Historique_contraction`` peut être vide.
 - ``Patoune`` est un entier entre 0 et 3 inclus.
+- ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
 ```toml
 [Tour 1]
 Noeuds = """
@@ -37,6 +38,8 @@ Joueur = int
 Score_J1 = int
 Score_J2 = int
 Arete_prise = int
+Couleur_1 = int
+Couleur_2 = int
 Debug = """
 X Y Patoune
 ...
@@ -44,10 +47,6 @@ X Y Patoune
 Historique_contraction = """
 Represantant ID_1 ID_2 ...
 ...
-"""
-Couleurs = """
-Couleur_1
-Couleur_2
 """
 [Tour 2]
 ...
