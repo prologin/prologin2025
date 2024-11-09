@@ -1,4 +1,6 @@
 # Format carte et dump
+Le format de la carte et du dump est du TOML.
+
 - La ligne ``i`` des noeud et des arêtes correspond à l'id ``i-1``.
 - ``Couleur`` est un entier positif commençant à 0.
 - ``X`` et ``Y`` sont des entiers relatifs.
@@ -34,7 +36,7 @@ Couleur ID_1 ID_2 Joueur
 Joueur = int
 Score_J1 = int
 Score_J2 = int
-Historique_aretes = int
+Arete_prise = int
 Debug = """
 X Y Patoune
 ...
