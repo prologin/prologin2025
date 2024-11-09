@@ -19,8 +19,8 @@ Couleur ID_1 ID_2
 """
 ```
 ## Dump
-- ``Joueur`` est le joueur qui a joué durant ce tour.
-- ``Joueur`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
+- ``Joueur`` est le joueur qui a joué durant ce tour (1 ou 2).
+- ``Propriétaire`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
 - ``Historique_contraction`` peut être vide.
 - ``Patoune`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
@@ -31,7 +31,7 @@ Couleur X Y Gain Représentant
 ...
 """
 Aretes = """
-Couleur ID_1 ID_2 Joueur
+Couleur ID_1 ID_2 Propriétaire
 ...
 """
 Joueur = int
