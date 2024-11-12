@@ -91,12 +91,14 @@ struct:
       - [y, int, "Ordonnée"]
   -
     str_name: noeud
-    str_summary: "Information d'un noeud"
+    str_summary: "Information d'un nœud"
     str_tuple: no
     str_field:
       - [id_noeud, int, "Identifiant du nœud"]
       - [pos, position, "Position du nœud"]
-      - [couleur_noeud, int, "Couleur du nœud"]
+      - [couleur_noeud, int, "Couleur du super-nœud"]
+      - [id_repr, int, "Identifiant du représentant"] # permet juste de vérifier si deux noeuds appartiennent au même super-noeud
+      - [gain, int, "Gain du super-nœud"]
   -
     str_name: arete
     str_summary: "Information d'une arête"
@@ -108,7 +110,7 @@ struct:
       - [couleur_arete, int, "Couleur de l'arête"]
   -
     str_name: carte
-    str_summary: "Information de la darte"
+    str_summary: "Information de la carte"
     str_tuple: no
     str_field:
       - [noeuds, noeud array, "Liste des nœuds actifs"]
@@ -126,8 +128,14 @@ struct:
     str_tuple: no
     str_field:
       - [aretes_capturees, arete array, "Liste des arêtes capturées par l'adversaire"]
-      - [noeuds_fusionnes, int array, "Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse"] # On récupère les "nouveaux" noeuds en appelant info_noeud sur un noeud suxpprimé
-      - [aretes_fusionnees, int array, "Liste des indentifiants dess arêtes à mettre à jour suite à la fusion lors du tour adverse"] # On récupère les arêtes maj/supprimées en appelant info_arete
+      - [noeuds_fusionnes, int array, "Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse"] # On récupère les "nouveaux" noeuds en appelant info_noeud sur un noeud supprimé
+  -
+    str_name: action_hist
+    str_summary: "Un coup"
+    str_tuple: yes
+    str_field:
+      - [joueur, int, "Joueur ayant effectué le coup"]
+      - [arete_id, int, "Identifiant de l'arête ayant été capturée"]
 
 
 function:
@@ -167,11 +175,6 @@ function:
     fct_ret_type: couleurs
     fct_arg: []
   -
-    fct_name: info_tour_adverse
-    fct_summary: "Renvoie les précédents tours de l'adverse."
-    fct_ret_type: tour_adverse
-    fct_arg: []
-  -
     fct_name: score
     fct_summary: Renvoie le score d'un joueur.
                  Renvoie -1 si le joueur est invalide.
@@ -190,7 +193,11 @@ function:
       - [stylo, stylo_debug, "Type du stylo"]  
 
 # Historique
-
+  -
+    fct_name: historique
+    fct_summary: "Renvoie la liste des coups joués depuis le début de la partie"
+    fct_ret_type: action_hist array
+    fct_arg: []
 
 # Utilitaire
   -
@@ -233,6 +240,14 @@ user_function:
     fct_summary: Fonction appelée à chaque tour.
     fct_ret_type: void
     fct_arg: []
+  -
+    fct_name: post_fusion
+    fct_summary: Fonction appelée après chaque fusion.
+    fct_ret_type: void
+    fct_arg:
+      - [joueur, int, "Joueur ayant causé la fusion"]
+      - [noeuds, noeud array, "Liste des noeuds ayant fusionnés"]  
+      - [aretes_capturees, arete array, "Liste des arêtes capturées dans la fusion"]
   -
     fct_name: partie_fin
     fct_summary: Fonction appelée à la fin de la partie.

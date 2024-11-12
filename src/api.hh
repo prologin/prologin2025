@@ -40,14 +40,14 @@ public:
     /// Renvoie les deux couleurs à jouer.
     couleurs info_couleur_a_jouer();
 
-    /// Renvoie les précédents tours de l'adverse.
-    tour_adverse info_tour_adverse();
-
     /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
     int score(int joueur);
 
     /// Pose un stylo de debug sur la case indiquée
     ApiActionFunc<ActionDebugPoserStylo> debug_poser_stylo{this};
+
+    /// Renvoie la liste des coups joués depuis le début de la partie
+    std::vector<action_hist> historique();
 
     /// Renvoie un nombre pseudo aléatoire.
     int constante_k();
@@ -91,5 +91,8 @@ public:
 
     /// Affiche le contenu d'une valeur de type tour_adverse
     void afficher_tour_adverse(tour_adverse v);
+
+    /// Affiche le contenu d'une valeur de type action_hist
+    void afficher_action_hist(action_hist v);
 
 };

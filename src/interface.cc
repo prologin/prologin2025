@@ -51,11 +51,6 @@ extern "C" couleurs api_info_couleur_a_jouer()
     return api->info_couleur_a_jouer();
 }
 
-extern "C" tour_adverse api_info_tour_adverse()
-{
-    return api->info_tour_adverse();
-}
-
 extern "C" int api_score(int joueur)
 {
     return api->score(joueur);
@@ -64,6 +59,11 @@ extern "C" int api_score(int joueur)
 extern "C" erreur api_debug_poser_stylo(position pos, stylo_debug stylo)
 {
     return api->debug_poser_stylo(pos, stylo);
+}
+
+extern "C" std::vector<action_hist> api_historique()
+{
+    return api->historique();
 }
 
 extern "C" int api_constante_k()
@@ -134,6 +134,11 @@ extern "C" void api_afficher_couleurs(couleurs v)
 extern "C" void api_afficher_tour_adverse(tour_adverse v)
 {
     api->afficher_tour_adverse(v);
+}
+
+extern "C" void api_afficher_action_hist(action_hist v)
+{
+    api->afficher_action_hist(v);
 }
 
 std::ostream& operator<<(std::ostream& os, erreur v)
@@ -220,6 +225,12 @@ std::ostream& operator<<(std::ostream& os, noeud v)
     os << ", ";
     os << "couleur_noeud"
        << "=" << v.couleur_noeud;
+    os << ", ";
+    os << "id_repr"
+       << "=" << v.id_repr;
+    os << ", ";
+    os << "gain"
+       << "=" << v.gain;
     os << " }";
     return os;
 }
@@ -274,9 +285,22 @@ std::ostream& operator<<(std::ostream& os, tour_adverse v)
     os << ", ";
     os << "noeuds_fusionnes"
        << "=" << v.noeuds_fusionnes;
+    os << " }";
+    return os;
+}
+
+extern "C" void api_afficher_tour_adverse(tour_adverse v)
+{
+    std::cerr << v << std::endl;
+}
+std::ostream& operator<<(std::ostream& os, action_hist v)
+{
+    os << "{ ";
+    os << "joueur"
+       << "=" << v.joueur;
     os << ", ";
-    os << "aretes_fusionnees"
-       << "=" << v.aretes_fusionnees;
+    os << "arete_id"
+       << "=" << v.arete_id;
     os << " }";
     return os;
 }

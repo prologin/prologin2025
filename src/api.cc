@@ -36,12 +36,12 @@ couleurs Api::info_couleur_a_jouer()
     // TODO
     abort();
 }
-tour_adverse Api::info_tour_adverse()
+int Api::score(int joueur)
 {
     // TODO
     abort();
 }
-int Api::score(int joueur)
+std::vector<action_hist> Api::historique()
 {
     // TODO
     abort();
@@ -112,6 +112,11 @@ void Api::afficher_couleurs(couleurs v)
     abort();
 }
 void Api::afficher_tour_adverse(tour_adverse v)
+{
+    // TODO
+    abort();
+}
+void Api::afficher_action_hist(action_hist v)
 {
     // TODO
     abort();

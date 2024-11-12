@@ -73,12 +73,14 @@ typedef struct position
     int y; ///< Ordonnée
 } position;
 
-/// Information d'un noeud
+/// Information d'un nœud
 typedef struct noeud
 {
     int id_noeud; ///< Identifiant du nœud
     position pos; ///< Position du nœud
-    int couleur_noeud; ///< Couleur du nœud
+    int couleur_noeud; ///< Couleur du super-nœud
+    int id_repr; ///< Identifiant du représentant
+    int gain; ///< Gain du super-nœud
 } noeud;
 
 /// Information d'une arête
@@ -90,7 +92,7 @@ typedef struct arete
     int couleur_arete; ///< Couleur de l'arête
 } arete;
 
-/// Information de la darte
+/// Information de la carte
 typedef struct carte
 {
     std::vector<noeud> noeuds; ///< Liste des nœuds actifs
@@ -109,5 +111,11 @@ typedef struct tour_adverse
 {
     std::vector<arete> aretes_capturees; ///< Liste des arêtes capturées par l'adversaire
     std::vector<int> noeuds_fusionnes; ///< Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse
-    std::vector<int> aretes_fusionnees; ///< Liste des indentifiants dess arêtes à mettre à jour suite à la fusion lors du tour adverse
 } tour_adverse;
+
+/// Un coup
+typedef struct action_hist
+{
+    int joueur; ///< Joueur ayant effectué le coup
+    int arete_id; ///< Identifiant de l'arête ayant été capturée
+} action_hist;
