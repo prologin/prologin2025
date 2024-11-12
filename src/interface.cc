@@ -153,10 +153,6 @@ std::ostream& operator<<(std::ostream& os, erreur v)
     return os;
 }
 
-extern "C" void api_afficher_erreur(erreur v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, appartenance v)
 {
     switch (v)
@@ -177,10 +173,6 @@ std::ostream& operator<<(std::ostream& os, appartenance v)
     return os;
 }
 
-extern "C" void api_afficher_appartenance(appartenance v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, stylo_debug v)
 {
     switch (v)
@@ -204,10 +196,6 @@ std::ostream& operator<<(std::ostream& os, stylo_debug v)
     return os;
 }
 
-extern "C" void api_afficher_stylo_debug(stylo_debug v)
-{
-    std::cerr << v << std::endl;
-}
 
 std::ostream& operator<<(std::ostream& os, position v)
 {
@@ -221,10 +209,6 @@ std::ostream& operator<<(std::ostream& os, position v)
     return os;
 }
 
-extern "C" void api_afficher_position(position v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, noeud v)
 {
     os << "{ ";
@@ -240,10 +224,6 @@ std::ostream& operator<<(std::ostream& os, noeud v)
     return os;
 }
 
-extern "C" void api_afficher_noeud(noeud v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, arete v)
 {
     os << "{ ";
@@ -262,10 +242,6 @@ std::ostream& operator<<(std::ostream& os, arete v)
     return os;
 }
 
-extern "C" void api_afficher_arete(arete v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, carte v)
 {
     os << "{ ";
@@ -278,10 +254,6 @@ std::ostream& operator<<(std::ostream& os, carte v)
     return os;
 }
 
-extern "C" void api_afficher_carte(carte v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, couleurs v)
 {
     os << "{ ";
@@ -294,10 +266,6 @@ std::ostream& operator<<(std::ostream& os, couleurs v)
     return os;
 }
 
-extern "C" void api_afficher_couleurs(couleurs v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, tour_adverse v)
 {
     os << "{ ";
@@ -311,9 +279,4 @@ std::ostream& operator<<(std::ostream& os, tour_adverse v)
        << "=" << v.aretes_fusionnees;
     os << " }";
     return os;
-}
-
-extern "C" void api_afficher_tour_adverse(tour_adverse v)
-{
-    std::cerr << v << std::endl;
 }
