@@ -16,3 +16,8 @@ build_gui_front:
     - changes:
       - gui/front/*
       - .gitlab-ci.yml
+
+fake_job:
+  stage: build
+  script:
+    - echo "Fake job to trigger a pipeline of no others and make pipeline required"
