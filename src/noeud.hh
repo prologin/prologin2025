@@ -8,10 +8,12 @@
 
 
 class Noeud {
-    std::unique_ptr<Noeud> representant;
+    unsigned int id;
+    std::shared_ptr<Noeud> representant;
     std::vector<std::unique_ptr<Noeud>> next;
     unsigned char couleur;
 
 public:
-    Noeud(int id);
+    Noeud(unsigned int id, unsigned char couleur);
+    Noeud(const Noeud& other) = default;
 };

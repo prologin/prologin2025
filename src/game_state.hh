@@ -3,12 +3,13 @@
 
 #pragma once
 
+
+#include <fstream>
 #include <rules/game-state.hh>
 #include <rules/player.hh>
 #include <vector>
 
 #include "carte.hh"
-
 
 class GameState final : public rules::GameState
 {

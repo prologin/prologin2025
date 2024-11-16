@@ -3,21 +3,27 @@
 
 #include "game_state.hh"
 
+#include "noeud.hh"
+#include "arete.hh"
+
 GameState::GameState(const rules::Players& players)
     : rules::GameState(players)
 {
     // FIXME
 }
 
-GameState::GameState(const GameState& st)
-    : rules::GameState(st)
+GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
+    : rules::GameState(players)
 {
-    // FIXME
-}
+    std::vector<Noeud> noeuds;
+    std::vector<Arete> aretes;
+    std::stringstream buffer;
+    buffer << tomlfile.rdbuf();
 
-GameState::~GameState()
-{
+
     // FIXME
+
+    carte = Carte(noeuds, aretes);
 }
 
 GameState* GameState::copy() const
