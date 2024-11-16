@@ -8,9 +8,10 @@
 
 class Carte {
     std::vector<Noeud> noeuds;
-    std::vector<std::vector<Arete>> aretes;
+    std::vector<Arete> aretes;
 
 public:
+    Carte(std::vector<Noeud> noeuds, std::vector<Arete> aretes);
     std::vector<Arete> get_aretes(int id);
     std::vector<Noeud> get_noeuds();
 };

@@ -9,6 +9,7 @@ class Arete {
     Noeud noeud0;
     Noeud noeud1;
     unsigned char couleur;
+    unsigned char proprietaire;
 
 public:
     Arete();

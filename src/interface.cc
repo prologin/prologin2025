@@ -289,10 +289,6 @@ std::ostream& operator<<(std::ostream& os, tour_adverse v)
     return os;
 }
 
-extern "C" void api_afficher_tour_adverse(tour_adverse v)
-{
-    std::cerr << v << std::endl;
-}
 std::ostream& operator<<(std::ostream& os, action_hist v)
 {
     os << "{ ";
