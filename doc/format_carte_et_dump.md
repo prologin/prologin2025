@@ -24,6 +24,7 @@ Couleur ID_1 ID_2
 - ``Historique_contraction`` peut être vide.
 - ``Patoune`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
+- ``Validité`` représente si une arrête est toujours une arête. Sinon elle fait parti d'un super-noeud. Si l'arête est valide ``1``, ``0`` sinon.
 ```toml
 [Tour 1]
 Noeuds = """
@@ -31,7 +32,7 @@ Couleur X Y Gain Représentant
 ...
 """
 Aretes = """
-Couleur ID_1 ID_2 Propriétaire
+Couleur ID_1 ID_2 Propriétaire Validité
 ...
 """
 Joueur = int
