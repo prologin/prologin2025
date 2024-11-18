@@ -1,2 +1,2 @@
-import './style.css'
-import './globals';
+import "./style.css";
+import "./globals";

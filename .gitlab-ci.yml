@@ -17,6 +17,17 @@ build_gui_front:
       - gui/front/*
       - .gitlab-ci.yml
 
+lint_gui_front:
+  image: node:lts
+  stage: build
+  script:
+    - cd gui/front
+    - yarn install
+    - yarn lint
+  rules:
+    - changes:
+      - gui/front/*
+
 fake_job:
   stage: build
   script:

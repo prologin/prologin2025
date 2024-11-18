@@ -1,5 +1,5 @@
 export default {
     build: {
-        target: 'esnext'
-    }
-}
+        target: "esnext",
+    },
+};
