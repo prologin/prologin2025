@@ -1,6 +1,6 @@
 #include "carte.hh"
 
-Carte(std::vector<Noeud> noeuds, std::vector<Arete> aretes)
+Carte::Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes)
     : noeuds(noeuds), aretes(aretes)
 {}
 

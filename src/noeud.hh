@@ -9,11 +9,11 @@
 
 class Noeud {
     unsigned int id;
+    unsigned char gain;
     std::shared_ptr<Noeud> representant;
-    std::vector<std::unique_ptr<Noeud>> next;
     unsigned char couleur;
 
 public:
-    Noeud(unsigned int id, unsigned char couleur);
+    Noeud(unsigned int id, unsigned char gain, unsigned char couleur);
     Noeud(const Noeud& other) = default;
 };

@@ -1,7 +1,7 @@
 #include "arete.hh"
 
-Arete::Arete(Noeud noeud0, Noeud noeud1, unsigned char couleur)
-    : noeud0(noeud0), noeud1(noeud1), couleur(couleur)
+Arete::Arete(unsigned int id, std::shared_ptr<Noeud> noeud0, std::shared_ptr<Noeud> noeud1, unsigned char couleur)
+    : id(id), noeud0(noeud0), noeud1(noeud1), couleur(couleur)
 {}
 
 bool Arete::capturer(int id_joueur)

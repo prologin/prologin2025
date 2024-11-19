@@ -11,7 +11,7 @@ class Carte {
     std::vector<Arete> aretes;
 
 public:
-    Carte(std::vector<Noeud> noeuds, std::vector<Arete> aretes);
+    Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte() = default;
     std::vector<Arete> get_aretes(int id);
     std::vector<Noeud> get_noeuds();
