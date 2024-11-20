@@ -9,13 +9,17 @@
 
 class Arete {
     unsigned int id;
-    std::shared_ptr<Noeud> noeud0;
-    std::shared_ptr<Noeud> noeud1;
+    const Noeud& noeud0;
+    const Noeud& noeud1;
     unsigned char couleur;
     enum appartenance proprietaire;
 
 public:
-    Arete(unsigned int id, std::shared_ptr<Noeud> noeud0, std::shared_ptr<Noeud> noeud1, unsigned char couleur);
+    Arete(unsigned int id, const Noeud& noeud0, const Noeud& noeud1, unsigned char couleur);
     Arete(const Arete& other) = default;
-    bool capturer(int id_joueur);
+
+    bool capturer(enum appartenance id_joueur);
+
+    unsigned int get_id() const;
+    std::pair<const Noeud&, const Noeud&> get_noeuds() const;
 };

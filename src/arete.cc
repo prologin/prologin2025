@@ -1,10 +1,10 @@
 #include "arete.hh"
 
-Arete::Arete(unsigned int id, std::shared_ptr<Noeud> noeud0, std::shared_ptr<Noeud> noeud1, unsigned char couleur)
+Arete::Arete(unsigned int id, const Noeud& noeud0, const Noeud& noeud1, unsigned char couleur)
     : id(id), noeud0(noeud0), noeud1(noeud1), couleur(couleur)
 {}
 
-bool Arete::capturer(int id_joueur)
+bool Arete::capturer(enum appartenance id_joueur)
 {
     if (couleur != 0)
         return false;
@@ -14,4 +14,14 @@ bool Arete::capturer(int id_joueur)
 
     proprietaire = id_joueur;
     return true;
+}
+
+unsigned int Arete::get_id() const
+{
+    return id;
+}
+
+std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
+{
+    return std::pair<const Noeud&, const Noeud&>(noeud0, noeud1);
 }

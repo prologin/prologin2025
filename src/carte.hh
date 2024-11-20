@@ -13,6 +13,8 @@ class Carte {
 public:
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte() = default;
-    std::vector<Arete> get_aretes(int id);
-    std::vector<Noeud> get_noeuds();
+    std::vector<Arete> get_aretes() const;
+    const Arete& get_arete(unsigned int id) const;
+    std::vector<Noeud> get_noeuds() const;
+    const Noeud& get_noeud(unsigned int id) const;
 };
