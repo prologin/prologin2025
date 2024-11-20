@@ -38,9 +38,12 @@ def build(bld):
             src/action_capturer_arete.cc
             src/action_debug_poser_stylo.cc
             src/api.cc
+            src/arete.cc
+            src/carte.cc
             src/entry.cc
             src/game_state.cc
             src/interface.cc
+            src/noeud.cc
             src/rules.cc
         ''',
         defines=['MODULE_COLOR=ANSI_COL_BROWN', 'MODULE_NAME="rules"'],
