@@ -1,6 +1,11 @@
+import * as typescriptParser from "@typescript-eslint/parser";
+
 export default [
   {
     files: ["src/**/*.ts", "eslint.config.ts", "vite.config.ts"],
+    languageOptions: {
+      parser: typescriptParser,
+    },
     rules: {
       "array-bracket-spacing": "error",
       "camelcase": "error",
