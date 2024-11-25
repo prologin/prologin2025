@@ -20,6 +20,7 @@ public:
 
     bool capturer(enum appartenance id_joueur);
 
+    unsigned char get_couleur() const;
     unsigned int get_id() const;
     std::pair<const Noeud&, const Noeud&> get_noeuds() const;
 };

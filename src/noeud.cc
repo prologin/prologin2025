@@ -16,6 +16,11 @@ unsigned char Noeud::get_couleur() const
     return representant->couleur;
 }
 
+std::pair<int, int> Noeud::get_coord() const
+{
+    return coord;
+}
+
 unsigned int Noeud::get_id() const
 {
     return id;

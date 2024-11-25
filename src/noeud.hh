@@ -12,6 +12,7 @@ class Noeud {
     unsigned char couleur;
     unsigned char gain;
     const Noeud* representant;
+    std::pair<int, int> coord; // X Y
 
 public:
     Noeud(unsigned int id, unsigned char gain, unsigned char couleur);
@@ -19,6 +20,7 @@ public:
 
     unsigned char get_gain() const;
     unsigned char get_couleur() const;
-    unsigned int get_id() const;
+    std::pair<int, int> get_coord() const;
+    unsigned int get_id() const; // Signature cohérente avec les arêtes
     unsigned int get_representant_id() const;
 };

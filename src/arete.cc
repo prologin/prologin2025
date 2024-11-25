@@ -16,6 +16,11 @@ bool Arete::capturer(enum appartenance id_joueur)
     return true;
 }
 
+unsigned char Arete::get_couleur() const
+{
+    return couleur;
+}
+
 unsigned int Arete::get_id() const
 {
     return id;
