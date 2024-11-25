@@ -17,7 +17,6 @@ def configure(cfg):
     cfg.env.append_value('INCLUDES', ['lib', 'src'])
 
 
-
 def _copy_assets(source_dir, build_dir):
     assets = [
         # maps
@@ -50,6 +49,11 @@ def build(bld):
         target='prologin2025',
         use=['stechec2'],
     )
+    if not os.environ.get("WSCRIPT_SKIP_TESTS"):
+        source_dir = bld.path.abspath()
+        build_dir = os.path.join(bld.out_dir, os.path.relpath(source_dir, bld.top_dir))
+        os.makedirs(build_dir, exist_ok=True)
+        _copy_assets(source_dir, build_dir)
 
     abs_pattern = os.path.join(bld.path.abspath(), 'src/tests/test-*.cc')
     for test_src in glob.glob(abs_pattern):
