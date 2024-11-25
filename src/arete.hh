@@ -22,5 +22,6 @@ public:
 
     unsigned char get_couleur() const;
     unsigned int get_id() const;
+    enum appartenance get_proprietaire() const;
     std::pair<const Noeud&, const Noeud&> get_noeuds() const;
 };

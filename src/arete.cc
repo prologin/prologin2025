@@ -26,6 +26,10 @@ unsigned int Arete::get_id() const
     return id;
 }
 
+enum appartenance Arete::get_proprietaire() const
+{
+    return proprietaire;
+}
 std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
 {
     return std::pair<const Noeud&, const Noeud&>(noeud0, noeud1);
