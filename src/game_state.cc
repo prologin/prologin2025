@@ -76,15 +76,93 @@ GameState::GameState(const rules::Players& players)
     // FIXME
 }
 
+
+int get_slice_index(const std::string& line, int index)
+{
+  while (index < line.length())
+  {
+    if (line[index] == ' ' || line[index] == '\0' || line[index] == '\n')
+        return index;
+    index++;
+  }  
+}
+
 GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
     : rules::GameState(players)
 {
     std::vector<Noeud> noeuds;
     std::vector<Arete> aretes;
-    is_tomlfile_valid(tomlfile);
 
+    std::string line {};
+    std::getline(tomlfile, line);
+    std::getline(tomlfile, line);
 
-    // FIXME
+    std::getline(tomlfile, line);
+    // Add noeuds
+    int id {0};
+    do
+    {
+        int index {0};
+        // Get couleur
+        int endCouleur = get_slice_index(line, index);
+        std::string couleur = line.substr(index, (endCouleur - index));
+
+        index = endCouleur + 1;
+
+        // Get X
+        int endX = get_slice_index(line, index);
+        std::string x = line.substr(index, (endX - index));
+
+        index = endX + 1;
+
+        // Get Y
+        int endY = get_slice_index(line, index);
+        std::string y = line.substr(index, (endY - index));
+
+        index = endY + 1;
+
+        // Get Gain
+        int endGain = get_slice_index(line, index);
+        std::string gain = line.sunbstr(index, (endGain - index));
+
+        Noeud noeud {id, std::stoi(gain), std::stoi(couleur)};
+        noeuds.push_back(noeud);
+
+        id++;
+        std::getline(tomlfile, line);
+    } while (line.compare("\"\"\""));
+    
+    std::getline(tomlfile, line);
+
+    // Add aretes
+    std::getline(tomlfile, line);
+    id = 0;
+    do
+    {
+        int index {0};
+        // Get couleur
+        int endCouleur = get_slice_index(line, index);
+        std::string couleur = line.substr(index, (endCouleur - index));
+
+        index = endCouleur + 1;
+
+        // Get ID_1
+        int endId1= get_slice_index(line, index);
+        std::string id1 = line.substr(index, (endId1 - index));
+
+        index = endId1 + 1;
+
+        // Get ID_2
+        int endId2 = get_slice_index(line, index);
+        std::string id2 = line.substr(index, (endId2 - index));
+
+        Arete arete {id, noeuds.at(std::stoi(id1)), noeuds.at(std::stoi(id2)), std::stoi(couleur)};
+        aretes.push_back(arete);
+
+        id++;
+        std::getline(tomlfile, line);
+    } while (line.compare("\"\"\""));
+    
 
     carte = Carte(noeuds, aretes);
 }
