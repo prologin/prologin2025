@@ -15,7 +15,7 @@ class Noeud {
     std::pair<int, int> coord; // X Y
 
 public:
-    Noeud(unsigned int id, unsigned char gain, unsigned char couleur);
+    Noeud(unsigned int id, unsigned char gain, std::pair<int, int> coord, unsigned char couleur);
     Noeud(const Noeud& other) = default;
 
     unsigned char get_gain() const;

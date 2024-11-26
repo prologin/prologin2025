@@ -123,9 +123,10 @@ GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
 
         // Get Gain
         int endGain = get_slice_index(line, index);
-        std::string gain = line.sunbstr(index, (endGain - index));
+        std::string gain = line.substr(index, (endGain - index));
 
-        Noeud noeud {id, std::stoi(gain), std::stoi(couleur)};
+        std::pair<int, int> coord(std::stoi(x), std::stoi(y));
+        Noeud noeud {id, std::stoi(gain), coord, std::stoi(couleur)};
         noeuds.push_back(noeud);
 
         id++;
