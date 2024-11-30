@@ -9,66 +9,6 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <algorithm>
-
-bool BothAreSpaces(char lhs, char rhs)
-{
-    return (lhs == rhs) && (isspace(lhs));
-}
-
-void sanitize_string(std::string& line)
-{
-    // Remove leading spaces
-    size_t first_character = line.find_first_not_of(" \t");
-    if (first_character > 0) {
-        line.erase(0, first_character);
-    }
-
-    // Remove trailling spaces
-    size_t last_character = line.find_last_not_of(" \t");
-    if (last_character < (line.length() - 1))
-    {
-        line.erase(last_character + 1, line.length() - last_character - 1);
-    }
-
-    // Replace tabs by whitespaces
-    auto tabs = line.find('\t');
-    while (tabs != std::string::npos)
-    {
-        line.replace(tabs, 1, " ");
-        tabs = line.find('\t');
-    }
-
-    auto new_end = std::unique(line.begin(), line.end(), BothAreSpaces);
-    line.erase(new_end, line.end());  
-}
-
-bool is_tomlfile_valid(std::ifstream& tomlfile)
-{
-    // Reading tomlfile
-    if (tomlfile.is_open())
-    {
-        tomlfile.clear();
-        tomlfile.seekg (0);
-        std::string line {};
-
-        // Read [Carte]
-        std::getline(tomlfile, line);
-        sanitize_string(line);
-        if (line.compare("[Carte]") != 0) {
-            return false;
-        }
-
-        while (tomlfile)
-        {
-            std::getline(tomlfile, line);
-            sanitize_string(line);
-            std::cout << line << std::endl;
-        }
-    }
-
-    return true;
-}
 
 GameState::GameState(const rules::Players& players)
     : rules::GameState(players)
@@ -87,22 +27,25 @@ int get_slice_index(const std::string& line, int index)
   }  
 }
 
-GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
+GameState::GameState(const rules::Players& players, std::string& tomlfile)
     : rules::GameState(players)
 {
+    std::ifstream mapfile {tomlfile};
+
     std::vector<Noeud> noeuds;
     std::vector<Arete> aretes;
 
     std::string line {};
-    std::getline(tomlfile, line);
-    std::getline(tomlfile, line);
+    std::getline(mapfile, line);
+    std::getline(mapfile, line);
 
-    std::getline(tomlfile, line);
+    std::getline(mapfile, line);
+
     // Add noeuds
-    int id {0};
+    unsigned int id {};
     do
     {
-        int index {0};
+        int index {};
         // Get couleur
         int endCouleur = get_slice_index(line, index);
         std::string couleur = line.substr(index, (endCouleur - index));
@@ -126,21 +69,22 @@ GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
         std::string gain = line.substr(index, (endGain - index));
 
         std::pair<int, int> coord(std::stoi(x), std::stoi(y));
-        Noeud noeud {id, std::stoi(gain), coord, std::stoi(couleur)};
+
+        Noeud noeud {id, static_cast<char>(std::stoi(gain)), coord, static_cast<unsigned char>(std::stoi(couleur))};
         noeuds.push_back(noeud);
 
         id++;
-        std::getline(tomlfile, line);
+        std::getline(mapfile, line);
     } while (line.compare("\"\"\""));
     
-    std::getline(tomlfile, line);
+    std::getline(mapfile, line);
 
     // Add aretes
-    std::getline(tomlfile, line);
+    std::getline(mapfile, line);
     id = 0;
     do
     {
-        int index {0};
+        int index {};
         // Get couleur
         int endCouleur = get_slice_index(line, index);
         std::string couleur = line.substr(index, (endCouleur - index));
@@ -157,11 +101,11 @@ GameState::GameState(const rules::Players& players, std::ifstream& tomlfile)
         int endId2 = get_slice_index(line, index);
         std::string id2 = line.substr(index, (endId2 - index));
 
-        Arete arete {id, noeuds.at(std::stoi(id1)), noeuds.at(std::stoi(id2)), std::stoi(couleur)};
+        Arete arete {id, noeuds.at(std::stoi(id1)), noeuds.at(std::stoi(id2)), static_cast<unsigned char>(std::stoi(couleur))};
         aretes.push_back(arete);
 
         id++;
-        std::getline(tomlfile, line);
+        std::getline(mapfile, line);
     } while (line.compare("\"\"\""));
     
 

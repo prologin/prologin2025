@@ -33,7 +33,7 @@ protected:
     void SetUp() override {
         utils::Logger::get().level() = utils::Logger::DEBUG_LEVEL;
         const auto players = make_players(PLAYER_ID_1, PLAYER_ID_2);
-        std::ifstream is("santeny.toml");
+        std::string is{"santeny.toml"};
         auto st = std::make_unique<GameState>(players, is);
         api = std::make_unique<Api>(std::move(st), players[0]);
     }

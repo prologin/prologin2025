@@ -8,6 +8,7 @@
 #include <rules/game-state.hh>
 #include <rules/player.hh>
 #include <vector>
+#include <string>
 
 #include "carte.hh"
 
@@ -18,7 +19,7 @@ public:
     Carte carte;
 
     GameState(const rules::Players& players);
-    GameState(const rules::Players& players, std::ifstream& tomlfile);
+    GameState(const rules::Players& players, std::string& tomlfile);
     GameState(const GameState& st) = default;
     ~GameState() override = default;
 

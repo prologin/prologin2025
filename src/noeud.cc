@@ -1,13 +1,14 @@
 #include "noeud.hh"
 
-Noeud::Noeud(unsigned int id, unsigned char gain, std::pair<int, int> coord, unsigned char couleur)
+Noeud::Noeud(unsigned int id, char gain, std::pair<int, int> coord, unsigned char couleur)
     : id(id), gain(gain), coord(coord), couleur(couleur)
 {
-    representant = this;
+    representant = std::make_shared<Noeud>(*this);
 }
 
-unsigned char Noeud::get_gain() const
+char Noeud::get_gain() const
 {
+    std::cout << representant->id << std::endl;
     return representant->gain;
 }
 

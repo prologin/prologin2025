@@ -1,7 +1,7 @@
 #include "arete.hh"
 
 Arete::Arete(unsigned int id, const Noeud& noeud0, const Noeud& noeud1, unsigned char couleur)
-    : id(id), noeud0(noeud0), noeud1(noeud1), couleur(couleur)
+    : id(id), noeud0(noeud0), noeud1(noeud1), couleur(couleur), proprietaire(PERSONNE)
 {}
 
 bool Arete::capturer(enum appartenance id_joueur)

@@ -4,8 +4,8 @@
 TEST_F(ApiTestSanteny, TestTaille)
 {
     const auto& st = api->game_state();
-    EXPECT_EQ(18, st.carte.get_noeuds().size());
-    EXPECT_EQ(11, st.carte.get_aretes().size());
+    EXPECT_EQ(11, st.carte.get_noeuds().size());
+    EXPECT_EQ(18, st.carte.get_aretes().size());
 }
 
 TEST_F(ApiTestSanteny, TestCouleurAretes)
@@ -26,7 +26,7 @@ TEST_F(ApiTestSanteny, TestCouleurNoeuds)
     EXPECT_EQ(0, st.carte.get_noeud(2).get_couleur());
     EXPECT_EQ(1, st.carte.get_noeud(3).get_couleur());
     EXPECT_EQ(2, st.carte.get_noeud(5).get_couleur());
-    EXPECT_EQ(1, st.carte.get_noeud(19).get_couleur());
+    EXPECT_EQ(1, st.carte.get_noeud(10).get_couleur());
 }
 
 TEST_F(ApiTestSanteny, TestCoordNoeuds)

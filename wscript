@@ -4,6 +4,7 @@
 
 import glob
 import os.path
+import shutil
 
 from wafgenerator import generator_player_install
 
@@ -19,7 +20,7 @@ def configure(cfg):
 
 def _copy_assets(source_dir, build_dir):
     assets = [
-        # maps
+        'maps/santeny.toml'
     ]
     for asset in assets:
         print(os.path)
