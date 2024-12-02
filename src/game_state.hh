@@ -17,6 +17,8 @@ class GameState final : public rules::GameState
 public:
     int tour = -1;
     Carte carte;
+    enum appartenance joueur_actuel = PERSONNE;
+    std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, std::string& tomlfile);
@@ -24,6 +26,7 @@ public:
     ~GameState() override = default;
 
     GameState* copy() const override;
+
 
     bool annuler();
 };

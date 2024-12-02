@@ -39,6 +39,14 @@ int ActionCapturerArete::check(const GameState& st) const
         return DEJA_CAPTURE;
     if (!arete.is_part_of_cluster())
         return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
+    if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1)
+    {
+        // On joue la couleur qu'on veut
+    }
+    else
+    {
+        // Il y a 1 ou 2 couleur(s) à jouer
+    }
     //TODO verify the color of the arete and the colors that the player can play
     //TODO verify that there is a free arete that has a correct color
     return OK;
