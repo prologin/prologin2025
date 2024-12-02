@@ -4,12 +4,12 @@
 #include "actions.hh"
 
 // Ray-casting algorithm
-bool isNoeudInPolygon(const Noeud& p, const vector<Noeud>& polygon) {
+bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
     int crossings = 0;
-    size_t n = polygon.size();
+    ssize_t n = polygon.size();
     auto [px, py] = p.get_coord();
 
-    for (size_t i = 0; i < n; ++i) {
+    for (ssize_t i = 0; i < n; ++i) {
         const Noeud& a = polygon[i];
         const Noeud& b = polygon[(i + 1) % n];
 
