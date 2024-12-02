@@ -24,4 +24,5 @@ public:
     unsigned int get_id() const;
     enum appartenance get_proprietaire() const;
     std::pair<const Noeud&, const Noeud&> get_noeuds() const;
+    bool is_part_of_cluster() const;
 };

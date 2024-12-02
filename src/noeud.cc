@@ -30,3 +30,8 @@ unsigned int Noeud::get_representant_id() const
 {
     return representant->id;
 }
+
+bool Noeud::is_part_of_cluster() const
+{
+    return id != representant->id;
+}

@@ -34,3 +34,8 @@ std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
 {
     return std::pair<const Noeud&, const Noeud&>(noeud0, noeud1);
 }
+
+bool Arete::is_part_of_cluster() const
+{
+    return noeud0.is_part_of_cluster() && noeud1.is_part_of_cluster();
+}

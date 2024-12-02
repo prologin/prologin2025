@@ -3,6 +3,8 @@
 
 #include "actions.hh"
 
+#include "constant.hh"
+
 // Ray-casting algorithm
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
     int crossings = 0;
@@ -30,8 +32,15 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
 
 int ActionCapturerArete::check(const GameState& st) const
 {
-    // FIXME
-    return 0;
+    if (!st.carte.arete_exists(id_))
+        return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
+    const Arete& arete = st.carte.get_arete(id_);
+    if (arete.get_proprietaire() != PERSONNE)
+        return DEJA_CAPTURE;
+    if (!arete.is_part_of_cluster())
+        return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
+    //TODO verify the color of the arete and the colors that the player can play
+    return OK;
 }
 
 void ActionCapturerArete::apply_on(GameState* st) const

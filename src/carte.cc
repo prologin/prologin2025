@@ -35,3 +35,13 @@ const Noeud& Carte::get_noeud(unsigned int id) const
     }
     throw std::out_of_range("get_noeud: pas de noeud");
 }
+
+bool Carte::arete_exists(unsigned int id) const
+{
+    return id < aretes.size();
+}
+
+bool Carte::noeud_exists(unsigned int id) const
+{
+    return id < noeuds.size();
+}

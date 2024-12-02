@@ -24,4 +24,5 @@ public:
     std::pair<int, int> get_coord() const;
     unsigned int get_id() const; // Signature cohérente avec les arêtes
     unsigned int get_representant_id() const;
+    bool is_part_of_cluster() const;
 };
