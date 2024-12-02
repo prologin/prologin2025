@@ -62,6 +62,7 @@ enum:
       - [ok, "L'action a été effectuée avec succès"]
       - [deja_capture, "Vous avez déjà capturé pendant ce tour"]
       - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer"]
+      - [arete_invalide, "L'arête n'existe pas"]
   -
     enum_name: appartenance
     enum_summary: "Appartenance d'une arrête"
