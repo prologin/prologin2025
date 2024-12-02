@@ -22,6 +22,7 @@ public:
 
     unsigned char get_couleur() const;
     unsigned int get_id() const;
+    bool set_proprietaire(enum appartenance p);
     enum appartenance get_proprietaire() const;
     std::pair<const Noeud&, const Noeud&> get_noeuds() const;
     bool is_part_of_cluster() const;

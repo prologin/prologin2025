@@ -30,6 +30,15 @@ enum appartenance Arete::get_proprietaire() const
 {
     return proprietaire;
 }
+
+bool Arete::set_proprietaire(enum appartenance p)
+{
+    if (proprietaire != PERSONNE)
+        return false;
+    proprietaire = p;
+    return true;
+}
+
 std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
 {
     return std::pair<const Noeud&, const Noeud&>(noeud0, noeud1);

@@ -40,10 +40,12 @@ int ActionCapturerArete::check(const GameState& st) const
     if (!arete.is_part_of_cluster())
         return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
     //TODO verify the color of the arete and the colors that the player can play
+    //TODO verify that there is a free arete that has a correct color
     return OK;
 }
 
 void ActionCapturerArete::apply_on(GameState* st) const
 {
-    // FIXME
+   auto arete = st->carte.get_arete(id_);
+   arete.set_proprietaire(JOUEUR_1); //TODO give the correct player ID
 }
