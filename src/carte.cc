@@ -126,8 +126,8 @@ Noeud& Carte::get_noeud(unsigned int id) const
     for (uint i = 0; i < noeuds.size(); i++)
     {
         Noeud& a = const_cast<Noeud&>(noeuds[i]);
-        if (a.get_id() == id)
-            return a;
+        if (n.get_id() == id)
+            return n;
     }
     throw std::out_of_range("get_noeud: pas de noeud");
 }
