@@ -23,7 +23,7 @@ const Arete& Carte::get_arete(unsigned int id) const
         if (a.get_id() == id)
             return a;
     }
-    throw std::out_of_range("No such arete");
+    throw std::out_of_range("get_arete: pas d'arête");
 }
 
 const Noeud& Carte::get_noeud(unsigned int id) const
@@ -33,5 +33,5 @@ const Noeud& Carte::get_noeud(unsigned int id) const
         if (n.get_id() == id)
             return n;
     }
-    throw std::out_of_range("No such arete");
+    throw std::out_of_range("get_noeud: pas de noeud");
 }

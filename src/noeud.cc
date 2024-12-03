@@ -8,7 +8,6 @@ Noeud::Noeud(unsigned int id, char gain, std::pair<int, int> coord, unsigned cha
 
 char Noeud::get_gain() const
 {
-    std::cout << representant->id << std::endl;
     return representant->gain;
 }
 
