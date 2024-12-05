@@ -9,11 +9,11 @@ Le format de la carte et du dump est du TOML.
 ## Carte
 ```toml
 [Carte]
-Noeuds = """
+Noeuds="""
 Couleur X Y Gain
 ...
 """
-Aretes = """
+Aretes="""
 Couleur ID_1 ID_2
 ...
 """
@@ -25,7 +25,7 @@ Couleur ID_1 ID_2
 - ``Caillou`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
 - ``Validité`` représente si une arrête est toujours une arête. Sinon elle fait parti d'un super-noeud. Si l'arête est valide ``1``, ``0`` sinon.
-- ``Cluster`` est à ``1`` si l'arête est dans un cluster sinon ``0``.
+- ``Amas`` est à ``1`` si l'arête est dans un cluster sinon ``0``.
 ```toml
 [Tour 1]
 [[Carte]]
@@ -34,11 +34,11 @@ Couleur X Y Gain Représentant
 ...
 """
 Aretes="""
-Couleur ID_1 ID_2 Propriétaire Validité Cluster
+Couleur ID_1 ID_2 Propriétaire Validité Amas
 ...
 """
-[[Metadonnees]]
 Joueur=int
+[[Metadonnees]]
 Score_J1=int
 Score_J2=int
 Arete_prise=int
