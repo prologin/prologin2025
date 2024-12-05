@@ -81,7 +81,7 @@ void Api::afficher_appartenance(appartenance v)
     // TODO
     abort();
 }
-void Api::afficher_stylo_debug(stylo_debug v)
+void Api::afficher_caillou_debug(caillou_debug v)
 {
     // TODO
     abort();

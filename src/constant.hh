@@ -55,15 +55,15 @@ typedef enum appartenance
     JOUEUR_2, ///< Appartient au joueur 2
 } appartenance;
 
-/// Type de stylo de debug
-typedef enum stylo_debug
+/// Type de caillou de debug
+typedef enum caillou_debug
 {
-    PAS_DE_STYLO, ///< Aucun stylo, enlève le stylo présent
-    STYLO_BLEU, ///< Stylo bleu
-    STYLO_JAUNE, ///< Stylo jaune
-    STYLO_ROUGE, ///< Stylo rouge
-    STYLO_VERT, ///< Stylo vert
-} stylo_debug;
+    PAS_DE_CAILLOU, ///< Aucun caillou, enlève le caillou présent
+    CAILLOU_BLEU, ///< Caillou bleu
+    CAILLOU_JAUNE, ///< Caillou jaune
+    CAILLOU_ROUGE, ///< Caillou rouge
+    CAILLOU_VERT, ///< Caillou vert
+} caillou_debug;
 
 
 /// Position dans la carte, donnée par deux coordonnées

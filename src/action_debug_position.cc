@@ -3,13 +3,13 @@
 
 #include "actions.hh"
 
-int ActionDebugPoserStylo::check(const GameState& st) const
+int ActionDebugPosition::check(const GameState& st) const
 {
     // FIXME
     return 0;
 }
 
-void ActionDebugPoserStylo::apply_on(GameState* st) const
+void ActionDebugPosition::apply_on(GameState* st) const
 {
     // FIXME
 }

@@ -56,9 +56,14 @@ extern "C" int api_score(int joueur)
     return api->score(joueur);
 }
 
-extern "C" erreur api_debug_poser_stylo(position pos, stylo_debug stylo)
+extern "C" erreur api_debug_position(position pos, caillou_debug caillou)
 {
-    return api->debug_poser_stylo(pos, stylo);
+    return api->debug_position(pos, caillou);
+}
+
+extern "C" erreur api_debug_arete(int id, caillou_debug caillou)
+{
+    return api->debug_arete(id, caillou);
 }
 
 extern "C" std::vector<action_hist> api_historique()
@@ -101,9 +106,9 @@ extern "C" void api_afficher_appartenance(appartenance v)
     api->afficher_appartenance(v);
 }
 
-extern "C" void api_afficher_stylo_debug(stylo_debug v)
+extern "C" void api_afficher_caillou_debug(caillou_debug v)
 {
-    api->afficher_stylo_debug(v);
+    api->afficher_caillou_debug(v);
 }
 
 extern "C" void api_afficher_position(position v)
@@ -178,24 +183,24 @@ std::ostream& operator<<(std::ostream& os, appartenance v)
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, stylo_debug v)
+std::ostream& operator<<(std::ostream& os, caillou_debug v)
 {
     switch (v)
     {
-    case PAS_DE_STYLO:
-        os << "PAS_DE_STYLO";
+    case PAS_DE_CAILLOU:
+        os << "PAS_DE_CAILLOU";
         break;
-    case STYLO_BLEU:
-        os << "STYLO_BLEU";
+    case CAILLOU_BLEU:
+        os << "CAILLOU_BLEU";
         break;
-    case STYLO_JAUNE:
-        os << "STYLO_JAUNE";
+    case CAILLOU_JAUNE:
+        os << "CAILLOU_JAUNE";
         break;
-    case STYLO_ROUGE:
-        os << "STYLO_ROUGE";
+    case CAILLOU_ROUGE:
+        os << "CAILLOU_ROUGE";
         break;
-    case STYLO_VERT:
-        os << "STYLO_VERT";
+    case CAILLOU_VERT:
+        os << "CAILLOU_VERT";
         break;
     }
     return os;

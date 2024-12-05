@@ -71,14 +71,14 @@ enum:
       - [joueur_1, "Appartient au joueur 1"]
       - [joueur_2, "Appartient au joueur 2"]
   -
-    enum_name: stylo_debug
-    enum_summary: "Type de stylo de debug"
+    enum_name: caillou_debug
+    enum_summary: "Type de caillou de debug"
     enum_field:
-      - [pas_de_stylo, "Aucun stylo, enlève le stylo présent"]
-      - [stylo_bleu, "Stylo bleu"]
-      - [stylo_jaune, "Stylo jaune"]
-      - [stylo_rouge, "Stylo rouge"]
-      - [stylo_vert, "Stylo vert"]
+      - [pas_de_caillou, "Aucun caillou, enlève le caillou présent"]
+      - [caillou_bleu, "Caillou bleu"]
+      - [caillou_jaune, "Caillou jaune"]
+      - [caillou_rouge, "Caillou rouge"]
+      - [caillou_vert, "Caillou vert"]
 
 
 struct:

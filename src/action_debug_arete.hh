@@ -9,33 +9,33 @@
 #include "constant.hh"
 #include "game_state.hh"
 
-class ActionDebugPoserStylo : public rules::Action<GameState>
+class ActionDebugArete : public rules::Action<GameState>
 {
 public:
-    ActionDebugPoserStylo(position pos, stylo_debug stylo, int player_id)
-        : pos_(pos)
-        , stylo_(stylo)
+    ActionDebugArete(int id, caillou_debug caillou, int player_id)
+        : id_(id)
+        , caillou_(caillou)
         , player_id_(player_id)
     {
     }
-    ActionDebugPoserStylo() {} // for register_action()
+    ActionDebugArete() {} // for register_action()
 
     int check(const GameState& st) const override;
     void apply_on(GameState* st) const override;
 
     void handle_buffer(utils::Buffer& buf) override
     {
-        buf.handle(pos_);
-        buf.handle(stylo_);
+        buf.handle(id_);
+        buf.handle(caillou_);
         buf.handle(player_id_);
     }
 
     uint32_t player_id() const override { return player_id_; };
-    uint32_t id() const override { return ID_ACTION_DEBUG_POSER_STYLO; }
+    uint32_t id() const override { return ID_ACTION_DEBUG_ARETE; }
 
 private:
-    position pos_;
-    stylo_debug stylo_;
+    int id_;
+    caillou_debug caillou_;
     int player_id_;
 };
 

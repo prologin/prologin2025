@@ -43,8 +43,11 @@ public:
     /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
     int score(int joueur);
 
-    /// Pose un stylo de debug sur la case indiquée
-    ApiActionFunc<ActionDebugPoserStylo> debug_poser_stylo{this};
+    /// Pose un caillou de debug sur la position indiquée
+    ApiActionFunc<ActionDebugPosition> debug_position{this};
+
+    /// Pose un caillou de debug sur l'arête indiquée
+    ApiActionFunc<ActionDebugArete> debug_arete{this};
 
     /// Renvoie la liste des coups joués depuis le début de la partie
     std::vector<action_hist> historique();
@@ -71,8 +74,8 @@ public:
     /// Affiche le contenu d'une valeur de type appartenance
     void afficher_appartenance(appartenance v);
 
-    /// Affiche le contenu d'une valeur de type stylo_debug
-    void afficher_stylo_debug(stylo_debug v);
+    /// Affiche le contenu d'une valeur de type caillou_debug
+    void afficher_caillou_debug(caillou_debug v);
 
     /// Affiche le contenu d'une valeur de type position
     void afficher_position(position v);

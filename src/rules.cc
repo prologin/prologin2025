@@ -35,8 +35,10 @@ void Rules::register_actions()
 {
     api_->actions()->register_action(ID_ACTION_CAPTURER_ARETE,
                                      [] { return std::make_unique<ActionCapturerArete>(); });
-    api_->actions()->register_action(ID_ACTION_DEBUG_POSER_STYLO,
-                                     [] { return std::make_unique<ActionDebugPoserStylo>(); });
+    api_->actions()->register_action(ID_ACTION_DEBUG_POSITION,
+                                     [] { return std::make_unique<ActionDebugPosition>(); });
+    api_->actions()->register_action(ID_ACTION_DEBUG_ARETE,
+                                     [] { return std::make_unique<ActionDebugArete>(); });
 }
 
 rules::Actions* Rules::get_actions()

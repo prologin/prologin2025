@@ -6,8 +6,10 @@
 enum action_id
 {
     ID_ACTION_CAPTURER_ARETE,
-    ID_ACTION_DEBUG_POSER_STYLO,
+    ID_ACTION_DEBUG_POSITION,
+    ID_ACTION_DEBUG_ARETE,
 };
 
 #include "action_capturer_arete.hh"
-#include "action_debug_poser_stylo.hh"
+#include "action_debug_position.hh"
+#include "action_debug_arete.hh"

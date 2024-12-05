@@ -36,7 +36,8 @@ def build(bld):
     bld.shlib(
         source='''
             src/action_capturer_arete.cc
-            src/action_debug_poser_stylo.cc
+            src/action_debug_arete.cc
+            src/action_debug_position.cc
             src/api.cc
             src/arete.cc
             src/carte.cc
