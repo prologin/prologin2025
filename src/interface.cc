@@ -159,6 +159,9 @@ std::ostream& operator<<(std::ostream& os, erreur v)
     case COULEUR_INVALIDE:
         os << "COULEUR_INVALIDE";
         break;
+    case ARETE_INVALIDE:
+        os << "ARETE_INVALIDE";
+        break;
     }
     return os;
 }

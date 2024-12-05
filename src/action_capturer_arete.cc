@@ -33,12 +33,12 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
 int ActionCapturerArete::check(const GameState& st) const
 {
     if (!st.carte.arete_exists(id_))
-        return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
+        return ARETE_INVALIDE;
     const Arete& arete = st.carte.get_arete(id_);
     if (arete.get_proprietaire() != PERSONNE)
         return DEJA_CAPTURE;
     if (!arete.is_part_of_cluster())
-        return DEJA_CAPTURE; //TODO replace error by ARETE_INVALIDE after yml regen
+        return ARETE_INVALIDE;
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1)
     {
         // On joue la couleur qu'on veut
