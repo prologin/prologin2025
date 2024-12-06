@@ -39,9 +39,9 @@ bool Arete::set_proprietaire(enum appartenance p)
     return true;
 }
 
-std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
+const std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
 {
-    return std::pair<const Noeud&, const Noeud&>(noeud0, noeud1);
+    return std::make_pair(std::ref(noeud0), std::ref(noeud1));
 }
 
 bool Arete::is_part_of_cluster() const

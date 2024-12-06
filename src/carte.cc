@@ -27,12 +27,13 @@ Arete& Carte::get_arete(unsigned int id) const
     throw std::out_of_range("get_arete: pas d'arête");
 }
 
-const Noeud& Carte::get_noeud(unsigned int id) const
+Noeud& Carte::get_noeud(unsigned int id) const
 {
-    for (const Noeud& n : noeuds)
+    for (uint i = 0; i < noeuds.size(); i++)
     {
-        if (n.get_id() == id)
-            return n;
+        Noeud& a = const_cast<Noeud&>(noeuds[i]);
+        if (a.get_id() == id)
+            return a;
     }
     throw std::out_of_range("get_noeud: pas de noeud");
 }

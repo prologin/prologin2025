@@ -20,5 +20,5 @@ public:
     Arete& get_arete(unsigned int id) const;
     std::vector<Noeud> get_noeuds() const;
     bool noeud_exists(unsigned int id) const;
-    const Noeud& get_noeud(unsigned int id) const;
+    Noeud& get_noeud(unsigned int id) const;
 };
