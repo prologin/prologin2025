@@ -3,6 +3,8 @@
 
 #include "contraction.hh"
 
+#include <iostream>
+
 // Ray-casting algorithm
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
 {
@@ -31,9 +33,11 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
     return (crossings % 2) != 0;
 }
 
-std::vector<int> get_cycle_from_arete(int id_arete, Carte carte)
+std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
 {
     std::vector<int> cycle;
+    if (carte.get_arete(id_arete).get_proprietaire() == PERSONNE)
+        return cycle;
     cycle.push_back(carte.get_arete(id_arete).get_noeuds().first.get_id());
     cycle.push_back(carte.get_arete(id_arete).get_noeuds().second.get_id());
     while (cycle[0] != cycle[cycle.size() - 1])
@@ -41,7 +45,9 @@ std::vector<int> get_cycle_from_arete(int id_arete, Carte carte)
         uint i = 0;
         for (; i < carte.get_aretes().size(); i++)
         {
-            Arete& cur_arete = carte.get_aretes()[i];
+            const Arete& cur_arete = carte.get_arete(i);
+            if (cur_arete.get_proprietaire() == PERSONNE)
+                continue;
             if (cur_arete.get_noeuds().first.get_id() == cycle[cycle.size() - 1]
                 && cur_arete.get_noeuds().second.get_id() != cycle[cycle.size() - 2])
             {
@@ -64,5 +70,6 @@ std::vector<int> get_cycle_from_arete(int id_arete, Carte carte)
             return cycle;
         }
     }
+    cycle.pop_back();
     return cycle;
 }

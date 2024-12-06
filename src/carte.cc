@@ -16,10 +16,11 @@ std::vector<Noeud> Carte::get_noeuds() const
     return noeuds;
 }
 
-const Arete& Carte::get_arete(unsigned int id) const
+Arete& Carte::get_arete(unsigned int id) const
 {
-    for (const Arete& a : aretes)
+    for (uint i = 0; i < aretes.size(); i++)
     {
+        Arete& a = const_cast<Arete&>(aretes[i]);
         if (a.get_id() == id)
             return a;
     }

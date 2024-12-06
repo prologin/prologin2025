@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (c) 2012-2025 Association Prologin <association@prologin.org>
 
+#pragma once
+
 #include <vector>
 
 #include "arete.hh"
@@ -15,7 +17,7 @@ public:
     Carte() = default;
     std::vector<Arete> get_aretes() const;
     bool arete_exists(unsigned int id) const;
-    const Arete& get_arete(unsigned int id) const;
+    Arete& get_arete(unsigned int id) const;
     std::vector<Noeud> get_noeuds() const;
     bool noeud_exists(unsigned int id) const;
     const Noeud& get_noeud(unsigned int id) const;

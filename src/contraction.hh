@@ -6,4 +6,4 @@
 #include "carte.hh"
 
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon);
-std::vector<int> get_cycle_from_arete(int id_arete, Carte carte);
+std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte);
