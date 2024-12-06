@@ -41,6 +41,7 @@ def build(bld):
             src/api.cc
             src/arete.cc
             src/carte.cc
+            src/contraction.cc
             src/entry.cc
             src/game_state.cc
             src/interface.cc

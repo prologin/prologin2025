@@ -1,34 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (c) 2012-2020 Association Prologin <association@prologin.org>
+// Copyright (c) 2012-2025 Association Prologin <association@prologin.org>
 
 #include "actions.hh"
 
 #include "constant.hh"
-
-// Ray-casting algorithm
-bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
-    int crossings = 0;
-    ssize_t n = polygon.size();
-    auto [px, py] = p.get_coord();
-
-    for (ssize_t i = 0; i < n; ++i) {
-        const Noeud& a = polygon[i];
-        const Noeud& b = polygon[(i + 1) % n];
-
-        auto [ax, ay] = a.get_coord();
-        auto [bx, by] = b.get_coord();
-
-        if ((ay > py) != (by > py)) {
-            double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
-
-            if (intersectionX >= px) {
-                crossings++;
-            }
-        }
-    }
-
-    return (crossings % 2) != 0;
-}
 
 int ActionCapturerArete::check(const GameState& st) const
 {
@@ -47,13 +22,19 @@ int ActionCapturerArete::check(const GameState& st) const
     {
         // Il y a 1 ou 2 couleur(s) à jouer
     }
-    //TODO verify the color of the arete and the colors that the player can play
-    //TODO verify that there is a free arete that has a correct color
+    if (arete.get_couleur() != st.couleurs_a_jouer.first &&
+        arete.get_couleur() != st.couleurs_a_jouer.second)
+    {
+        return COULEUR_INVALIDE;
+    }
+    //TODO verify that the noeuds can have one more arete
+    //TODO verify that there is a free arete that has a correct color (probably in gamedata)
     return OK;
 }
 
 void ActionCapturerArete::apply_on(GameState* st) const
 {
    auto arete = st->carte.get_arete(id_);
-   arete.set_proprietaire(JOUEUR_1); //TODO give the correct player ID
+   arete.set_proprietaire(st->joueur_actuel);
+   //TODO verify contraction
 }
