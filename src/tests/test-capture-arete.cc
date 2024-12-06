@@ -4,7 +4,8 @@
 
 TEST_F(ApiTestSanteny, TestPriseAreteValide)
 {
-    const auto& st = api->game_state();
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
     ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), PERSONNE);
     ASSERT_EQ(api->capturer_arete(0), OK);
     ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), JOUEUR_1);

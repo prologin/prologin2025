@@ -30,5 +30,5 @@ TEST_F(ApiTestSanteny, TestContractionGetComplique)
     carte.get_arete(9).set_proprietaire(JOUEUR_1);
     carte.get_arete(14).set_proprietaire(JOUEUR_2);
     carte.get_arete(16).set_proprietaire(JOUEUR_1);
-    ASSERT_EQ(get_cycle_from_arete(2, st.carte).size(), 7);
+    ASSERT_EQ(get_cycle_from_arete(0, st.carte).size(), 7);
 }

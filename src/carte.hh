@@ -13,6 +13,7 @@ class Carte {
     std::vector<Arete> aretes;
 
 public:
+    Carte(std::ifstream& mapfile);
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte() = default;
     std::vector<Arete> get_aretes() const;
