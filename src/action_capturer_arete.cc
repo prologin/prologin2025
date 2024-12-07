@@ -37,5 +37,6 @@ void ActionCapturerArete::apply_on(GameState* st) const
 {
    Arete& arete = st->carte.get_arete(id_);
    arete.set_proprietaire(st->joueur_actuel);
+   st->arete_prise = arete.get_id();
    //TODO verify contraction
 }

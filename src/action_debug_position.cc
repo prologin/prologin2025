@@ -10,5 +10,5 @@ int ActionDebugPosition::check(const GameState& st) const
 
 void ActionDebugPosition::apply_on(GameState* st) const
 {
-    st->dubug_pos(pos_, caillou_);
+    st->debug_pos(pos_, caillou_);
 }

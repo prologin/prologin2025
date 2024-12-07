@@ -28,12 +28,12 @@ GameState* GameState::copy() const
     return new GameState(*this);
 }
 
-void GameState::dubug_arete(unsigned int id, caillou_debug caillou)
+void GameState::debug_arete(unsigned int id, caillou_debug caillou)
 {
     historique.push_back(Debug{0, 0, id, caillou, false});
 }
 
-void GameState::dubug_pos(position pos, caillou_debug caillou)
+void GameState::debug_pos(position pos, caillou_debug caillou)
 {
     historique.push_back(Debug{pos.x, pos.y, 0, caillou, true});
 }
@@ -94,6 +94,21 @@ void GameState::dump_debug(std::ostringstream& dumposs) const
     dumposs << "\"\"\"\n";
 }
 
+void GameState::dump_contraction(std::ostringstream& dumposs) const
+{
+    dumposs << "Historique_contraction={";
+    if (contraction.noeuds.size() > 0)
+    {
+        dumposs << "representant=" << contraction.representant;
+        dumposs << ", noeuds=";
+        for (int n: contraction.noeuds)
+        {
+            dumposs << n << ", ";
+        }
+    }
+    dumposs << "}\n";
+}
+
 void GameState::dump(std::ostringstream& dumposs) const
 {
     dumposs << "[Tour " << tour << "]\n";
@@ -102,11 +117,10 @@ void GameState::dump(std::ostringstream& dumposs) const
     dumposs << "Joueur=" << joueur_actuel << "\n";
     dumposs << "Score_J1=" << players_[0]->score << "\n";
     dumposs << "Score_J2=" << players_[1]->score << "\n";
-    //TODO arete prise
+    dumposs << "Arete_prise=" << arete_prise << "\n";
     dumposs << "Couleur_1=" << couleurs_a_jouer.first << "\n";
     dumposs << "Couleur_2=" << couleurs_a_jouer.second << "\n";
     dump_debug(dumposs);
-    dumposs << "Historique_contraction={";
-    //TODO contraction
+    dump_contraction(dumposs);
     dumposs << "}\n";
 }

@@ -22,6 +22,12 @@ struct Debug
     bool is_pos;
 };
 
+struct Contraction
+{
+    std::vector<int> noeuds;
+    int representant;
+};
+
 class GameState final : public rules::GameState
 {
 public:
@@ -29,6 +35,8 @@ public:
     Carte carte;
     enum appartenance joueur_actuel = PERSONNE;
     std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
+    int arete_prise = -1;
+    Contraction contraction;
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, std::string& tomlfile);
@@ -37,8 +45,8 @@ public:
 
     GameState* copy() const override;
 
-    void dubug_arete(unsigned int id, caillou_debug caillou);
-    void dubug_pos(position pos, caillou_debug caillou);
+    void debug_arete(unsigned int id, caillou_debug caillou);
+    void debug_pos(position pos, caillou_debug caillou);
 
     bool annuler();
 
@@ -50,4 +58,5 @@ private:
     void dump_aretes(std::ostringstream& os) const;
     void dump_carte(std::ostringstream& dumposs) const;
     void dump_debug(std::ostringstream& dumposs) const;
+    void dump_contraction(std::ostringstream& dumposs) const;
 };

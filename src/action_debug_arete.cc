@@ -16,5 +16,5 @@ int ActionDebugArete::check(const GameState& st) const
 
 void ActionDebugArete::apply_on(GameState* st) const
 {
-    st->dubug_arete(id_, caillou_);
+    st->debug_arete(id_, caillou_);
 }
