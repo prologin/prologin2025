@@ -125,7 +125,7 @@ Noeud& Carte::get_noeud(unsigned int id) const
 {
     for (uint i = 0; i < noeuds.size(); i++)
     {
-        Noeud& a = const_cast<Noeud&>(noeuds[i]);
+        Noeud& n = const_cast<Noeud&>(noeuds[i]);
         if (n.get_id() == id)
             return n;
     }
