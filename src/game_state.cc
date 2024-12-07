@@ -28,6 +28,16 @@ GameState* GameState::copy() const
     return new GameState(*this);
 }
 
+void GameState::dubug_arete(unsigned int id, caillou_debug caillou)
+{
+    historique.push_back(Debug{0, 0, id, caillou, false});
+}
+
+void GameState::dubug_pos(position pos, caillou_debug caillou)
+{
+    historique.push_back(Debug{pos.x, pos.y, 0, caillou, true});
+}
+
 /* DUMPER FOR GAME STATE */
 
 void GameState::dump_noeuds(std::ostringstream& os) const
@@ -72,15 +82,14 @@ void GameState::dump_debug(std::ostringstream& dumposs) const
     {
         if (debug.is_pos)
         {
-        	dumposs << debug.donnee.debug_pos.x << " ";
-        	dumposs << debug.donnee.debug_pos.y << " ";
-        	dumposs << debug.donnee.debug_pos.couleur << "\n";
+        	dumposs << debug.x << " ";
+        	dumposs << debug.y << " ";
         }
         else
         {
-            dumposs << debug.donnee.debug_arete.id_arete << " ";
-            dumposs << debug.donnee.debug_arete.couleur << "\n";
+            dumposs << debug.id_arete << " ";
         }
+      	dumposs << debug.couleur << "\n";
     }
     dumposs << "\"\"\"\n";
 }

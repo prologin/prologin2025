@@ -12,28 +12,13 @@
 
 #include "carte.hh"
 
-struct DebugArete
-{
-    unsigned int id_arete;
-    caillou_debug couleur;
-};
-
-struct DebugPos
-{
-    int x;
-    int y;
-    caillou_debug couleur;
-};
-
-union DebugUnion
-{
-    DebugArete debug_arete;
-    DebugPos debug_pos;
-};
 
 struct Debug
 {
-    DebugUnion donnee;
+    int x;
+    int y;
+    unsigned int id_arete;
+    caillou_debug couleur;
     bool is_pos;
 };
 
@@ -51,6 +36,9 @@ public:
     ~GameState() override = default;
 
     GameState* copy() const override;
+
+    void dubug_arete(unsigned int id, caillou_debug caillou);
+    void dubug_pos(position pos, caillou_debug caillou);
 
     bool annuler();
 

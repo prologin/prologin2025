@@ -5,11 +5,16 @@
 
 int ActionDebugArete::check(const GameState& st) const
 {
-    // FIXME
-    return 0;
+    if (caillou_ != PAS_DE_CAILLOU && caillou_ != CAILLOU_BLEU
+        && caillou_ != CAILLOU_JAUNE && caillou_ != CAILLOU_ROUGE
+        && caillou_ != CAILLOU_VERT)
+        return COULEUR_INVALIDE;
+    if (!st.carte.arete_exists(id_))
+        return ARETE_INVALIDE;
+    return OK;
 }
 
 void ActionDebugArete::apply_on(GameState* st) const
 {
-    // FIXME
+    st->dubug_arete(id_, caillou_);
 }

@@ -5,11 +5,10 @@
 
 int ActionDebugPosition::check(const GameState& st) const
 {
-    // FIXME
-    return 0;
+    return OK;
 }
 
 void ActionDebugPosition::apply_on(GameState* st) const
 {
-    // FIXME
+    st->dubug_pos(pos_, caillou_);
 }
