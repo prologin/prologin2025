@@ -27,6 +27,12 @@ public:
 
     GameState* copy() const override;
 
-
     bool annuler();
+
+    [[nodiscard]] void dump(std::ostringstream& dumposs) const;
+private:
+    void dump_noeuds(std::ostringstream& os) const;
+    void dump_aretes(std::ostringstream& os) const;
+    void dump_carte(std::ostringstream& dumposs) const;
+    void dump_debug(std::ostringstream& dumposs) const;
 };

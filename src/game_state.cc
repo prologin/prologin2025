@@ -3,6 +3,8 @@
 
 #include "game_state.hh"
 
+#include <sstream>
+
 #include "noeud.hh"
 #include "arete.hh"
 
@@ -24,4 +26,65 @@ GameState::GameState(const rules::Players& players, std::string& tomlfile)
 GameState* GameState::copy() const
 {
     return new GameState(*this);
+}
+
+/* DUMPER FOR GAME STATE */
+
+void GameState::dump_noeuds(std::ostringstream& os) const
+{
+    for (const auto& noeud : carte.get_noeuds())
+    {
+        os << noeud.get_couleur() << " ";          // Couleur
+        os << noeud.get_coord().first << " ";      // X
+        os << noeud.get_coord().second << " ";     // Y
+        os << noeud.get_gain() << " ";             // Gain
+        os << noeud.get_representant_id() << "\n"; // Représentant
+    }
+}
+
+void GameState::dump_aretes(std::ostringstream& os) const
+{
+    for (const auto& arete : carte.get_aretes())
+    {
+        os << arete.get_couleur() << " ";
+        os << arete.get_noeuds().first.get_id() << " ";
+        os << arete.get_noeuds().second.get_id() << " ";
+        os << arete.get_proprietaire() - JOUEUR_1 + 1 << " ";
+        os << arete.is_part_of_cluster() << " ";
+    }
+}
+
+void GameState::dump_carte(std::ostringstream& dumposs) const
+{
+    dumposs << "[[Carte]]\n";
+    dumposs << "Noeuds = \"\"\"\n";
+    dump_noeuds(dumposs);
+    dumposs << "\"\"\"\n";
+    dumposs << "Aretes = \"\"\"\n";
+    dump_aretes(dumposs);
+    dumposs << "\"\"\"\n";
+}
+
+void GameState::dump_debug(std::ostringstream& dumposs) const
+{
+    dumposs << "Debug=\"\"\"\n";
+    //TODO
+    dumposs << "\"\"\"\n";
+}
+
+void GameState::dump(std::ostringstream& dumposs) const
+{
+    dumposs << "[Tour " << tour << "]\n";
+    dump_carte(dumposs);
+    dumposs << "[[Metadonnees]]\n";
+    dumposs << "Joueur=" << joueur_actuel << "\n";
+    dumposs << "Score_J1=" << players_[0]->score << "\n";
+    dumposs << "Score_J2=" << players_[1]->score << "\n";
+    //TODO arete prise
+    dumposs << "Couleur_1=" << couleurs_a_jouer.first << "\n";
+    dumposs << "Couleur_2=" << couleurs_a_jouer.second << "\n";
+    dump_debug(dumposs);
+    dumposs << "Historique_contraction={";
+    //TODO contraction
+    dumposs << "}\n";
 }
