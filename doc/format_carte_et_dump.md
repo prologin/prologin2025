@@ -20,12 +20,12 @@ Couleur ID_1 ID_2
 ```
 ## Dump
 - ``Joueur`` est le joueur qui a joué durant ce tour (1 ou 2).
+- ``Représentant`` est l'id du noeud représentant de l'amas. Si le noeud n'en fait pas parti, c'est lui-même.
 - ``Propriétaire`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
 - ``Historique_contraction`` peut être vide.
 - ``Caillou`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
-- ``Validité`` représente si une arrête est toujours une arête. Sinon elle fait parti d'un super-noeud. Si l'arête est valide ``1``, ``0`` sinon.
-- ``Amas`` est à ``1`` si l'arête est dans un cluster sinon ``0``.
+- ``Amas`` est à ``1`` si l'arête est dans un amas sinon ``0``.
 ```toml
 [Tour 1]
 [[Carte]]
@@ -34,7 +34,7 @@ Couleur X Y Gain Représentant
 ...
 """
 Aretes="""
-Couleur ID_1 ID_2 Propriétaire Validité Amas
+Couleur ID_1 ID_2 Propriétaire Amas
 ...
 """
 Joueur=int
