@@ -12,6 +12,31 @@
 
 #include "carte.hh"
 
+struct DebugArete
+{
+    unsigned int id_arete;
+    caillou_debug couleur;
+};
+
+struct DebugPos
+{
+    int x;
+    int y;
+    caillou_debug couleur;
+};
+
+union DebugUnion
+{
+    DebugArete debug_arete;
+    DebugPos debug_pos;
+};
+
+struct Debug
+{
+    DebugUnion donnee;
+    bool is_pos;
+};
+
 class GameState final : public rules::GameState
 {
 public:
@@ -31,6 +56,8 @@ public:
 
     [[nodiscard]] void dump(std::ostringstream& dumposs) const;
 private:
+    std::vector<Debug> historique;
+
     void dump_noeuds(std::ostringstream& os) const;
     void dump_aretes(std::ostringstream& os) const;
     void dump_carte(std::ostringstream& dumposs) const;

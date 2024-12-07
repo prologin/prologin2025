@@ -68,7 +68,20 @@ void GameState::dump_carte(std::ostringstream& dumposs) const
 void GameState::dump_debug(std::ostringstream& dumposs) const
 {
     dumposs << "Debug=\"\"\"\n";
-    //TODO
+    for (const Debug& debug : historique)
+    {
+        if (debug.is_pos)
+        {
+        	dumposs << debug.donnee.debug_pos.x << " ";
+        	dumposs << debug.donnee.debug_pos.y << " ";
+        	dumposs << debug.donnee.debug_pos.couleur << "\n";
+        }
+        else
+        {
+            dumposs << debug.donnee.debug_arete.id_arete << " ";
+            dumposs << debug.donnee.debug_arete.couleur << "\n";
+        }
+    }
     dumposs << "\"\"\"\n";
 }
 
