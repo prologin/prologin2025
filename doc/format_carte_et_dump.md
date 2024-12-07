@@ -37,8 +37,8 @@ Aretes="""
 Couleur ID_1 ID_2 Propriétaire Amas
 ...
 """
-Joueur=int
 [[Metadonnees]]
+Joueur=int
 Score_J1=int
 Score_J2=int
 Arete_prise=int
