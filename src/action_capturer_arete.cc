@@ -5,6 +5,32 @@
 
 #include "constant.hh"
 
+
+// FIXME Place this function in arete.hh? (Less optimised if we check all the aretes for one neud). Can it be optimised?
+bool checkNoeuds(const Noeud& node_zero, const Noeud& node_one, const std::vector<Arete>& aretes) {
+    int count_zero = 0;
+    int count_one = 0;
+
+    for (const Arete& arete : aretes) {
+        if (arete.get_noeuds().first.get_id() == node_zero.get_id() || arete.get_noeuds().second.get_id() == node_zero.get_id()) {
+            count_zero++;
+            if (count_zero >= 2) {
+                return false;
+            }
+        }
+        
+        if (arete.get_noeuds().first.get_id() == node_one.get_id() || arete.get_noeuds().second.get_id() == node_one.get_id()) {
+            count_one++;
+            if (count_one >= 2) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+
 int ActionCapturerArete::check(const GameState& st) const
 {
     if (!st.carte.arete_exists(id_))
@@ -28,8 +54,15 @@ int ActionCapturerArete::check(const GameState& st) const
             return COULEUR_INVALIDE;
         }
     }
-    //TODO verify that the noeuds can have one more arete
+    // Verify that the noeuds can have one more arete
+    const Noeud& node_zero = arete.get_noeuds().first;
+    const Noeud& node_one = arete.get_noeuds().second;
+    const std::vector<Arete> aretes = st.carte.get_aretes();
+    if (!checkNoeuds(node_zero, node_one, aretes))
+        return ARETE_INVALIDE; 
+    
     //TODO verify that there is a free arete that has a correct color (probably in gamedata)
+    //TODO verify that no edges have been played in this round
     return OK;
 }
 
