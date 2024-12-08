@@ -66,10 +66,42 @@ int ActionCapturerArete::check(const GameState& st) const
     return OK;
 }
 
+// FIXME Opti this function. Put this in contraction.** file.
+void contract_cycle(const std::vector<int> cycle, GameState* st) {
+    // Transforme cycle with noeud
+    std::vector<Noeud> polygon;
+    for (const int& node_id : cycle) {
+        const Noeud& noeud = st->carte.get_noeud(node_id);
+        polygon.push_back(noeud);
+    }
+
+    // Récupérer tous les noeuds concernés par cette contraction
+    std::vector<Noeud> noeuds_concernes;
+    for (const Noeud& noeud : st->carte.get_noeuds()) {
+        if (is_noeud_in_polygon(noeud, polygon)) {
+            noeuds_concernes.push_back(noeud);
+        }
+    }
+    if (noeuds_concernes.empty()) {
+        return;
+    }
+   
+    // Contracter les noeuds sur le representant
+    Noeud representant = noeuds_concernes.front(); // Choisir un nœud comme représentant
+    for (Noeud& noeud : noeuds_concernes) {
+        // TODO Update representant (pointer)
+        // TODO Update gains (addition)
+    }
+}
+
 void ActionCapturerArete::apply_on(GameState* st) const
 {
-   Arete& arete = st->carte.get_arete(id_);
-   arete.set_proprietaire(st->joueur_actuel);
-   st->arete_prise = arete.get_id();
-   //TODO verify contraction
+    Arete& arete = st->carte.get_arete(id_);
+    arete.set_proprietaire(st->joueur_actuel);
+    // Vérifie s'il y a besoin de faire une contraction
+    const std::vector<int> cycle = get_cycle_from_arete(id_, st->carte);
+    if (cycle.empty())
+        return;
+    // Faire le contraction
+    contract_cycle(cycle, st);
 }

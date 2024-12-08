@@ -8,6 +8,7 @@
 #include "actions.hh"
 #include "constant.hh"
 #include "game_state.hh"
+#include "contraction.hh"
 
 class ActionCapturerArete : public rules::Action<GameState>
 {
