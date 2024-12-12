@@ -7,7 +7,8 @@
 
 
 // FIXME Place this function in arete.hh? (Less optimised if we check all the aretes for one neud). Can it be optimised?
-bool checkNoeuds(const Noeud& node_zero, const Noeud& node_one, const std::vector<Arete>& aretes) {
+bool checkNoeuds(const Noeud& node_zero, const Noeud& node_one, const std::vector<Arete>& aretes)
+{
     int count_zero = 0;
     int count_one = 0;
 
@@ -33,6 +34,8 @@ bool checkNoeuds(const Noeud& node_zero, const Noeud& node_one, const std::vecto
 
 int ActionCapturerArete::check(const GameState& st) const
 {
+    if (st.a_joue) // À déjà joué
+        return A_DEJA_JOUE;
     if (!st.carte.arete_exists(id_))
         return ARETE_INVALIDE;
     const Arete& arete = st.carte.get_arete(id_);
@@ -40,6 +43,7 @@ int ActionCapturerArete::check(const GameState& st) const
         return DEJA_CAPTURE;
     if (arete.is_part_of_cluster())
         return ARETE_INVALIDE;
+    //TODO verify that no edges have been played in this round
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1)
     {
         // On joue la couleur qu'on veut
@@ -59,10 +63,9 @@ int ActionCapturerArete::check(const GameState& st) const
     const Noeud& node_one = arete.get_noeuds().second;
     const std::vector<Arete> aretes = st.carte.get_aretes();
     if (!checkNoeuds(node_zero, node_one, aretes))
-        return ARETE_INVALIDE; 
+        return NOEUD_INVALIDE;
     
     //TODO verify that there is a free arete that has a correct color (probably in gamedata)
-    //TODO verify that no edges have been played in this round
     return OK;
 }
 

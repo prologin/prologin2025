@@ -60,9 +60,11 @@ enum:
     enum_summary: "Erreurs possibles après avoir effectué une action"
     enum_field:
       - [ok, "L'action a été effectuée avec succès"]
-      - [deja_capture, "Vous avez déjà capturé pendant ce tour"]
+      - [deja_capture, "Cet arête a déjà été capturé"]
+      - [a_deja_joue, "Vous avez déjà capturé pendant ce tour"]
       - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer"]
       - [arete_invalide, "L'arête n'existe pas"]
+      - [noeud_invalide, "Le noeud est invalide"]
   -
     enum_name: appartenance
     enum_summary: "Appartenance d'une arrête"

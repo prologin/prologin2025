@@ -43,8 +43,10 @@ typedef enum erreur
 {
     OK, ///< L'action a été effectuée avec succès
     DEJA_CAPTURE, ///< Vous avez déjà capturé pendant ce tour
+    A_DEJA_JOUE,
     COULEUR_INVALIDE, ///< La couleur de l'arête ne correspond pas à une des couleurs à jouer
     ARETE_INVALIDE, ///< L'arête n'existe pas
+    NOEUD_INVALIDE,
 } erreur;
 
 /// Appartenance d'une arrête
