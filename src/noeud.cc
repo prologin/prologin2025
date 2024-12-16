@@ -6,9 +6,15 @@ Noeud::Noeud(unsigned int id, char gain, std::pair<int, int> coord, unsigned cha
     representant = std::make_shared<Noeud>(*this);
 }
 
-char Noeud::get_gain() const
+int Noeud::get_gain() const
 {
     return representant->gain;
+}
+
+bool Noeud::set_gain(int g)
+{
+    gain = g;
+    return is_part_of_cluster();
 }
 
 unsigned char Noeud::get_couleur() const
@@ -29,6 +35,11 @@ unsigned int Noeud::get_id() const
 unsigned int Noeud::get_representant_id() const
 {
     return representant->id;
+}
+
+void Noeud::set_representant(std::shared_ptr<Noeud> rep)
+{
+    representant = rep;
 }
 
 bool Noeud::is_part_of_cluster() const

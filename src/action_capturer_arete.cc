@@ -3,6 +3,8 @@
 
 #include "actions.hh"
 
+#include <algorithm>
+
 #include "constant.hh"
 
 
@@ -70,31 +72,44 @@ int ActionCapturerArete::check(const GameState& st) const
 }
 
 // FIXME Opti this function. Put this in contraction.** file.
-void contract_cycle(const std::vector<int> cycle, GameState* st) {
+unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
+{
+    unsigned int score_gagnee = 0;
+    int gain_nouveau_noeud = 0;
     // Transforme cycle with noeud
     std::vector<Noeud> polygon;
-    for (const int& node_id : cycle) {
+    for (const int& node_id : cycle)
+    {
         const Noeud& noeud = st->carte.get_noeud(node_id);
+        score_gagnee += noeud.get_gain();
         polygon.push_back(noeud);
     }
 
     // Récupérer tous les noeuds concernés par cette contraction
-    std::vector<Noeud> noeuds_concernes;
-    for (const Noeud& noeud : st->carte.get_noeuds()) {
-        if (is_noeud_in_polygon(noeud, polygon)) {
+    std::vector<std::shared_ptr<Noeud>> noeuds_concernes;
+    for (const Noeud& n : st->carte.get_noeuds())
+    {
+        score_gagnee += n.get_gain();
+        if (is_noeud_in_polygon(n, polygon))
+        {
+            gain_nouveau_noeud += n.get_gain();
+            std::shared_ptr<Noeud> noeud = std::make_shared<Noeud>(n); // moyen sûr, peut-être faire une nouvelle méthode de la carte pour récupérer directement le vecteur de pointeurs partagés
             noeuds_concernes.push_back(noeud);
         }
     }
-    if (noeuds_concernes.empty()) {
-        return;
+    if (noeuds_concernes.empty())
+    {
+        return score_gagnee;
     }
    
     // Contracter les noeuds sur le representant
-    Noeud representant = noeuds_concernes.front(); // Choisir un nœud comme représentant
-    for (Noeud& noeud : noeuds_concernes) {
-        // TODO Update representant (pointer)
-        // TODO Update gains (addition)
+    std::shared_ptr<Noeud> representant = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
+    representant->set_gain(gain_nouveau_noeud);
+    for (std::shared_ptr<Noeud> noeud : noeuds_concernes)
+    {
+        noeud->set_representant(representant);
     }
+    // TODO coriger la couleur du représentant
 }
 
 void ActionCapturerArete::apply_on(GameState* st) const
@@ -105,6 +120,6 @@ void ActionCapturerArete::apply_on(GameState* st) const
     const std::vector<int> cycle = get_cycle_from_arete(id_, st->carte);
     if (cycle.empty())
         return;
-    // Faire le contraction
+    // TODO Faire le contraction
     contract_cycle(cycle, st);
 }
