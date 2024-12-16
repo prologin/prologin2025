@@ -120,6 +120,7 @@ void ActionCapturerArete::apply_on(GameState* st) const
     const std::vector<int> cycle = get_cycle_from_arete(id_, st->carte);
     if (cycle.empty())
         return;
+    st->historique.push_back({player_id_, id_});
     // TODO Faire le contraction
     contract_cycle(cycle, st);
 }
