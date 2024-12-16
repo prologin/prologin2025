@@ -13,13 +13,19 @@ int Noeud::get_gain() const
 
 bool Noeud::set_gain(int g)
 {
-    gain = g;
+    representant->gain = g;
     return is_part_of_cluster();
 }
 
 unsigned char Noeud::get_couleur() const
 {
     return representant->couleur;
+}
+
+bool Noeud::set_couleur(unsigned char c)
+{
+    representant->couleur = c;
+    return is_part_of_cluster();
 }
 
 std::pair<int, int> Noeud::get_coord() const

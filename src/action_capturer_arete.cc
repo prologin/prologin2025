@@ -89,7 +89,6 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
     std::vector<std::shared_ptr<Noeud>> noeuds_concernes;
     for (const Noeud& n : st->carte.get_noeuds())
     {
-        score_gagnee += n.get_gain();
         if (is_noeud_in_polygon(n, polygon))
         {
             gain_nouveau_noeud += n.get_gain();
@@ -97,19 +96,20 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
             noeuds_concernes.push_back(noeud);
         }
     }
-    if (noeuds_concernes.empty())
+    if (noeuds_concernes.empty()) // TODO Ca peut etre vide ?
     {
-        return score_gagnee;
+        return 0;
     }
    
     // Contracter les noeuds sur le representant
     std::shared_ptr<Noeud> representant = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
     representant->set_gain(gain_nouveau_noeud);
+    representant->set_couleur(st->carte.get_arete(st->historique.back().arete_id).get_couleur());
     for (std::shared_ptr<Noeud> noeud : noeuds_concernes)
     {
         noeud->set_representant(representant);
     }
-    // TODO coriger la couleur du représentant
+    return score_gagnee;
 }
 
 void ActionCapturerArete::apply_on(GameState* st) const

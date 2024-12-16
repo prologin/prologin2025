@@ -20,8 +20,9 @@ public:
     Noeud(const Noeud& other) = default;
 
     int get_gain() const;
-   	bool set_gain(int gain);
+   	bool set_gain(int g);
     unsigned char get_couleur() const;
+    bool set_couleur(unsigned char c);
     std::pair<int, int> get_coord() const;
     unsigned int get_id() const; // Signature cohérente avec les arêtes
     unsigned int get_representant_id() const;
