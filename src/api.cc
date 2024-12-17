@@ -18,28 +18,43 @@ Api::Api(std::unique_ptr<GameState> game_state,
 
 noeud Api::info_noeud(int id)
 {
-    // TODO
-    abort();
+    Noeud& noeud = game_state_->carte.get_noeud(id);
+
+    int id_noeud = noeud.get_id();
+    position pos;
+    pos.x = noeud.get_coord().first;
+    pos.y = noeud.get_coord().second;
+    int couleur_noeud = noeud.get_couleur();
+    int id_repr = noeud.get_representant_id();
+    int gain = noeud.get_gain();
+
+    return { id_noeud, pos, couleur_noeud, id_repr, gain };
 }
 arete Api::info_arete(int id)
 {
-    // TODO
-    abort();
+    Arete& arete = game_state_->carte.get_arete(id);
+
+    int id_arete = arete.get_id();
+    int bout_0 = arete.get_noeuds().first.get_id();
+    int bout_1 = arete.get_noeuds().second.get_id();
+    int couleur_arete = arete.get_couleur();
+
+    return { id_arete, bout_0, bout_1, couleur_arete };
 }
 carte Api::info_carte()
 {
     // TODO
-    abort();
+    Carte& carte = game_state_->carte;
+
+    // TODO
 }
 couleurs Api::info_couleur_a_jouer()
 {
-    // TODO
-    abort();
+    return { game_state_->couleurs_a_jouer.first, game_state_->couleurs_a_jouer.second };
 }
 int Api::score(int joueur)
 {
-    // TODO
-    abort();
+    return players_[joueur].score;
 }
 std::vector<action_hist> Api::historique()
 {
@@ -48,18 +63,20 @@ std::vector<action_hist> Api::historique()
 }
 int Api::constante_k()
 {
-    // TODO
-    abort();
+    return (
+        game_state_->tour * 101
+        + game_state_->carte.get_aretes().size * 7
+        + game_state_->carte.get_noeuds().size * 17
+        + game_state_->joueur_actuel * 661
+    ) % 43;
 }
 int Api::moi()
 {
-    // TODO
-    abort();
+    return player_->id;
 }
 int Api::adversaire()
 {
-    // TODO
-    abort();
+    return 1 - player_->id;
 }
 bool Api::annuler()
 {
@@ -68,8 +85,7 @@ bool Api::annuler()
 }
 int Api::tour_actuel()
 {
-    // TODO
-    abort();
+    return game_state_->tour;
 }
 void Api::afficher_erreur(erreur v)
 {
