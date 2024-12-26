@@ -6,6 +6,7 @@ await app.init({
     antialias: true,
     background: "#2d4f8c",
     height: window.innerHeight,
+    resizeTo: window,
     resolution: devicePixelRatio,
     width: window.innerWidth,
 });

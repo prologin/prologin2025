@@ -11,7 +11,7 @@ export default [
       "camelcase": "error",
       "comma-dangle": ["error", "always-multiline"],
       "comma-spacing": "error",
-      "eqeqeq": "error",
+      "eqeqeq": ["error", "always", { "null": "ignore" }],
       "keyword-spacing": "error",
       "no-constant-binary-expression": "error",
       "no-dupe-keys": "error",
