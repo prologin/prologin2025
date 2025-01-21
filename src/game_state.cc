@@ -5,8 +5,10 @@
 
 #include <sstream>
 
-#include "noeud.hh"
 #include "arete.hh"
+#include "noeud.hh"
+#include "rules.hh"
+
 
 
 GameState::GameState(const rules::Players& players)
@@ -123,4 +125,12 @@ void GameState::dump(std::ostringstream& dumposs) const
     dump_debug(dumposs);
     dump_contraction(dumposs);
     dumposs << "}\n";
+}
+
+void Rules::dump_state(std::ostream& ss) {
+    std::ostringstream s;
+    s << ss.rdbuf();
+    api_->game_state().dump(s);
+    s << "\n"; // If it works, i pay a lot of cookies
+    ss << s.rdbuf();
 }
