@@ -78,10 +78,9 @@ int Api::adversaire()
 {
     return 1 - player_->id;
 }
-bool Api::annuler()
-{
-    // TODO
-    abort();
+bool Api::annuler() {
+  // TODO: Verifier j'ai juste copié de l'année dernière (encore)
+  return game_state_->annuler() && cancel();
 }
 int Api::tour_actuel()
 {
