@@ -46,10 +46,10 @@ void GameState::dump_noeuds(std::ostringstream& os) const
 {
     for (const auto& noeud : carte.get_noeuds())
     {
-        os << noeud.get_couleur() << " ";          // Couleur
+        os << (int) noeud.get_couleur() << " ";          // Couleur
         os << noeud.get_coord().first << " ";      // X
         os << noeud.get_coord().second << " ";     // Y
-        os << noeud.get_gain() << " ";             // Gain
+        os << (int) noeud.get_gain() << " ";             // Gain
         os << noeud.get_representant_id() << "\n"; // Représentant
     }
 }
@@ -58,11 +58,14 @@ void GameState::dump_aretes(std::ostringstream& os) const
 {
     for (const auto& arete : carte.get_aretes())
     {
-        os << arete.get_couleur() << " ";
+        os << (int) arete.get_couleur() << " ";
         os << arete.get_noeuds().first.get_id() << " ";
         os << arete.get_noeuds().second.get_id() << " ";
-        os << arete.get_proprietaire() - JOUEUR_1 + 1 << " ";
-        os << arete.is_part_of_cluster() << " ";
+        if (arete.get_proprietaire() == PERSONNE)
+            os << arete.get_proprietaire() << " ";
+        else
+            os << arete.get_proprietaire() - JOUEUR_1 + 1 << " ";
+        os << arete.is_part_of_cluster() << "\n";
     }
 }
 
@@ -108,7 +111,7 @@ void GameState::dump_contraction(std::ostringstream& dumposs) const
             dumposs << n << ", ";
         }
     }
-    dumposs << "}\n";
+    dumposs << "}";
 }
 
 void GameState::dump(std::ostringstream& dumposs) const
@@ -120,17 +123,16 @@ void GameState::dump(std::ostringstream& dumposs) const
     dumposs << "Score_J1=" << players_[0]->score << "\n";
     dumposs << "Score_J2=" << players_[1]->score << "\n";
     dumposs << "Arete_prise=" << arete_prise << "\n";
-    dumposs << "Couleur_1=" << couleurs_a_jouer.first << "\n";
-    dumposs << "Couleur_2=" << couleurs_a_jouer.second << "\n";
+    dumposs << "Couleur_1=" << (int) couleurs_a_jouer.first << "\n";
+    dumposs << "Couleur_2=" << (int) couleurs_a_jouer.second << "\n";
     dump_debug(dumposs);
     dump_contraction(dumposs);
-    dumposs << "}\n";
+    dumposs << "\n";
 }
 
 void Rules::dump_state(std::ostream& ss) {
     std::ostringstream s;
     s << ss.rdbuf();
-    api_->game_state().dump(s);
-    s << "\n"; // If it works, i pay a lot of cookies
+    api_->game_state().dump(s); // If it works, i pay a lot of cookies
     ss << s.rdbuf();
 }
