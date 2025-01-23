@@ -63,7 +63,6 @@ public:
 
     void dump(std::ostream& dumposs) const;
 private:
-    std::vector<Debug> historique;
 
     void dump_noeuds(std::ostream& os) const;
     void dump_aretes(std::ostream& os) const;
