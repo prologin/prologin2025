@@ -37,6 +37,9 @@ public:
     std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
     Contraction contraction;
+    std::vector<Debug> historique_debugs;
+    std::vector<action_hist> historique_actions;
+
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, std::string& tomlfile);

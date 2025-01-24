@@ -36,7 +36,7 @@ bool checkNoeuds(const Noeud& node_zero, const Noeud& node_one, const std::vecto
 
 int ActionCapturerArete::check(const GameState& st) const
 {
-    if (st.a_joue) // À déjà joué
+    if (st.arete_prise != -1) // À déjà joué
         return A_DEJA_JOUE;
     if (!st.carte.arete_exists(id_))
         return ARETE_INVALIDE;
@@ -104,7 +104,7 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
     // Contracter les noeuds sur le representant
     std::shared_ptr<Noeud> representant = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
     representant->set_gain(gain_nouveau_noeud);
-    representant->set_couleur(st->carte.get_arete(st->historique.back().arete_id).get_couleur());
+    representant->set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
     for (std::shared_ptr<Noeud> noeud : noeuds_concernes)
     {
         noeud->set_representant(representant);
@@ -120,7 +120,7 @@ void ActionCapturerArete::apply_on(GameState* st) const
     const std::vector<int> cycle = get_cycle_from_arete(id_, st->carte);
     if (cycle.empty())
         return;
-    st->historique.push_back({player_id_, id_});
+    st->historique_actions.push_back({player_id_, id_});
     // TODO Faire le contraction
     contract_cycle(cycle, st);
 }
