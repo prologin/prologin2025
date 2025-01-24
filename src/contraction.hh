@@ -4,6 +4,8 @@
 #pragma once
 
 #include "carte.hh"
+#include "game_state.hh"
 
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon);
 std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte);
+unsigned int contract_cycle(const std::vector<int> cycle, GameState* st);
