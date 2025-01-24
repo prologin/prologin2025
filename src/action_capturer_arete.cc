@@ -45,7 +45,6 @@ int ActionCapturerArete::check(const GameState& st) const
         return DEJA_CAPTURE;
     if (arete.is_part_of_cluster())
         return ARETE_INVALIDE;
-    //TODO verify that no edges have been played in this round
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1)
     {
         // On joue la couleur qu'on veut
@@ -67,7 +66,9 @@ int ActionCapturerArete::check(const GameState& st) const
     if (!checkNoeuds(node_zero, node_one, aretes))
         return NOEUD_INVALIDE;
     
-    //TODO verify that there is a free arete that has a correct color (probably in gamedata)
+    if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first) &&
+        !st.carte.free_arete_exists(st.couleurs_a_jouer.second))
+    	throw std::out_of_range("check: On devrait pas arriver là. Aucune arête n'est valide.");
     return OK;
 }
 
@@ -121,6 +122,5 @@ void ActionCapturerArete::apply_on(GameState* st) const
     if (cycle.empty())
         return;
     st->historique_actions.push_back({player_id_, id_});
-    // TODO Faire le contraction
     contract_cycle(cycle, st);
 }

@@ -16,10 +16,13 @@ public:
     Carte(std::ifstream& mapfile);
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte() = default;
+
     std::vector<Arete> get_aretes() const;
     bool arete_exists(unsigned int id) const;
     Arete& get_arete(unsigned int id) const;
     std::vector<Noeud> get_noeuds() const;
     bool noeud_exists(unsigned int id) const;
     Noeud& get_noeud(unsigned int id) const;
+
+    bool free_arete_exists(char couleur) const;
 };

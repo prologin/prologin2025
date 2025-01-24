@@ -141,3 +141,13 @@ bool Carte::noeud_exists(unsigned int id) const
 {
     return id < noeuds.size();
 }
+
+bool Carte::free_arete_exists(char couleur) const
+{
+    for (Arete a : aretes)
+    {
+        if (a.get_couleur() == couleur)
+            return true;
+    }
+    return false;
+}
