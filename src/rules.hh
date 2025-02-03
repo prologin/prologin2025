@@ -32,6 +32,19 @@ public:
     bool is_finished() override;
  	void dump_state(std::ostream& os) override;
 
+	void at_player_start(rules::ClientMessenger_sptr) override;
+	void at_spectator_start(rules::ClientMessenger_sptr) override;
+	void at_player_end(rules::ClientMessenger_sptr) override;
+	void at_spectator_end(rules::ClientMessenger_sptr) override;
+
+ 	void player_turn() override;
+ 	void spectator_turn() override;
+
+  	void start_of_player_turn(uint32_t) override;
+  	void end_of_player_turn(uint32_t) override;
+
+  	void start_of_round() override;
+  	void end_of_round() override;
 
 protected:
     // FIXME: Override turnbased methods here

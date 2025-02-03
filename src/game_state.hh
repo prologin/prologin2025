@@ -32,6 +32,7 @@ class GameState final : public rules::GameState
 {
 public:
     int tour = -1;
+    bool init;
     Carte carte;
     enum appartenance joueur_actuel = PERSONNE;
     std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
@@ -53,6 +54,8 @@ public:
 
 
     [[nodiscard]] bool est_termine() const;
+    void tour_suivant();
+    void debute_tour(int joueur);
     bool annuler();
 
     [[nodiscard]] void dump(std::ostringstream& dumposs) const;

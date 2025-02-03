@@ -142,3 +142,12 @@ bool GameState::est_termine() const
 {
     return !carte.free_arete_exists();
 }
+
+void GameState::tour_suivant() {
+    //TODO
+}
+
+void GameState::debute_tour(int joueur) {
+  tour++;
+  //TODO
+}
