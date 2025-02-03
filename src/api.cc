@@ -43,10 +43,21 @@ arete Api::info_arete(int id)
 }
 carte Api::info_carte()
 {
-    // TODO
-    Carte& carte = game_state_->carte;
+    std::vector<arete> liste_aretes;
 
-    // TODO
+    for (Arete& arete : game_state_->carte.get_aretes()) 
+    {
+        liste_aretes.push_back(this->info_arete(arete.id_arete));
+    }
+
+    std::vector<arete> liste_noeuds;
+
+    for (Arete& arete : game_state_->carte.get_noeuds()) 
+    {
+        liste_noeuds.push_back(this->info_arete(arete.id_arete));
+    }
+
+    return { liste_noeuds, liste_aretes };
 }
 couleurs Api::info_couleur_a_jouer()
 {
@@ -58,8 +69,7 @@ int Api::score(int joueur)
 }
 std::vector<action_hist> Api::historique()
 {
-    // TODO
-    abort();
+    return game_state_->historique_actions;
 }
 int Api::constante_k()
 {
