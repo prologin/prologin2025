@@ -142,12 +142,35 @@ bool Carte::noeud_exists(unsigned int id) const
     return id < noeuds.size();
 }
 
+bool Carte::free_noeud(unsigned int id) const
+{
+    unsigned int nbr = 0;
+    for (Arete a : aretes)
+        {
+            if (a.get_proprietaire() == JOUEUR_1 || a.get_proprietaire() == JOUEUR_2)
+                nbr++;
+        }
+    return nbr >= 2;
+}
+
 bool Carte::free_arete_exists(char couleur) const
 {
     for (Arete a : aretes)
     {
-        if (a.get_couleur() == couleur)
+        if (a.get_couleur() == couleur &&
+            free_noeud(a.get_noeuds().first.get_id()) &&
+            free_noeud(a.get_noeuds().second.get_id()))
             return true;
     }
     return false;
+}
+
+bool Carte::free_arete_exists() const
+{
+    for (unsigned char c = 0 ; c < NBR_COULEUR_MAX ; c++)
+    {
+        if (!free_arete_exists(c))
+            return false;
+    }
+    return true;
 }
