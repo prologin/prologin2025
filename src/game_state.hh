@@ -51,6 +51,8 @@ public:
     void debug_arete(unsigned int id, caillou_debug caillou);
     void debug_pos(position pos, caillou_debug caillou);
 
+
+    [[nodiscard]] bool est_termine() const;
     bool annuler();
 
     [[nodiscard]] void dump(std::ostringstream& dumposs) const;

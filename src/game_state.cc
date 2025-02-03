@@ -131,8 +131,14 @@ void GameState::dump(std::ostringstream& dumposs) const
 }
 
 void Rules::dump_state(std::ostream& ss) {
+   	std::cout << "DUMP" << std::endl;
     std::ostringstream s;
     s << ss.rdbuf();
     api_->game_state().dump(s); // If it works, i pay a lot of cookies
     ss << s.rdbuf();
+}
+
+bool GameState::est_termine() const
+{
+    return !carte.free_arete_exists();
 }
