@@ -40,12 +40,12 @@ GameState* GameState::copy() const
 
 void GameState::debug_arete(unsigned int id, caillou_debug caillou)
 {
-    historique.push_back(Debug{0, 0, id, caillou, false});
+    historique_actions.push_back(Debug{0, 0, id, caillou, false});
 }
 
 void GameState::debug_pos(position pos, caillou_debug caillou)
 {
-    historique.push_back(Debug{pos.x, pos.y, 0, caillou, true});
+    historique_debugs.push_back(Debug{pos.x, pos.y, 0, caillou, true});
 }
 
 /* DUMPER FOR GAME STATE */
