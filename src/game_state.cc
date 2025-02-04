@@ -139,8 +139,13 @@ void Rules::dump_state(std::ostream& ss) {
 
 bool GameState::est_termine() const
 {
-   	if (!carte.free_arete_exists())
-        std::cout << "EST_TERMINE" << std::endl;
+    if (arete_prise == -1)
+    {
+        // set the scores to give the victory to the good player
+        players_[joueur_actuel]->score = -1;
+        players_[(joueur_actuel+1)%2]->score = 1; // moyen sur
+        return true;
+    }
     return !carte.free_arete_exists();
 }
 
