@@ -58,13 +58,13 @@ public:
     void debute_tour(int joueur);
     bool annuler();
 
-    [[nodiscard]] void dump(std::ostringstream& dumposs) const;
+    [[nodiscard]] void dump(std::ostream& dumposs) const;
 private:
     std::vector<Debug> historique;
 
-    void dump_noeuds(std::ostringstream& os) const;
-    void dump_aretes(std::ostringstream& os) const;
-    void dump_carte(std::ostringstream& dumposs) const;
-    void dump_debug(std::ostringstream& dumposs) const;
-    void dump_contraction(std::ostringstream& dumposs) const;
+    void dump_noeuds(std::ostream& os) const;
+    void dump_aretes(std::ostream& os) const;
+    void dump_carte(std::ostream& dumposs) const;
+    void dump_debug(std::ostream& dumposs) const;
+    void dump_contraction(std::ostream& dumposs) const;
 };

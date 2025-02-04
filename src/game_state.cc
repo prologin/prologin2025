@@ -44,7 +44,7 @@ void GameState::debug_pos(position pos, caillou_debug caillou)
 
 /* DUMPER FOR GAME STATE */
 
-void GameState::dump_noeuds(std::ostringstream& os) const
+void GameState::dump_noeuds(std::ostream& os) const
 {
     for (const auto& noeud : carte.get_noeuds())
     {
@@ -56,7 +56,7 @@ void GameState::dump_noeuds(std::ostringstream& os) const
     }
 }
 
-void GameState::dump_aretes(std::ostringstream& os) const
+void GameState::dump_aretes(std::ostream& os) const
 {
     for (const auto& arete : carte.get_aretes())
     {
@@ -71,7 +71,7 @@ void GameState::dump_aretes(std::ostringstream& os) const
     }
 }
 
-void GameState::dump_carte(std::ostringstream& dumposs) const
+void GameState::dump_carte(std::ostream& dumposs) const
 {
     dumposs << "[Tour_" << tour << ".Carte]\n";
     dumposs << "Noeuds = \"\"\"\n";
@@ -82,7 +82,7 @@ void GameState::dump_carte(std::ostringstream& dumposs) const
     dumposs << "\"\"\"\n";
 }
 
-void GameState::dump_debug(std::ostringstream& dumposs) const
+void GameState::dump_debug(std::ostream& dumposs) const
 {
     dumposs << "Debug=\"\"\"\n";
     for (const Debug& debug : historique)
@@ -101,7 +101,7 @@ void GameState::dump_debug(std::ostringstream& dumposs) const
     dumposs << "\"\"\"\n";
 }
 
-void GameState::dump_contraction(std::ostringstream& dumposs) const
+void GameState::dump_contraction(std::ostream& dumposs) const
 {
     dumposs << "Historique_contraction={";
     if (contraction.noeuds.size() > 0)
@@ -116,7 +116,7 @@ void GameState::dump_contraction(std::ostringstream& dumposs) const
     dumposs << "}";
 }
 
-void GameState::dump(std::ostringstream& dumposs) const
+void GameState::dump(std::ostream& dumposs) const
 {
     dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
@@ -134,10 +134,7 @@ void GameState::dump(std::ostringstream& dumposs) const
 
 void Rules::dump_state(std::ostream& ss) {
    	std::cout << "DUMP" << std::endl;
-    std::ostringstream s;
-    s << ss.rdbuf();
-    api_->game_state().dump(s); // If it works, i pay a lot of cookies
-    ss << s.rdbuf();
+    api_->game_state().dump(ss);
 }
 
 bool GameState::est_termine() const
@@ -153,6 +150,7 @@ void GameState::tour_suivant() {
 }
 
 void GameState::debute_tour(int joueur) {
-  tour++;
+    std::cout << "DEBUTE_TOUR" << std::endl;
+    tour++;
   //TODO
 }
