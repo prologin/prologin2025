@@ -14,12 +14,14 @@
 GameState::GameState(const rules::Players& players)
     : rules::GameState(players)
 {
+    std::cout << "GameState(players)" << std::endl;
     // FIXME
 }
 
 GameState::GameState(const rules::Players& players, std::string& tomlfile)
     : rules::GameState(players)
 {
+    std::cout << "GameState(players, tomlfile)" << std::endl;
     std::ifstream mapfile {tomlfile};
 
     carte = Carte(mapfile);
@@ -140,10 +142,13 @@ void Rules::dump_state(std::ostream& ss) {
 
 bool GameState::est_termine() const
 {
+   	if (!carte.free_arete_exists())
+        std::cout << "EST_TERMINE" << std::endl;
     return !carte.free_arete_exists();
 }
 
 void GameState::tour_suivant() {
+    std::cout << "SUIVANT" << std::endl;
     //TODO
 }
 
