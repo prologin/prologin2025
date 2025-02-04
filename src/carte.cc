@@ -18,7 +18,7 @@ int get_slice_index(const std::string& line, int index)
 
 Carte::Carte(std::ifstream& mapfile)
 {
-    std::cout << "Carte()" << std::endl;
+    //std::cout << "Carte()" << std::endl;
     std::string line {};
     std::getline(mapfile, line);
     std::getline(mapfile, line);
@@ -98,7 +98,7 @@ Carte::Carte(std::ifstream& mapfile)
 Carte::Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes)
     : noeuds(noeuds), aretes(aretes)
 {
-    std::cout << "Carte(noeuds, aretes)" << std::endl;
+    //std::cout << "Carte(noeuds, aretes)" << std::endl;
 }
 
 std::vector<Arete> Carte::get_aretes() const
@@ -145,25 +145,26 @@ bool Carte::noeud_exists(unsigned int id) const
 
 bool Carte::free_noeud(unsigned int id) const
 {
+    //std::cout << "free_noeud(" << id << ")" << std::endl;
     unsigned int nbr = 0;
     for (Arete a : aretes)
         {
             if (a.get_proprietaire() == JOUEUR_1 || a.get_proprietaire() == JOUEUR_2)
                 nbr++;
         }
-    return nbr >= 2;
+    return nbr < 2;
 }
 
 bool Carte::free_arete_exists(char couleur) const
 {
-    std::cout << "free_arete_exists(" << (int)couleur << ")" << std::endl;
+    //std::cout << "free_arete_exists(" << (int)couleur << ")" << std::endl;
     for (Arete a : aretes)
     {
-        std::cout << "a: " << a.get_id() << std::endl;
         if (a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()))
         {
+            //std::cout << "exists" << std::endl;
             return true;
         }
     }
@@ -174,7 +175,6 @@ bool Carte::free_arete_exists() const
 {
     for (unsigned char c = 0 ; c < NBR_COULEUR_MAX ; c++)
     {
-        std::cout << "c: " << (int)c << std::endl;
         if (free_arete_exists(c))
             return true;
     }

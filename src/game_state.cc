@@ -21,7 +21,7 @@ GameState::GameState(const rules::Players& players)
 GameState::GameState(const rules::Players& players, std::string& tomlfile)
     : rules::GameState(players)
 {
-    std::cout << "GameState(players, tomlfile)" << std::endl;
+    //std::cout << "GameState(players, tomlfile)" << std::endl;
     std::ifstream mapfile {tomlfile};
 
     carte = Carte(mapfile);
