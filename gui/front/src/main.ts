@@ -4,10 +4,10 @@ import "./style.css";
 import TOML from "toml";
 
 import { Visualizer } from "./visualizer/visualizer";
-import { loadTextures } from "./textureLoader";
+import { loadResources } from "./resources";
 
 async function run() {
-  await loadTextures("/textures");
+  await loadResources();
 
   const response = await fetch("/santeny.toml");
   const data = await response.text();

@@ -43,7 +43,7 @@ export function parseMap(data: MapTOMLData): MapData {
     maxY = maxY ? Math.max(node.position.y, maxY) : node.position.y;
 
     // Parent handling: the parent is always before its children
-    if (nodeData[4]) {
+    if (nodeData[4] && nodeData[4] !== id) {
       noeuds[nodeData[4]].addChild(node);
     }
 
@@ -62,8 +62,14 @@ export function parseMap(data: MapTOMLData): MapData {
     if (areteData[4] === 1)
       continue;
 
-    // If valide
-    if (areteData[3] === 1)
+    const noeud1 = areteData[1];
+    const noeud2 = areteData[2];
+
+    noeuds[noeud1].aretesLiees.push(arete);
+    noeuds[noeud2].aretesLiees.push(arete);
+
+    // If not taken
+    if (areteData[3] === 0)
       areteListe.push(arete);
     else
       invalideListe.push(arete);

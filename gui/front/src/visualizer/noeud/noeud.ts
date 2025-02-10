@@ -1,3 +1,4 @@
+import { Arete } from "../arete";
 import { Vector2 } from "../../utils/vector2";
 
 export class Noeud {
@@ -9,6 +10,7 @@ export class Noeud {
   couleur: number;
   noeudsAmas: Array<Noeud> = []; // Ensemble de noeuds faisant partie de l'amas.
                                  // Le parent est aussi inclus
+  aretesLiees: Array<Arete> = []; // Aretes liées au noeud
 
   constructor(id: number, x: number, y: number, gain: number, couleur: number) {
     this.id = id;
