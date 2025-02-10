@@ -28,8 +28,8 @@ Couleur ID_1 ID_2
 - ``Amas`` est à ``1`` si l'arête est dans un amas sinon ``0``.
 - ``Arete_prise`` peut être égal à ``-1`` si aucune arête n'a été prise.
 ```toml
-[Tour 1]
-[[Carte]]
+[Tour_1]
+[Tour_1.Carte]
 Noeuds="""
 Couleur X Y Gain Représentant
 ...
@@ -38,7 +38,7 @@ Aretes="""
 Couleur ID_1 ID_2 Propriétaire Amas
 ...
 """
-[[Metadonnees]]
+[Tour_1.Metadonnees]
 Joueur=int
 Score_J1=int
 Score_J2=int
@@ -50,6 +50,6 @@ X Y Caillou / ID_Arete Caillou
 ...
 """
 Historique_contraction={representant=Representant, noeuds=[ID_1, ID_2, ...]}
-[Tour 2]
+[Tour_2]
 ...
 ```
