@@ -9,8 +9,8 @@ TEST_F(ApiTestSanteny, DumpSimple)
 {auto &state = api->game_state();
     std::ostringstream dump;
     state.dump(dump);
-    std::string expected = R"([Tour -1]
-[[Carte]]
+    std::string expected = R"([Tour_-1]
+[Tour_-1.Carte]
 Noeuds = """
 0 1 3 5 0
 1 3 3 -5 1
@@ -44,7 +44,7 @@ Aretes = """
 2 10 8 0 0
 1 10 9 0 0
 """
-[[Metadonnees]]
+[Tour_-1.Metadonnees]
 Joueur=0
 Score_J1=0
 Score_J2=0

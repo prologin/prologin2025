@@ -71,7 +71,7 @@ void GameState::dump_aretes(std::ostringstream& os) const
 
 void GameState::dump_carte(std::ostringstream& dumposs) const
 {
-    dumposs << "[[Carte]]\n";
+    dumposs << "[Tour_" << tour << ".Carte]\n";
     dumposs << "Noeuds = \"\"\"\n";
     dump_noeuds(dumposs);
     dumposs << "\"\"\"\n";
@@ -116,9 +116,9 @@ void GameState::dump_contraction(std::ostringstream& dumposs) const
 
 void GameState::dump(std::ostringstream& dumposs) const
 {
-    dumposs << "[Tour " << tour << "]\n";
+    dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
-    dumposs << "[[Metadonnees]]\n";
+    dumposs << "[Tour_" << tour << ".Metadonnees]\n";
     dumposs << "Joueur=" << joueur_actuel << "\n";
     dumposs << "Score_J1=" << players_[0]->score << "\n";
     dumposs << "Score_J2=" << players_[1]->score << "\n";
