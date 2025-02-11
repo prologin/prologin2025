@@ -76,6 +76,7 @@ int ActionCapturerArete::check(const GameState& st) const
 void ActionCapturerArete::apply_on(GameState* st) const
 {
     Arete& arete = st->carte.get_arete(id_);
+    st->arete_prise = id_;
     arete.set_proprietaire(st->joueur_actuel);
     // Vérifie s'il y a besoin de faire une contraction
     const std::vector<int> cycle = get_cycle_from_arete(id_, st->carte);

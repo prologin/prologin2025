@@ -6,12 +6,54 @@ TEST_F(ApiTestSanteny, TestPriseAreteValide)
 {
     auto& st = api->game_state();
     st.joueur_actuel = JOUEUR_1;
+
     ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), PERSONNE);
     ASSERT_EQ(api->capturer_arete(0), OK);
     ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), JOUEUR_1);
 }
 
-//YAKA : prendre une arete libre (vérifier prise), prendre une arete prise (vérifier qu'elle n'a pas été prise)
+TEST_F(ApiTestSanteny, TestPriseAreteInvalide)
+{
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
+    st.carte.get_arete(0).set_proprietaire(JOUEUR_2);
+
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), JOUEUR_2);
+    ASSERT_EQ(api->capturer_arete(0), DEJA_CAPTURE);
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), JOUEUR_2);
+}
+
+TEST_F(ApiTestSanteny, TestPriseAreteMix)
+{
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
+    st.carte.get_arete(2).set_proprietaire(JOUEUR_2);
+
+    ASSERT_EQ(st.carte.get_arete(2).get_proprietaire(), JOUEUR_2);
+    ASSERT_EQ(api->capturer_arete(2), DEJA_CAPTURE);
+    ASSERT_EQ(st.carte.get_arete(2).get_proprietaire(), JOUEUR_2);
+
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), PERSONNE);
+    ASSERT_EQ(api->capturer_arete(0), OK);
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), JOUEUR_1);
+}
+
+TEST_F(ApiTestSanteny, TestPriseAreteDouble)
+{
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
+
+    ASSERT_EQ(st.carte.get_arete(2).get_proprietaire(), PERSONNE);
+    ASSERT_EQ(api->capturer_arete(2), OK);
+    ASSERT_EQ(st.carte.get_arete(2).get_proprietaire(), JOUEUR_1);
+
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), PERSONNE);
+    ASSERT_EQ(api->capturer_arete(0), A_DEJA_JOUE);
+    ASSERT_EQ(st.carte.get_arete(0).get_proprietaire(), PERSONNE);
+}
+
+
+
 //YAKA : prendre une deuxième arete, prendre un cycle simple (rien dedans)
 //YAKA : prendre un cycle avec des noeuds dedans
 //YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
