@@ -84,4 +84,8 @@ void ActionCapturerArete::apply_on(GameState* st) const
         return;
     st->historique_actions.push_back({player_id_, id_});
     contract_cycle(cycle, st);
+    for (int i : cycle)
+    {
+        std::cout << "i = " << i << "v = " << st->carte.get_noeud(i).get_representant_id() << std::endl;
+    }
 }

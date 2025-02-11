@@ -18,6 +18,7 @@ class Noeud {
 public:
     Noeud(unsigned int id, char gain, std::pair<int, int> coord, unsigned char couleur);
     Noeud(const Noeud& other) = default;
+    Noeud(Noeud&& other) = default;
 
     int get_gain() const;
    	bool set_gain(int g);
