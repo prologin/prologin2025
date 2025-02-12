@@ -42,7 +42,7 @@ public:
     Contraction contraction;
     std::vector<Debug> historique_debugs;
     std::vector<action_hist> historique_actions;
-
+    std::vector<int> scores = {0, 0};
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, const std::string& tomlfile);

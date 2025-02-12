@@ -47,14 +47,14 @@ carte Api::info_carte()
 
     for (Arete& arete : game_state_->carte.get_aretes()) 
     {
-        liste_aretes.push_back(this->info_arete(arete.id_arete));
+        liste_aretes.push_back(this->info_arete(arete.get_id()));
     }
 
-    std::vector<arete> liste_noeuds;
+    std::vector<noeud> liste_noeuds;
 
-    for (Arete& arete : game_state_->carte.get_noeuds()) 
+    for (Noeud& noeud : game_state_->carte.get_noeuds())
     {
-        liste_noeuds.push_back(this->info_arete(arete.id_arete));
+        liste_noeuds.push_back(this->info_noeud(noeud.get_id()));
     }
 
     return { liste_noeuds, liste_aretes };
@@ -65,7 +65,7 @@ couleurs Api::info_couleur_a_jouer()
 }
 int Api::score(int joueur)
 {
-    return players_[joueur].score;
+    return game_state_->scores[joueur];
 }
 std::vector<action_hist> Api::historique()
 {
@@ -75,8 +75,8 @@ int Api::constante_k()
 {
     return (
         game_state_->tour * 101
-        + game_state_->carte.get_aretes().size * 7
-        + game_state_->carte.get_noeuds().size * 17
+        + game_state_->carte.get_aretes().size() * 7
+        + game_state_->carte.get_noeuds().size() * 17
         + game_state_->joueur_actuel * 661
     ) % 43;
 }

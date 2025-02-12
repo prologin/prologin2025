@@ -40,7 +40,7 @@ GameState* GameState::copy() const
 
 void GameState::debug_arete(unsigned int id, caillou_debug caillou)
 {
-    historique_actions.push_back(Debug{0, 0, id, caillou, false});
+    historique_debugs.push_back(Debug{0, 0, id, caillou, false});
 }
 
 void GameState::debug_pos(position pos, caillou_debug caillou)
@@ -91,7 +91,7 @@ void GameState::dump_carte(std::ostream& dumposs) const
 void GameState::dump_debug(std::ostream& dumposs) const
 {
     dumposs << "Debug=\"\"\"\n";
-    for (const Debug& debug : historique)
+    for (const Debug& debug : historique_debugs)
     {
         if (debug.is_pos)
         {
@@ -128,8 +128,8 @@ void GameState::dump(std::ostream& dumposs) const
     dump_carte(dumposs);
     dumposs << "[Tour_" << tour << ".Metadonnees]\n";
     dumposs << "Joueur=" << joueur_actuel << "\n";
-    dumposs << "Score_J1=" << players_[0]->score << "\n";
-    dumposs << "Score_J2=" << players_[1]->score << "\n";
+    dumposs << "Score_J1=" << scores[0] << "\n";
+    dumposs << "Score_J2=" << scores[1] << "\n";
     dumposs << "Arete_prise=" << arete_prise << "\n";
     dumposs << "Couleur_1=" << (int) couleurs_a_jouer.first << "\n";
     dumposs << "Couleur_2=" << (int) couleurs_a_jouer.second << "\n";
