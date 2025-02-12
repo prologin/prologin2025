@@ -138,7 +138,8 @@ void GameState::dump(std::ostream& dumposs) const
     dumposs << "\n";
 }
 
-void Rules::dump_state(std::ostream& ss) {
+void Rules::dump_state(std::ostream& ss)
+{
    	std::cout << "DUMP" << std::endl;
     api_->game_state().dump(ss);
 }
@@ -164,4 +165,10 @@ void GameState::debute_tour(int joueur) {
     std::cout << "DEBUTE_TOUR" << std::endl;
     tour++;
   //TODO
+}
+
+bool GameState::annuler()
+{
+    //TODO
+    return false;
 }
