@@ -15,6 +15,9 @@ export async function loadResources() {
     "/textures/fond_5.png",
     "/textures/fond_6.png",
     "/textures/fond_7.png",
+    "/textures/fond_8.png",
+    "/textures/fond_9.png",
+    "/textures/fond_10.png",
   ];
   // Textures
   Assets.add({ alias: "iceberg_simple", src: "/textures/iceberg_simple.png" });
@@ -26,6 +29,9 @@ export async function loadResources() {
   Assets.add({ alias: "color5", src: srcs[4] });
   Assets.add({ alias: "color6", src: srcs[5] });
   Assets.add({ alias: "color7", src: srcs[6] });
+  Assets.add({ alias: "color8", src: srcs[7] });
+  Assets.add({ alias: "color9", src: srcs[8] });
+  Assets.add({ alias: "color10", src: srcs[9] });
 
   // Shader sources
   Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "/shaders/node.vert" });
@@ -41,6 +47,9 @@ export async function loadResources() {
     "color5",
     "color6",
     "color7",
+    "color8",
+    "color9",
+    "color10",
     "node.vert",
     "node.frag",
   ]);
@@ -53,6 +62,9 @@ export async function loadResources() {
     Assets.get("color5"),
     Assets.get("color6"),
     Assets.get("color7"),
+    Assets.get("color8"),
+    Assets.get("color9"),
+    Assets.get("color10"),
   ];
 
   const colors = document.getElementById("colors");
