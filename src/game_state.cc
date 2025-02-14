@@ -6,6 +6,7 @@
 #include <sstream>
 
 #include "arete.hh"
+#include "carte_parser.hh"
 #include "noeud.hh"
 #include "rules.hh"
 
@@ -18,13 +19,23 @@ GameState::GameState(const rules::Players& players)
     // FIXME
 }
 
-GameState::GameState(const rules::Players& players, std::string& tomlfile)
+GameState::GameState(const rules::Players& players, const std::string& tomlfile)
     : rules::GameState(players)
 {
+<<<<<<< HEAD
     //std::cout << "GameState(players, tomlfile)" << std::endl;
     std::ifstream mapfile {tomlfile};
+=======
+    CarteParser parser(tomlfile);
+    carte = parser.Parse();
+}
+>>>>>>> 4a2dd6a (cpp: add carte parser for carte)
 
-    carte = Carte(mapfile);
+GameState::GameState(const rules::Players& players, const std::filesystem::path& tomlfile)
+    : rules::GameState(players)
+{
+    CarteParser parser(tomlfile);
+    carte = parser.Parse();
 }
 
 GameState* GameState::copy() const

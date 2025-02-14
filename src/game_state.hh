@@ -4,11 +4,13 @@
 #pragma once
 
 
+#include <filesystem>
 #include <fstream>
+#include <string>
+#include <vector>
+
 #include <rules/game-state.hh>
 #include <rules/player.hh>
-#include <vector>
-#include <string>
 
 #include "carte.hh"
 
@@ -43,7 +45,8 @@ public:
 
 
     GameState(const rules::Players& players);
-    GameState(const rules::Players& players, std::string& tomlfile);
+    GameState(const rules::Players& players, const std::string& tomlfile);
+    GameState(const rules::Players& players, const std::filesystem::path& tomlfile);
     GameState(const GameState& st) = default;
     ~GameState() override = default;
 
