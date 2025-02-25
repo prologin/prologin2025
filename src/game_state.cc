@@ -22,14 +22,9 @@ GameState::GameState(const rules::Players& players)
 GameState::GameState(const rules::Players& players, const std::string& tomlfile)
     : rules::GameState(players)
 {
-<<<<<<< HEAD
-    //std::cout << "GameState(players, tomlfile)" << std::endl;
-    std::ifstream mapfile {tomlfile};
-=======
     CarteParser parser(tomlfile);
     carte = parser.Parse();
 }
->>>>>>> 4a2dd6a (cpp: add carte parser for carte)
 
 GameState::GameState(const rules::Players& players, const std::filesystem::path& tomlfile)
     : rules::GameState(players)
