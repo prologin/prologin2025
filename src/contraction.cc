@@ -83,6 +83,16 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
     int gain_nouveau_noeud = 0;
     // Transforme cycle with noeud
     std::vector<Noeud> polygon;
+    for (unsigned int i = 1; i < cycle.size(); i++)
+    {
+
+        st->carte.get_arete(4).set_proprietaire(INEXISTANT);
+        std::cout << "id" << st->carte.get_arete(cycle[i - 1], cycle[i]).get_id() << std::endl;
+        std::cout << "sp" << st->carte.get_arete(cycle[i - 1], cycle[i]).get_proprietaire() << std::endl;
+        st->carte.get_arete(cycle[i - 1], cycle[i]).set_proprietaire(INEXISTANT);
+        std::cout << "sp" << st->carte.get_arete(cycle[i - 1], cycle[i]).get_proprietaire() << std::endl;
+    }
+    //TODO mettre la derniere arete au bon proprio
     for (const int node_id : cycle)
     {
         const Noeud& noeud = st->carte.get_noeud(node_id);

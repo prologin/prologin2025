@@ -38,24 +38,38 @@ std::vector<Noeud> Carte::get_noeuds() const
 
 Arete& Carte::get_arete(unsigned int id) const
 {
-    for (uint i = 0; i < aretes.size(); i++)
+    for (uint i = 0; i < aretes.size(); i++) //TODO opti
     {
         Arete& a = const_cast<Arete&>(aretes[i]);
         if (a.get_id() == id)
             return a;
     }
-    throw std::out_of_range("get_arete: pas d'arête");
+    throw std::out_of_range("get_arete(id): pas d'arête");
+}
+
+Arete& Carte::get_arete(unsigned int a, unsigned int b) const
+{
+    for (uint i = 0; i < aretes.size(); i++) //TODO opti
+    {
+        Arete& ar = const_cast<Arete&>(aretes[i]);
+        const std::pair<const Noeud&, const Noeud&> noeuds = ar.get_noeuds();
+        if (noeuds.first.get_id() == a && noeuds.second.get_id() == b)
+            return ar;
+        if (noeuds.second.get_id() == a && noeuds.first.get_id() == b)
+            return ar;
+    }
+    throw std::out_of_range("get_arete(a, b): pas d'arête");
 }
 
 Noeud& Carte::get_noeud(unsigned int id) const
 {
-    for (uint i = 0; i < noeuds.size(); i++)
+    for (uint i = 0; i < noeuds.size(); i++) //TODO opti
     {
         Noeud& n = const_cast<Noeud&>(noeuds[i]);
         if (n.get_id() == id)
             return n;
     }
-    throw std::out_of_range("get_noeud: pas de noeud");
+    throw std::out_of_range("get_noeud(id): pas de noeud");
 }
 
 bool Carte::arete_exists(unsigned int id) const

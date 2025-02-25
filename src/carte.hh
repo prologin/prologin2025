@@ -20,6 +20,7 @@ public:
     std::vector<Arete> get_aretes() const;
     bool arete_exists(unsigned int id) const;
     Arete& get_arete(unsigned int id) const;
+    Arete& get_arete(unsigned int a, unsigned int b) const;
     std::vector<Noeud> get_noeuds() const;
     bool noeud_exists(unsigned int id) const;
     Noeud& get_noeud(unsigned int id) const;
