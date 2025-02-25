@@ -61,7 +61,7 @@ public:
     void debute_tour(int joueur);
     bool annuler();
 
-    [[nodiscard]] void dump(std::ostream& dumposs) const;
+    void dump(std::ostream& dumposs) const;
 private:
     std::vector<Debug> historique;
 

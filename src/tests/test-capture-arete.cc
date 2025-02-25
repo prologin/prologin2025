@@ -62,15 +62,15 @@ TEST_F(ApiTestSanteny, TestPriseCycleSimpleUnJoueur)
     st.carte.get_arete(9).set_proprietaire(JOUEUR_1);
     ASSERT_EQ(api->capturer_arete(10), OK);
 
+    EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), st.carte.get_noeud(4).get_representant_id());
     EXPECT_EQ(st.carte.get_noeud(4).get_representant_id(), st.carte.get_noeud(5).get_representant_id());
-    EXPECT_EQ(st.carte.get_noeud(9).get_representant_id(), st.carte.get_noeud(10).get_representant_id());
-    EXPECT_EQ(st.carte.get_noeud(4).get_representant_id(), st.carte.get_noeud(10).get_representant_id());
+    EXPECT_EQ(st.carte.get_noeud(5).get_representant_id(), st.carte.get_noeud(6).get_representant_id());
 
     //TODO
 }
 
-
-//YAKA : prendre un cycle simple (rien dedans) avec 1 joueur, prendre un cycle simple (rien dedans) avec 2 joueurs
+//YAKA : prendre presque un cycle mais pas tout à fait
+//YAKA : prendre un cycle simple (rien dedans) avec 2 joueurs
 //YAKA : prendre un cycle avec des noeuds dedans
 //YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
 //YAKA : vérifier prendre 1 arete puis 1 arete de couleurs incorectes

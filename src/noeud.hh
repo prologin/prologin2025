@@ -12,7 +12,7 @@ class Noeud {
     unsigned int id;
     unsigned char couleur;
     int gain;
-    std::shared_ptr<Noeud> representant;
+    unsigned int representant;
     std::pair<int, int> coord; // X Y
 
 public:
@@ -27,6 +27,6 @@ public:
     std::pair<int, int> get_coord() const;
     unsigned int get_id() const; // Signature cohérente avec les arêtes
     unsigned int get_representant_id() const;
-    void set_representant(std::shared_ptr<Noeud> rep);
+    void set_representant(unsigned int rep);
     bool is_part_of_cluster() const;
 };

@@ -87,29 +87,26 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
     {
         const Noeud& noeud = st->carte.get_noeud(node_id);
         score_gagnee += noeud.get_gain();
-        std::cout << "Noeud_id " << node_id << std::endl;
         polygon.push_back(noeud);
     }
 
     // Récupérer tous les noeuds concernés par cette contraction
-    std::vector<std::shared_ptr<Noeud>> noeuds_concernes;
+    std::vector<unsigned int> noeuds_concernes;
     for (const Noeud& n : st->carte.get_noeuds())
     {
         if (is_noeud_in_polygon(n, polygon))
         {
-            std::cout << "Noeud " << n.get_id() << std::endl;
             gain_nouveau_noeud += n.get_gain();
-            std::shared_ptr<Noeud> noeud = std::make_shared<Noeud>(n); // moyen sûr, peut-être faire une nouvelle méthode de la carte pour récupérer directement le vecteur de pointeurs partagés
-            noeuds_concernes.push_back(noeud);
+            noeuds_concernes.push_back(n.get_id());
         }
     }
 
     for (const Noeud& noeud_p : polygon)
     {
         bool dedans = false;
-        for (std::shared_ptr<Noeud> noeud_c : noeuds_concernes)
+        for (unsigned int noeud_c : noeuds_concernes)
         {
-            if (noeud_c->get_id() == noeud_p.get_id())
+            if (noeud_c == noeud_p.get_id())
             {
                 dedans = true;
                 break;
@@ -117,8 +114,7 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
         }
         if (!dedans)
         {
-            std::shared_ptr<Noeud> noeud = std::make_shared<Noeud>(noeud_p); // moyen sûr, peut-être faire une nouvelle méthode de la carte pour récupérer directement le vecteur de pointeurs partagés
-            noeuds_concernes.push_back(noeud);
+            noeuds_concernes.push_back(noeud_p.get_id());
         }
     }
 
@@ -127,34 +123,16 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
         return 0;
     }
 
-    std::sort(noeuds_concernes.begin(), noeuds_concernes.end(), [](const std::shared_ptr<Noeud>& a, const std::shared_ptr<Noeud>& b) {
-        return a->get_id() < b->get_id();
+    std::sort(noeuds_concernes.begin(), noeuds_concernes.end(), [](const unsigned int a, const unsigned int b) {
+        return a < b; // TODO overkill?
     });
     // Contracter les noeuds sur le representant
-    std::shared_ptr<Noeud>& representant = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
-    representant->set_gain(gain_nouveau_noeud);
-    representant->set_gain(-1000);
-    representant->set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
-    for (std::shared_ptr<Noeud>& noeud : noeuds_concernes)
+    unsigned int rep_id = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
+    st->carte.get_noeud(rep_id).set_gain(gain_nouveau_noeud);
+    st->carte.get_noeud(rep_id).set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
+    for (unsigned int n : noeuds_concernes)
     {
-        std::cout << representant->get_id() << std::endl;
-        noeud->set_representant(representant);
-
-        noeud->set_gain(-1000);
-        std::cout << "<" << std::endl;
-        std::cout << noeuds_concernes[0]->get_gain() << std::endl;
-        std::cout << noeuds_concernes[1]->get_gain() << std::endl;
-        std::cout << noeuds_concernes[2]->get_gain() << std::endl;
-        std::cout << noeuds_concernes[3]->get_gain() << std::endl;
-        std::cout << ">" << std::endl;
-        std::cout << "<" << std::endl;
-        std::cout << st->carte.get_noeud(2).get_gain() << std::endl;
-        std::cout << st->carte.get_noeud(4).get_gain() << std::endl;
-        std::cout << st->carte.get_noeud(5).get_gain() << std::endl;
-        std::cout << st->carte.get_noeud(10).get_gain() << std::endl;
-        std::cout << ">" << std::endl;
-
-        std::cout << noeud->get_id() << " " << noeud->get_representant_id() << std::endl;
+        st->carte.get_noeud(n).set_representant(rep_id);
     }
     return score_gagnee;
 }
