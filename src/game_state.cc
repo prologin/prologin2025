@@ -24,6 +24,9 @@ GameState::GameState(const rules::Players& players, const std::string& tomlfile)
 {
     CarteParser parser(tomlfile);
     carte = parser.Parse();
+
+    historique_actions.emplace_back();
+    historique_actions.emplace_back();
 }
 
 GameState::GameState(const rules::Players& players, const std::filesystem::path& tomlfile)
@@ -48,6 +51,16 @@ void GameState::debug_pos(position pos, caillou_debug caillou)
     historique_debugs.push_back(Debug{pos.x, pos.y, 0, caillou, true});
 }
 
+unsigned char GameState::get_joueur_actuel() const
+{
+    std::cout << "joueur_actuel" << joueur_actuel << std::endl;
+    if (joueur_actuel == JOUEUR_1)
+        return 0;
+    if (joueur_actuel == JOUEUR_2)
+        return 1;
+    return 2;
+}
+
 /* DUMPER FOR GAME STATE */
 
 void GameState::dump_noeuds(std::ostream& os) const
@@ -55,10 +68,10 @@ void GameState::dump_noeuds(std::ostream& os) const
     for (const auto& noeud : carte.get_noeuds())
     {
         os << (int) noeud.get_couleur() << " ";          // Couleur
-        os << noeud.get_coord().first << " ";      // X
-        os << noeud.get_coord().second << " ";     // Y
+        os << noeud.get_coord().first << " ";            // X
+        os << noeud.get_coord().second << " ";           // Y
         os << (int) noeud.get_gain() << " ";             // Gain
-        os << noeud.get_representant_id() << "\n"; // Représentant
+        os << noeud.get_representant_id() << "\n";       // Représentant
     }
 }
 
@@ -127,7 +140,7 @@ void GameState::dump(std::ostream& dumposs) const
     dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
     dumposs << "[Tour_" << tour << ".Metadonnees]\n";
-    dumposs << "Joueur=" << joueur_actuel << "\n";
+    dumposs << "Joueur=" << get_joueur_actuel() + 1 << "\n";
     dumposs << "Score_J1=" << scores[0] << "\n";
     dumposs << "Score_J2=" << scores[1] << "\n";
     dumposs << "Arete_prise=" << arete_prise << "\n";
@@ -144,13 +157,15 @@ void Rules::dump_state(std::ostream& ss)
     api_->game_state().dump(ss);
 }
 
+/* UTILS */
+
 bool GameState::est_termine() const
 {
     if (arete_prise == -1)
     {
         // set the scores to give the victory to the good player
-        players_[joueur_actuel]->score = -1;
-        players_[(joueur_actuel+1)%2]->score = 1; // moyen sur
+        players_[get_joueur_actuel()]->score = -1;
+        players_[(get_joueur_actuel())%2]->score = 1; // moyen sur
         return true;
     }
     return !carte.free_arete_exists();
@@ -158,6 +173,15 @@ bool GameState::est_termine() const
 
 void GameState::tour_suivant() {
     std::cout << "SUIVANT" << std::endl;
+    tour++; // Conseil du wiki
+    if (JOUEUR_1 == joueur_actuel)
+    {
+        joueur_actuel = JOUEUR_2;
+    }
+    else
+    {
+        joueur_actuel = JOUEUR_1;
+    }
     //TODO
 }
 
@@ -169,6 +193,15 @@ void GameState::debute_tour(int joueur) {
 
 bool GameState::annuler()
 {
-    //TODO
-    return false;
+    if (historique_actions[get_joueur_actuel()].empty())
+        return false;
+        historique_actions[get_joueur_actuel()].pop_back();
+    return true;
 }
+
+void GameState::sync_score()
+{
+    players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
+    players_[get_joueur_actuel() ^ 1]->score = scores[get_joueur_actuel() ^ 1];
+  }
+  

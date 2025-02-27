@@ -36,12 +36,12 @@ public:
     int tour = -1;
     bool init;
     Carte carte;
-    enum appartenance joueur_actuel = PERSONNE;
+    enum appartenance joueur_actuel = JOUEUR_1; // TODO tester avec des champions qu'ils ont chacun le « bon joueur » au début et à la fin du jeu.
     std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
     Contraction contraction;
     std::vector<Debug> historique_debugs;
-    std::vector<action_hist> historique_actions;
+    std::vector<std::vector<action_hist>> historique_actions;
     std::vector<int> scores = {0, 0};
 
     GameState(const rules::Players& players);
@@ -55,11 +55,13 @@ public:
     void debug_arete(unsigned int id, caillou_debug caillou);
     void debug_pos(position pos, caillou_debug caillou);
 
+    unsigned char get_joueur_actuel() const;
 
     [[nodiscard]] bool est_termine() const;
     void tour_suivant();
     void debute_tour(int joueur);
     bool annuler();
+    void sync_score();
 
     void dump(std::ostream& dumposs) const;
 private:

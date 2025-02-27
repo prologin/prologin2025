@@ -69,7 +69,7 @@ int Api::score(int joueur)
 }
 std::vector<action_hist> Api::historique()
 {
-    return game_state_->historique_actions;
+    return game_state_->historique_actions[game_state_->get_joueur_actuel()];
 }
 int Api::constante_k()
 {
