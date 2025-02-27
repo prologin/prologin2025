@@ -77,19 +77,22 @@ std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
 }
 
 // FIXME Opti this function.
-unsigned int contract_cycle(const std::vector<int> cycle, GameState* st)
+unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigned char couleur)
 {
     unsigned int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
-    // Transforme cycle with noeud
     std::vector<Noeud> polygon;
+
+    // Modifie les valeurs des arêtes
     for (unsigned int i = 1; i < cycle.size(); i++)
     {
+        st->carte.get_arete(cycle[i - 1], cycle[i]).set_couleur(couleur); // a faire en premier
         st->carte.get_arete(cycle[i - 1], cycle[i]).set_proprietaire(INEXISTANT);
     }
-
+    st->carte.get_arete(cycle[0], cycle[cycle.size()-1]).set_couleur(couleur);
     st->carte.get_arete(cycle[0], cycle[cycle.size()-1]).set_proprietaire(INEXISTANT);
 
+    // Crée le polygon depuis le cycle
     for (const int node_id : cycle)
     {
         const Noeud& noeud = st->carte.get_noeud(node_id);

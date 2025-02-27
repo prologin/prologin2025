@@ -83,5 +83,5 @@ void ActionCapturerArete::apply_on(GameState* st) const
     if (cycle.empty())
         return;
     st->historique_actions.push_back({player_id_, id_});
-    contract_cycle(cycle, st);
+    contract_cycle(cycle, st, st->carte.get_arete(id_).get_couleur());
 }

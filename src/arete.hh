@@ -21,6 +21,7 @@ public:
     bool capturer(enum appartenance id_joueur);
 
     unsigned char get_couleur() const;
+    bool set_couleur(unsigned char);
     unsigned int get_id() const;
     bool set_proprietaire(enum appartenance p);
     enum appartenance get_proprietaire() const;

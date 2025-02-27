@@ -21,6 +21,14 @@ unsigned char Arete::get_couleur() const
     return couleur;
 }
 
+bool Arete::set_couleur(unsigned char c)
+{
+    if (proprietaire == INEXISTANT)
+        return false;
+    couleur = c;
+    return true;
+}
+
 unsigned int Arete::get_id() const
 {
     return id;

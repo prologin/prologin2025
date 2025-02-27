@@ -60,7 +60,7 @@ TEST_F(ApiTestSanteny, TestPriseCycleSimpleUnJoueur)
     st.carte.get_arete(4).set_proprietaire(JOUEUR_1);
     st.carte.get_arete(5).set_proprietaire(JOUEUR_1);
     st.carte.get_arete(9).set_proprietaire(JOUEUR_1);
-    ASSERT_EQ(api->capturer_arete(10), OK);
+    ASSERT_EQ(api->capturer_arete(10), OK); // color 2
 
     EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), 2);
     EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), st.carte.get_noeud(4).get_representant_id());
@@ -72,7 +72,11 @@ TEST_F(ApiTestSanteny, TestPriseCycleSimpleUnJoueur)
     EXPECT_EQ(st.carte.get_arete(9).get_proprietaire(), INEXISTANT);
     EXPECT_EQ(st.carte.get_arete(10).get_proprietaire(), INEXISTANT);
 
-    //TODO couleur
+    // Color of 10 is 2
+    EXPECT_EQ(st.carte.get_arete(4).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(5).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(9).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(10).get_couleur(), 2);
 }
 
 //YAKA : prendre presque un cycle mais pas tout à fait
