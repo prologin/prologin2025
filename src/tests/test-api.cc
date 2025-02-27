@@ -90,7 +90,23 @@ TEST_F(ApiTestSanteny, TestApiInfoAreteInvalide)
   ASSERT_EQ(api->info_arete(18).couleur_arete, -1);
 }
 
+TEST_F(ApiTestSanteny, TestApiInfoCarte)
+{
+  ASSERT_EQ(api->info_carte().noeuds.size(), 11);
+  ASSERT_EQ(api->info_carte().aretes.size(), 18);
 
+  ASSERT_EQ(api->info_carte().aretes[0].id_arete, 0);
+  ASSERT_EQ(api->info_carte().aretes[0].bout_0, 0);
+  ASSERT_EQ(api->info_carte().aretes[0].bout_1, 1);
+  ASSERT_EQ(api->info_carte().aretes[0].couleur_arete, 1);
+
+  ASSERT_EQ(api->info_carte().noeuds[0].id_noeud, 0);
+  ASSERT_EQ(api->info_carte().noeuds[0].pos.x, 1);
+  ASSERT_EQ(api->info_carte().noeuds[0].pos.y, 3);
+  ASSERT_EQ(api->info_carte().noeuds[0].couleur_noeud, 0);
+  ASSERT_EQ(api->info_carte().noeuds[0].id_repr, 0);
+  ASSERT_EQ(api->info_carte().noeuds[0].gain, 5);
+}
 
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
