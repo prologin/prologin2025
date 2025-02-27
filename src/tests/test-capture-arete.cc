@@ -77,10 +77,70 @@ TEST_F(ApiTestSanteny, TestPriseCycleSimpleUnJoueur)
     EXPECT_EQ(st.carte.get_arete(5).get_couleur(), 2);
     EXPECT_EQ(st.carte.get_arete(9).get_couleur(), 2);
     EXPECT_EQ(st.carte.get_arete(10).get_couleur(), 2);
+
+    //TODO score
 }
 
-//YAKA : prendre presque un cycle mais pas tout à fait
-//YAKA : prendre un cycle simple (rien dedans) avec 2 joueurs
+TEST_F(ApiTestSanteny, TestPriseCycleSimpleDeuxJoueur)
+{
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
+
+    st.carte.get_arete(4).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(5).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(9).set_proprietaire(JOUEUR_2);
+    ASSERT_EQ(api->capturer_arete(10), OK); // color 2
+
+    EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), 2);
+    EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), st.carte.get_noeud(4).get_representant_id());
+    EXPECT_EQ(st.carte.get_noeud(4).get_representant_id(), st.carte.get_noeud(5).get_representant_id());
+    EXPECT_EQ(st.carte.get_noeud(5).get_representant_id(), st.carte.get_noeud(6).get_representant_id());
+
+    EXPECT_EQ(st.carte.get_arete(4).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(5).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(9).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(10).get_proprietaire(), INEXISTANT);
+
+    // Color of 10 is 2
+    EXPECT_EQ(st.carte.get_arete(4).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(5).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(9).get_couleur(), 2);
+    EXPECT_EQ(st.carte.get_arete(10).get_couleur(), 2);
+
+    //TODO score
+}
+
+TEST_F(ApiTestSanteny, TestPriseCycleMaisPasJusquAuBout)
+{
+    auto& st = api->game_state();
+    st.joueur_actuel = JOUEUR_1;
+
+    st.carte.get_arete(4).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(9).set_proprietaire(JOUEUR_2);
+    ASSERT_EQ(api->capturer_arete(10), OK); // color 2
+    ASSERT_EQ(api->capturer_arete(5), A_DEJA_JOUE);
+
+    EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), 2);
+    EXPECT_EQ(st.carte.get_noeud(6).get_representant_id(), 6);
+    EXPECT_EQ(st.carte.get_noeud(4).get_representant_id(), 4);
+    EXPECT_EQ(st.carte.get_noeud(5).get_representant_id(), 5);
+
+    EXPECT_EQ(st.carte.get_arete(4).get_proprietaire(), JOUEUR_1);
+    EXPECT_EQ(st.carte.get_arete(5).get_proprietaire(), PERSONNE);
+    EXPECT_EQ(st.carte.get_arete(9).get_proprietaire(), JOUEUR_2);
+    EXPECT_EQ(st.carte.get_arete(10).get_proprietaire(), JOUEUR_1);
+
+    // Color of 10 is 2
+    EXPECT_EQ(st.carte.get_arete(4).get_couleur(), 1);
+    EXPECT_EQ(st.carte.get_arete(5).get_couleur(), 1);
+    EXPECT_EQ(st.carte.get_arete(9).get_couleur(), 1);
+    EXPECT_EQ(st.carte.get_arete(10).get_couleur(), 2);
+
+    //TODO score
+}
+
+//YAKA : prendre presque un cycle complexe mais pas tout à fait
 //YAKA : prendre un cycle avec des noeuds dedans
+//YAKA : prendre un cycle avec tous les noeuds dedans
 //YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
 //YAKA : vérifier prendre 1 arete puis 1 arete de couleurs incorectes
