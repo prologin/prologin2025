@@ -33,7 +33,7 @@ enum appartenance Arete::get_proprietaire() const
 
 bool Arete::set_proprietaire(enum appartenance p)
 {
-    if (proprietaire != PERSONNE)
+    if (proprietaire == INEXISTANT)
         return false;
     proprietaire = p;
     return true;
