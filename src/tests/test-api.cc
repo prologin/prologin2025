@@ -1,3 +1,96 @@
+#include "test-helpers.hh"
+
+TEST_F(ApiTestSanteny, TestApiMoiAdversaire)
+{
+    ASSERT_EQ(api->moi(), 0);
+    ASSERT_EQ(api->adversaire(), 1);
+}
+
+TEST_F(ApiTestSanteny, TestApiInfoNoeudValide)
+{
+  ASSERT_EQ(api->info_noeud(0).id_noeud, 0);
+  ASSERT_EQ(api->info_noeud(0).pos.x, 1);
+  ASSERT_EQ(api->info_noeud(0).pos.y, 3);
+  ASSERT_EQ(api->info_noeud(0).couleur_noeud, 0);
+  ASSERT_EQ(api->info_noeud(0).id_repr, 0);
+  ASSERT_EQ(api->info_noeud(0).gain, 5);
+
+  ASSERT_EQ(api->info_noeud(1).id_noeud, 1);
+  ASSERT_EQ(api->info_noeud(1).pos.x, 3);
+  ASSERT_EQ(api->info_noeud(1).pos.y, 3);
+  ASSERT_EQ(api->info_noeud(1).couleur_noeud, 1);
+  ASSERT_EQ(api->info_noeud(1).id_repr, 1);
+  ASSERT_EQ(api->info_noeud(1).gain, -5);
+
+  ASSERT_EQ(api->info_noeud(2).id_noeud, 2);
+  ASSERT_EQ(api->info_noeud(2).pos.x, 0);
+  ASSERT_EQ(api->info_noeud(2).pos.y, 2);
+  ASSERT_EQ(api->info_noeud(2).couleur_noeud, 0);
+  ASSERT_EQ(api->info_noeud(2).id_repr, 2);
+  ASSERT_EQ(api->info_noeud(2).gain, 0);
+
+  ASSERT_EQ(api->info_noeud(10).id_noeud, 10);
+  ASSERT_EQ(api->info_noeud(10).pos.x, 1);
+  ASSERT_EQ(api->info_noeud(10).pos.y, -2);
+  ASSERT_EQ(api->info_noeud(10).couleur_noeud, 1);
+  ASSERT_EQ(api->info_noeud(10).id_repr, 10);
+  ASSERT_EQ(api->info_noeud(10).gain, 100); 
+}
+
+TEST_F(ApiTestSanteny, TestApiInfoNoeudInvalide)
+{
+  ASSERT_EQ(api->info_noeud(-1).id_noeud, -1);
+  ASSERT_EQ(api->info_noeud(-1).pos.x, 0);
+  ASSERT_EQ(api->info_noeud(-1).pos.y, 0);
+  ASSERT_EQ(api->info_noeud(-1).couleur_noeud, -1);
+  ASSERT_EQ(api->info_noeud(-1).id_repr, -1);
+  ASSERT_EQ(api->info_noeud(-1).gain, 0);
+
+  ASSERT_EQ(api->info_noeud(11).id_noeud, -1);
+  ASSERT_EQ(api->info_noeud(11).pos.x, 0);
+  ASSERT_EQ(api->info_noeud(11).pos.y, 0);
+  ASSERT_EQ(api->info_noeud(11).couleur_noeud, -1);
+  ASSERT_EQ(api->info_noeud(11).id_repr, -1);
+  ASSERT_EQ(api->info_noeud(11).gain, 0);
+}
+
+TEST_F(ApiTestSanteny, TestApiInfoAreteValide)
+{
+  ASSERT_EQ(api->info_arete(0).id_arete, 0);
+  ASSERT_EQ(api->info_arete(0).bout_0, 0);
+  ASSERT_EQ(api->info_arete(0).bout_1, 1);
+  ASSERT_EQ(api->info_arete(0).couleur_arete, 1);
+
+  ASSERT_EQ(api->info_arete(1).id_arete, 1);
+  EXPECT_EQ(api->info_arete(1).bout_0, 0);
+  EXPECT_EQ(api->info_arete(1).bout_1, 2);
+  EXPECT_EQ(api->info_arete(1).couleur_arete, 0);
+
+  ASSERT_EQ(api->info_arete(2).id_arete, 2);
+  EXPECT_EQ(api->info_arete(2).bout_0, 1);
+  EXPECT_EQ(api->info_arete(2).bout_1, 5);
+  EXPECT_EQ(api->info_arete(2).couleur_arete, 0);
+
+  ASSERT_EQ(api->info_arete(17).id_arete, 17);
+  EXPECT_EQ(api->info_arete(17).bout_0, 9);
+  EXPECT_EQ(api->info_arete(17).bout_1, 10);
+  EXPECT_EQ(api->info_arete(17).couleur_arete, 1);
+}
+
+TEST_F(ApiTestSanteny, TestApiInfoAreteInvalide)
+{
+  ASSERT_EQ(api->info_arete(-1).id_arete, -1);
+  ASSERT_EQ(api->info_arete(-1).bout_0, -1);
+  ASSERT_EQ(api->info_arete(-1).bout_1, -1);
+  ASSERT_EQ(api->info_arete(-1).couleur_arete, -1);
+
+  ASSERT_EQ(api->info_arete(18).id_arete, -1);
+  ASSERT_EQ(api->info_arete(18).bout_0, -1);
+  ASSERT_EQ(api->info_arete(18).bout_1, -1);
+  ASSERT_EQ(api->info_arete(18).couleur_arete, -1);
+}
 
 
-// tests the api
+
+//TODO tester invalide
+//TODO tester info_noeud apres fusion

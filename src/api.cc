@@ -18,6 +18,10 @@ Api::Api(std::unique_ptr<GameState> game_state,
 
 noeud Api::info_noeud(int id)
 {
+    if (id < 0 || id >= game_state_->carte.get_noeuds().size())
+    {
+        return {-1, {0, 0}, -1, -1, 0};
+    }
     Noeud& noeud = game_state_->carte.get_noeud(id);
 
     int id_noeud = noeud.get_id();
@@ -30,8 +34,13 @@ noeud Api::info_noeud(int id)
 
     return { id_noeud, pos, couleur_noeud, id_repr, gain };
 }
+
 arete Api::info_arete(int id)
 {
+    if (id < 0 || id >= game_state_->carte.get_aretes().size())
+    {
+        return {-1, -1, -1, -1};
+    }
     Arete& arete = game_state_->carte.get_arete(id);
 
     int id_arete = arete.get_id();
@@ -41,6 +50,7 @@ arete Api::info_arete(int id)
 
     return { id_arete, bout_0, bout_1, couleur_arete };
 }
+
 carte Api::info_carte()
 {
     std::vector<arete> liste_aretes;
@@ -59,18 +69,22 @@ carte Api::info_carte()
 
     return { liste_noeuds, liste_aretes };
 }
+
 couleurs Api::info_couleur_a_jouer()
 {
     return { game_state_->couleurs_a_jouer.first, game_state_->couleurs_a_jouer.second };
 }
+
 int Api::score(int joueur)
 {
     return game_state_->scores[joueur];
 }
+
 std::vector<action_hist> Api::historique()
 {
     return game_state_->historique_actions[game_state_->get_joueur_actuel()];
 }
+
 int Api::constante_k()
 {
     return (
@@ -80,67 +94,81 @@ int Api::constante_k()
         + game_state_->joueur_actuel * 661
     ) % 43;
 }
+
 int Api::moi()
 {
     return player_->id;
 }
+
 int Api::adversaire()
 {
     return 1 - player_->id;
 }
+
 bool Api::annuler() {
   // TODO: Verifier j'ai juste copié de l'année dernière (encore)
   return game_state_->annuler() && cancel();
 }
+
 int Api::tour_actuel()
 {
     return game_state_->tour;
 }
+
 void Api::afficher_erreur(erreur v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_appartenance(appartenance v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_caillou_debug(caillou_debug v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_position(position v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_noeud(noeud v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_arete(arete v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_carte(carte v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_couleurs(couleurs v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_tour_adverse(tour_adverse v)
 {
     // TODO
     abort();
 }
+
 void Api::afficher_action_hist(action_hist v)
 {
     // TODO

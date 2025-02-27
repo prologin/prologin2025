@@ -59,6 +59,13 @@ Carte CarteParser::Parse() {
     if (ret != 3) {
       throw std::runtime_error("Invalid format for Aretes");
     }
+    
+    if (id1 > id2)
+    {
+      int tmp = id1;
+      id1 = id2;
+      id2 = tmp;
+    }
     aretes.emplace_back(id, noeuds[id1], noeuds[id2], color);
   }
 
