@@ -117,6 +117,30 @@ TEST_F(ApiTestSanteny, TestApiScore)
   EXPECT_EQ(api->score(3), -1);
 }
 
+TEST_F(ApiTestSanteny, TestApiDebugPosition)
+{
+  position pos;
+  pos = {0, 0};
+  EXPECT_EQ(api->debug_position(pos, CAILLOU_BLEU), OK);
+  EXPECT_EQ(api->debug_position(pos, CAILLOU_JAUNE), OK);
+  EXPECT_EQ(api->debug_position(pos, CAILLOU_ROUGE), OK);
+  EXPECT_EQ(api->debug_position(pos, CAILLOU_VERT), OK);
+  EXPECT_EQ(api->debug_position(pos, PAS_DE_CAILLOU), OK);
 
+  //TODO ?
+}
+
+TEST_F(ApiTestSanteny, TestApiDebugArete)
+{
+  EXPECT_EQ(api->debug_arete(1, CAILLOU_BLEU), OK);
+  EXPECT_EQ(api->debug_arete(1, CAILLOU_JAUNE), OK);
+  EXPECT_EQ(api->debug_arete(1, CAILLOU_ROUGE), OK);
+  EXPECT_EQ(api->debug_arete(1, CAILLOU_VERT), OK);
+  EXPECT_EQ(api->debug_arete(1, PAS_DE_CAILLOU), OK);
+
+  //TODO ?
+}
+
+//TODO capturer arete
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
