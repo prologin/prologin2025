@@ -77,7 +77,9 @@ couleurs Api::info_couleur_a_jouer()
 
 int Api::score(int joueur)
 {
-    return game_state_->scores[joueur];
+    if (joueur <= 0 || joueur >= 3)
+        return -1;
+    return game_state_->scores[joueur - 1];
 }
 
 std::vector<action_hist> Api::historique()

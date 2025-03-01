@@ -108,5 +108,15 @@ TEST_F(ApiTestSanteny, TestApiInfoCarte)
   ASSERT_EQ(api->info_carte().noeuds[0].gain, 5);
 }
 
+
+TEST_F(ApiTestSanteny, TestApiScore)
+{
+  EXPECT_EQ(api->score(0), -1);
+  EXPECT_EQ(api->score(1), 0);
+  EXPECT_EQ(api->score(2), 0);
+  EXPECT_EQ(api->score(3), -1);
+}
+
+
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
