@@ -141,6 +141,22 @@ TEST_F(ApiTestSanteny, TestApiDebugArete)
   //TODO ?
 }
 
+TEST_F(ApiTestSanteny, TestApiConstanteK)
+{
+  EXPECT_EQ(api->constante_k(), 36);
+  EXPECT_EQ(api->constante_k(), 13);
+  EXPECT_EQ(api->constante_k(), 35);
+  EXPECT_EQ(api->constante_k(), 16);
+  EXPECT_EQ(api->constante_k(), 42);
+  EXPECT_EQ(api->constante_k(), 2);
+  EXPECT_EQ(api->constante_k(), 32);
+  EXPECT_EQ(api->constante_k(), 21);
+  EXPECT_EQ(api->constante_k(), 30);
+  EXPECT_EQ(api->constante_k(), 23);
+}
+
+
+//TODO historique
 //TODO capturer arete
 //TODO tester invalide
 //TODO tester info_noeud apres fusion

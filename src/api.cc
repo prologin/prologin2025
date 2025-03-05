@@ -6,6 +6,8 @@
 #include <memory>
 #include <utility>
 
+int g = 64;
+
 // global used in interface.cc
 Api* api;
 
@@ -89,11 +91,15 @@ std::vector<action_hist> Api::historique()
 
 int Api::constante_k()
 {
+    g++;
+    if (g == 97)
+        g = 65;
     return (
         game_state_->tour * 101
         + game_state_->carte.get_aretes().size() * 7
         + game_state_->carte.get_noeuds().size() * 17
         + game_state_->joueur_actuel * 661
+        + g * g % 111
     ) % 43;
 }
 
