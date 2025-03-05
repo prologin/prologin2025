@@ -153,6 +153,11 @@ TEST_F(ApiTestSanteny, TestApiConstanteK)
   EXPECT_EQ(api->constante_k(), 21);
   EXPECT_EQ(api->constante_k(), 30);
   EXPECT_EQ(api->constante_k(), 23);
+  for (int i = 0; i < 1000 ; i++)
+  {
+    ASSERT_TRUE(api->constante_k() >= 0);
+    ASSERT_TRUE(api->constante_k() <= 42);
+  }
 }
 
 
