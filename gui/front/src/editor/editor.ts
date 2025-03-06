@@ -128,6 +128,14 @@ export class Editor extends Visualizer {
           this.allAretes.zIndex = 1;
         }
       });
+
+    this.allowMove = () => {
+      return this.master.nodeOver == undefined && this.master.areteOver == undefined && this.master.edgeDragCreation == undefined;
+    }
+
+    this.allowScroll = () => {
+      return this.master.edgeDragCreation == undefined;
+    }
   }
 
   override draw(): void {
@@ -393,7 +401,7 @@ export class Editor extends Visualizer {
  *  - `1` if the points are in a clockwise orientation,
  *  - `2` if the points are in a counterclockwise orientation.
  */
-function orientation(p: Graphics, q: Graphics, r: Graphics) {
+function orientation(p: Graphics, q: Graphics, r: Graphics): number {
   const val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);
   if (val === 0) return 0; // Collinear
   return (val > 0) ? 1 : 2; // 1 = CW, 2 = CCW
@@ -405,9 +413,9 @@ function orientation(p: Graphics, q: Graphics, r: Graphics) {
  * @param p - The starting point of the line segment.
  * @param q - The point to check.
  * @param r - The ending point of the line segment.
- * @returns `true` if `q` lies on the line segment `pr`, otherwise `false`.
+ * @returns {boolean} `true` if `q` lies on the line segment `pr`, otherwise `false`.
  */
-function onSegment(p: Graphics, q: Graphics, r: Graphics) {
+function onSegment(p: Graphics, q: Graphics, r: Graphics): boolean {
   return (
     Math.min(p.x, r.x) < q.x && q.x < Math.max(p.x, r.x) &&
     Math.min(p.y, r.y) < q.y && q.y < Math.max(p.y, r.y)
@@ -421,7 +429,7 @@ function onSegment(p: Graphics, q: Graphics, r: Graphics) {
  * @param q1 - The ending point of the first line segment.
  * @param p2 - The starting point of the second line segment.
  * @param q2 - The ending point of the second line segment.
- * @returns `true` if any endpoint of the first line segment is exactly on an endpoint of the second line segment, otherwise `false`.
+ * @returns {boolean} `true` if any endpoint of the first line segment is exactly on an endpoint of the second line segment, otherwise `false`.
  */
 function isEndpoint(p1: Graphics, q1: Graphics, p2: Graphics, q2: Graphics): boolean {
   // Check if any endpoint of segment A is exactly on an endpoint of segment B
