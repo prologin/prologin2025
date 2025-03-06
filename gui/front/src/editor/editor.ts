@@ -19,34 +19,30 @@ export enum EditionMode {
 
 export const WAITING_ERR_SEC = 1.25;
 
-/**
- * Ce type représente tous les éléments dont a besoin chacun des objets.
- *
- * @property {boolean} shiftKey - Indique si shift est pressé.
- * @property {boolean | undefined} edgeDragCreation - Indique si l'arête est créée par drag
- * @property {EditionMode} mode - Indique le mode actuel
- * @property {EditorNode | undefined} nodeOver - Le noeud qui est survolé s'il y a
- * @property {EditorArete | undefined} areteOver - L'arête qui est survolé s'il y a
- * @property {number} choosenColor - L'index de la couleur choisie dans COLOR_MAP
- * @property {EditorNode | undefined} startingPoint - Le point d'origine de la création d'une arête
- * @property {EditorArete | undefined} arete - L'arête actuellement en création
- * @property {Container} allAretes - Container avec toutes les arêtes posées
- * @property {Container} allSettedNodes - Container avec toutes les nodes posées
- * @property {Container} allNodes - Container avec toutes les autres arêtes
- * @property {ObjectByCollision} allObjectByCollisionBox - Liste de tous les objets en fonction de leurs box de collision triés par leur plus petit x en ordre croissant
- */
 export type MasterType = {
+  /** Indique si shift est pressé. */
   shiftKey: boolean,
+  /** Indique si l'arête est créée par drag */
   edgeDragCreation: boolean | undefined,
+  /** Indique le mode actuel */
   mode: EditionMode,
+  /** Le noeud qui est survolé s'il y a */
   nodeOver: EditorNode | undefined,
+  /** L'arête qui est survolé s'il y a */
   areteOver: EditorArete | undefined,
+  /** L'index de la couleur choisie dans COLOR_MAP */
   choosenColor: number,
+  /** Le point d'origine de la création d'une arête */
   startingPoint: EditorNode | undefined,
+  /** L'arête actuellement en création */
   arete: EditorArete | undefined,
+  /** Container avec toutes les arêtes posées */
   allAretes: Container,
+  /** Container avec toutes les nodes posées */
   allSettedNodes: Container,
+  /** Container avec toutes les autres arêtes */
   allNodes: Container,
+  /** Liste de tous les objets en fonction de leurs box de collision triés par leur plus petit x en ordre croissant */
   allObjectByCollisionBox: ObjectByCollision,
 }
 
