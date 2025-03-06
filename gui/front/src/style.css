@@ -1,4 +1,51 @@
 html, body {
-    margin: 0;
-    overflow: hidden;
+    margin: 0; overflow: hidden;
+}
+
+.main-menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.exit-menu {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  height: 2%;
+}
+
+.edition-menu {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  height: 2%;
+}
+
+.colors {
+  position: absolute;
+  right: 5%;
+  top: 0;
+  box-sizing: border-box;
+}
+
+.oneColor {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+}
+
+.colorImg {
+  width: inherit;
+  height: inherit;
+}
+
+.colorIndex {
+  color: white;
+  -webkit-text-stroke: 2px black;
+  font-weight: bold;
+  font-size: 250%;
+  position: relative;
+  top: -105%;
+  left: 31%;
 }

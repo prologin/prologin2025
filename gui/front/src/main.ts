@@ -1,20 +1,82 @@
-import "./globals";
 import "./style.css";
 
-import TOML from "toml";
+import { MapData, MapTOMLData } from "./visualizer/mapParser";
 
+import { Editor } from "./editor/editor";
+import TOML from "toml";
 import { Visualizer } from "./visualizer/visualizer";
+import { app } from "./globals";
 import { loadResources } from "./resources";
 
-async function run() {
+const appCanva = app.canvas;
+
+document.oncontextmenu = () => false;
+document.body.insertBefore(appCanva, document.body.firstChild);
+appCanva.style.display = "none";
+
+let editor: Editor | undefined;
+let visualiseur: Visualizer | undefined;
+let map: MapData | undefined;
+
+async function run(type: string) {
+  appCanva.style.display = "";
   await loadResources();
 
-  const response = await fetch("/santeny.toml");
-  const data = await response.text();
-  const tomlData = TOML.parse(data);
-
-  const visualiseur = new Visualizer(tomlData["Carte"]);
-  visualiseur.draw();
+  if (type === "editor") {
+    editor = new Editor();
+    editor.draw();
+  } else {
+    let visualizerMap: MapData | MapTOMLData;
+    if (map === undefined) {
+      const response = await fetch("/santeny.toml");
+      const data = await response.text();
+      const tomlData = TOML.parse(data);
+      visualizerMap = tomlData["Carte"];
+    } else {
+      visualizerMap = map;
+    }
+    visualiseur = new Visualizer(visualizerMap);
+    visualiseur.draw();
+  }
 }
 
-run();
+const editorButton = document.getElementById("editorButton");
+const visualizerButton = document.getElementById("visualizerButton");
+const backButton = document.getElementById("backButton");
+const colors = document.getElementById("colors");
+const editionMenu = document.getElementById("edition-menu");
+
+if (editionMenu !== null) {
+  editionMenu.style.display = "none";
+}
+if (colors !== null) {
+  colors.style.display = "none";
+}
+
+editorButton?.addEventListener("click", () => {
+  map = undefined;
+  editorButton.style.display = "none";
+  if (visualizerButton != null)
+    visualizerButton.style.display = "none";
+  run("editor");
+});
+
+visualizerButton?.addEventListener("click", () => {
+  visualizerButton.style.display = "none";
+  if (editorButton != null)
+    editorButton.style.display = "none";
+  run("visualizer");
+});
+
+backButton?.addEventListener("click", () => {
+  appCanva.style.display = "none";
+  if (map === undefined) {
+    map = editor?.exporter();
+  }
+  editor?.hide();
+  visualiseur?.hide();
+  if (visualizerButton != null)
+    visualizerButton.style.display = "";
+  if (editorButton != null)
+    editorButton.style.display = "";
+});

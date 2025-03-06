@@ -39,7 +39,7 @@ export class NodeMap {
    * Ajoute un sprite pour un noeud donné
    * @param node: Noeud à process
    */
-  drawOneNode(node: Noeud, container : Container) {
+  private drawOneNode(node: Noeud, container : Container) {
     if (node.parent) return;
 
     const height = this.mapData.height;
@@ -51,8 +51,8 @@ export class NodeMap {
       iceberg.anchor.set(0.5);
 
       const pos = node.position.subtract(min);
-      const x = pos.x * this.spacing + this.spriteSize / 2;
-      const y = (height - pos.y) * this.spacing + this.spriteSize / 2;
+      const x = pos.x * this.spacing + this.spacing / 2;
+      const y = (height - pos.y) * this.spacing + this.spacing / 2;
 
       iceberg.x = x;
       iceberg.y = y;
@@ -82,8 +82,8 @@ export class NodeMap {
 
     let currentNode = node.noeudsAmas.splice(0, 1)[0];
     let pos = currentNode.position.subtract(min);
-    path = path.moveTo(pos.x * this.spacing + this.spriteSize / 2,
-                       (height - pos.y) * this.spacing + this.spriteSize / 2);
+    path = path.moveTo(pos.x * this.spacing + this.spacing / 2,
+                       (height - pos.y) * this.spacing + this.spacing / 2);
 
     while (node.noeudsAmas.length !== 0) {
       for (const edge of currentNode.aretesLiees) {
@@ -94,8 +94,8 @@ export class NodeMap {
           currentNode = node.noeudsAmas.splice(index, 1)[0];
           pos = currentNode.position.subtract(min);
 
-          const x = pos.x * this.spacing + this.spriteSize / 2;
-          const y = (height - pos.y) * this.spacing + this.spriteSize / 2;
+          const x = pos.x * this.spacing + this.spacing / 2;
+          const y = (height - pos.y) * this.spacing + this.spacing / 2;
 
           path = path.lineTo(x, y);
           break;

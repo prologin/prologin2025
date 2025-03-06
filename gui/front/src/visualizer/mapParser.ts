@@ -11,6 +11,18 @@ export type MapData = {
   minY: number;
 };
 
+export function isMapData(obj: any): boolean {
+  return typeof obj === "object" &&
+    obj !== null &&
+    Array.isArray(obj.nodes) &&
+    Array.isArray(obj.edges) &&
+    Array.isArray(obj.invalidEdges) &&
+    typeof obj.width === "number" &&
+    typeof obj.height === "number" &&
+    typeof obj.minX === "number" &&
+    typeof obj.minY === "number";
+}
+
 export type MapTOMLData = {
   Noeuds: string;
   Aretes: string;
@@ -56,7 +68,7 @@ export function parseMap(data: MapTOMLData): MapData {
   for (let id = 0; id < areteDataListe.length; id++) {
     const areteData = areteDataListe[id];
     const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0]);
-  
+
     // Une arete ni valide, ni dans un amas, fait partie du contour d'un noeud fusionné
     // Les autres ne sont donc pas utilisées
     if (areteData[4] === 1)

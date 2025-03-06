@@ -11,5 +11,3 @@ await app.init({
     resolution: devicePixelRatio,
     width: window.innerWidth,
 });
-
-document.body.insertBefore(app.canvas, document.body.firstChild);
