@@ -5,9 +5,8 @@ export const app = new Application();
 await app.init({
     antialias: true,
     background: "#2d4f8c",
-    height: window.innerHeight,
+    height: window.innerHeight*window.devicePixelRatio,
     preference: "webgl",
     resizeTo: window,
-    resolution: devicePixelRatio,
-    width: window.innerWidth,
+    width: window.innerWidth*window.devicePixelRatio,
 });
