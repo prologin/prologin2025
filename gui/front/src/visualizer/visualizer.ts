@@ -145,7 +145,7 @@ export class Visualizer {
 
   hide(): void {
     this.container.destroy();
-    app.stage.off("pointerup")
+    app.stage.off("pointerup");
     app.stage.off("pointerup");
     app.stage.off("pointerupoutside");
     app.stage.off("pointerdown");

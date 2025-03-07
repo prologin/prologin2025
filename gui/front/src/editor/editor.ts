@@ -76,8 +76,8 @@ export class Editor extends Visualizer {
     super();
     this.master = {
       allAretes: this.allAretes,
-      allObjectByCollisionBox: [],
       allNodes: this.allNodes,
+      allObjectByCollisionBox: [],
       allSettedNodes: this.allSettedNodes,
       arete: undefined,
       areteOver: undefined,
@@ -130,12 +130,12 @@ export class Editor extends Visualizer {
       });
 
     this.allowMove = () => {
-      return this.master.nodeOver == undefined && this.master.areteOver == undefined && this.master.edgeDragCreation == undefined;
-    }
+      return this.master.nodeOver === undefined && this.master.areteOver === undefined && this.master.edgeDragCreation === undefined;
+    };
 
     this.allowScroll = () => {
-      return this.master.edgeDragCreation == undefined;
-    }
+      return this.master.edgeDragCreation === undefined;
+    };
   }
 
   override draw(): void {
