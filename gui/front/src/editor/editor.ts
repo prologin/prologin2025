@@ -130,11 +130,11 @@ export class Editor extends Visualizer {
       });
 
     this.allowMove = () => {
-      return this.master.nodeOver === undefined && this.master.areteOver === undefined && this.master.edgeDragCreation === undefined;
+      return this.master.nodeOver === undefined && this.master.areteOver === undefined && !this.master.shiftKey;
     };
 
     this.allowScroll = () => {
-      return this.master.edgeDragCreation === undefined;
+      return !this.master.shiftKey;
     };
   }
 
