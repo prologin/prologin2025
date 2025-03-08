@@ -202,13 +202,14 @@ void Api::afficher_position(position v)
 
 void Api::afficher_noeud(noeud v)
 {
-    std::cout << "(id = " << v.id_noeud << ", pos = (x = " << v.pos.x << ", y = " << v.pos.y << "), couleur = " 
-                << v.couleur_noeud << ", id_repr = " << v.id_repr << ", gain = " << v.gain << std::endl;
+    std::cout << "(id = " << v.id_noeud << ", pos = (x = " << v.pos.x << ", y = " << v.pos.y << "), couleur = "
+              << v.couleur_noeud << ", id_repr = " << v.id_repr << ", gain = " << v.gain << std::endl;
 }
 
 void Api::afficher_arete(arete v)
 {
-    abort();
+    std::cout << "(id : " << v.id_arete << ", bout_0 = " << v.bout_0 << ", bout_1 = " << v.bout_1 << ", couleur = "
+              << v.couleur_arete << ")" << std::endl;
 }
 
 void Api::afficher_carte(carte v)
