@@ -188,14 +188,20 @@ void GameState::tour_suivant() {
 void GameState::debute_tour(int joueur) {
     std::cout << "DEBUTE_TOUR" << std::endl;
     tour++;
-  //TODO
+    //TODO recuperer les couleurs des etremitees de l'arete
+    //TODO
 }
 
 bool GameState::annuler()
 {
-    if (historique_actions[get_joueur_actuel()].empty())
+    // Ne pas enlever les actions des tours précédents
+    if (historique_actions[get_joueur_actuel()].empty() || arete_prise == -1)
         return false;
     
+    // Prendre le dernier coup et l'annuler
+    action_hist dernier_coup = historique_actions[get_joueur_actuel()].back();
+    carte.get_arete(dernier_coup.arete_id);
+    arete_prise = -1;
     historique_actions[get_joueur_actuel()].pop_back();
     return true;
 }

@@ -33,7 +33,7 @@ struct Contraction
 class GameState final : public rules::GameState
 {
 public:
-    int tour = -1;
+    int tour = -1; // Conseil du wiki
     bool init;
     Carte carte;
     enum appartenance joueur_actuel = JOUEUR_1; // TODO tester avec des champions qu'ils ont chacun le « bon joueur » au début et à la fin du jeu.
