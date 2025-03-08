@@ -115,7 +115,7 @@ int Api::adversaire()
 
 bool Api::annuler() {
   // TODO: Verifier j'ai juste copié de l'année dernière (encore)
-  return true; // TODO : game_state_->annuler() && cancel();
+  return game_state_->annuler() && cancel();
 }
 
 int Api::tour_actuel()

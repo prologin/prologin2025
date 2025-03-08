@@ -195,7 +195,8 @@ bool GameState::annuler()
 {
     if (historique_actions[get_joueur_actuel()].empty())
         return false;
-        historique_actions[get_joueur_actuel()].pop_back();
+    
+    historique_actions[get_joueur_actuel()].pop_back();
     return true;
 }
 
