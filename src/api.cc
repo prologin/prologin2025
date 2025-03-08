@@ -152,8 +152,23 @@ void Api::afficher_erreur(erreur v)
 
 void Api::afficher_appartenance(appartenance v)
 {
-    // TODO
-    abort();
+	switch(v)
+    {
+		case PERSONNE:
+            std::cout << "PERSONNE" << std::endl;
+            break;
+		case INEXISTANT:
+            std::cout << "INEXISTANT" << std::endl;
+            break;
+        case JOUEUR_1:
+            std::cout << "JOUEUR_1" << std::endl;
+            break;
+        case JOUEUR_2:
+            std::cout << "JOUEUR_2" << std::endl;
+            break;
+        default:
+            std::cout << "DEFAULT_APPARTENANCE" << std::endl;
+    }
 }
 
 void Api::afficher_caillou_debug(caillou_debug v)
