@@ -20,7 +20,7 @@ Api::Api(std::unique_ptr<GameState> game_state,
 
 noeud Api::info_noeud(int id)
 {
-    if (id < 0 || id >= game_state_->carte.get_noeuds().size())
+    if (id < 0 || static_cast<size_t>(id) >= game_state_->carte.get_noeuds().size())
     {
         return {-1, {0, 0}, -1, -1, 0};
     }
@@ -39,7 +39,7 @@ noeud Api::info_noeud(int id)
 
 arete Api::info_arete(int id)
 {
-    if (id < 0 || id >= game_state_->carte.get_aretes().size())
+    if (id < 0 || static_cast<size_t>(id) >= game_state_->carte.get_aretes().size())
     {
         return {-1, -1, -1, -1};
     }
