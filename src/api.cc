@@ -203,8 +203,12 @@ void Api::afficher_position(position v)
 
 void Api::afficher_noeud(noeud v)
 {
-    // TODO
-    abort();
+    std::cout << "Id: " << v.id_noeud << std::endl;
+    std::cout << "X: " << v.pos.x << std::endl;
+    std::cout << "Y: " << v.pos.y << std::endl;
+    std::cout << "Couleur: " << v.couleur_noeud << std::endl;
+    std::cout << "Id représentant: " << v.id_repr << std::endl;
+    std::cout << "Gain: " << v.gain << std::endl;
 }
 
 void Api::afficher_arete(arete v)
