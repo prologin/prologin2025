@@ -128,25 +128,25 @@ void Api::afficher_erreur(erreur v)
 	switch(v)
     {
         case OK:
-            std::cout << "OK" << std::endl;
+            std::cout << "Erreur: OK" << std::endl;
             break;
         case DEJA_CAPTURE:
-            std::cout << "DEJA_CAPTURE" << std::endl;
+            std::cout << "Erreur: DEJA_CAPTURE" << std::endl;
             break;
         case A_DEJA_JOUE:
-            std::cout << "A_DEJA_JOUE" << std::endl;
+            std::cout << "Erreur: A_DEJA_JOUE" << std::endl;
             break;
         case COULEUR_INVALIDE:
-            std::cout << "COULEUR_INVALIDE" << std::endl;
+            std::cout << "Erreur: COULEUR_INVALIDE" << std::endl;
             break;
         case ARETE_INVALIDE:
-            std::cout << "ARETE_INVALIDE" << std::endl;
+            std::cout << "Erreur: ARETE_INVALIDE" << std::endl;
             break;
         case NOEUD_INVALIDE:
-            std::cout << "NOEUD_INVALIDE" << std::endl;
+            std::cout << "Erreur: NOEUD_INVALIDE" << std::endl;
             break;
         default:
-            std::cout << "DEFAULT_ERREUR" << std::endl;
+            std::cout << "Erreur: DEFAULT_ERREUR" << std::endl;
     }
 }
 
@@ -155,19 +155,19 @@ void Api::afficher_appartenance(appartenance v)
 	switch(v)
     {
         case PERSONNE:
-            std::cout << "PERSONNE" << std::endl;
+            std::cout << "Appartenance: PERSONNE" << std::endl;
             break;
 		case INEXISTANT:
-            std::cout << "INEXISTANT" << std::endl;
+            std::cout << "Appartenance: INEXISTANT" << std::endl;
             break;
         case JOUEUR_1:
-            std::cout << "JOUEUR_1" << std::endl;
+            std::cout << "Appartenance: JOUEUR_1" << std::endl;
             break;
         case JOUEUR_2:
-            std::cout << "JOUEUR_2" << std::endl;
+            std::cout << "Appartenance: JOUEUR_2" << std::endl;
             break;
         default:
-            std::cout << "DEFAULT_APPARTENANCE" << std::endl;
+            std::cout << "Appartenance: DEFAULT_APPARTENANCE" << std::endl;
     }
 }
 
@@ -176,44 +176,38 @@ void Api::afficher_caillou_debug(caillou_debug v)
 	switch(v)
     {
         case PAS_DE_CAILLOU:
-            std::cout << "PAS_DE_CAILLOU" << std::endl;
+            std::cout << "Caillou Debug: PAS_DE_CAILLOU" << std::endl;
             break;
         case CAILLOU_BLEU:
-            std::cout << "CAILLOU_BLEU" << std::endl;
+            std::cout << "Caillou Debug: CAILLOU_BLEU" << std::endl;
             break;
         case CAILLOU_JAUNE:
-            std::cout << "CAILLOU_JAUNE" << std::endl;
+            std::cout << "Caillou Debug: CAILLOU_JAUNE" << std::endl;
             break;
         case CAILLOU_ROUGE:
-            std::cout << "CAILLOU_ROUGE" << std::endl;
+            std::cout << "Caillou Debug: CAILLOU_ROUGE" << std::endl;
             break;
         case CAILLOU_VERT:
-            std::cout << "CAILLOU_VERT" << std::endl;
+            std::cout << "Caillou Debug: CAILLOU_VERT" << std::endl;
             break;
         default:
-            std::cout << "DEFAULT_CAILLOU_DEBUG" << std::endl;
+            std::cout << "Caillou Debug: DEFAULT_CAILLOU_DEBUG" << std::endl;
     }
 }
 
 void Api::afficher_position(position v)
 {
-    std::cout << "X: " << v.x << std::endl;
-    std::cout << "Y: " << v.y << std::endl;
+    std::cout << "(x = " << v.x << ", y = " << v.y << ")" << std::endl;
 }
 
 void Api::afficher_noeud(noeud v)
 {
-    std::cout << "Id: " << v.id_noeud << std::endl;
-    std::cout << "X: " << v.pos.x << std::endl;
-    std::cout << "Y: " << v.pos.y << std::endl;
-    std::cout << "Couleur: " << v.couleur_noeud << std::endl;
-    std::cout << "Id représentant: " << v.id_repr << std::endl;
-    std::cout << "Gain: " << v.gain << std::endl;
+    std::cout << "(id = " << v.id_noeud << ", pos = (x = " << v.pos.x << ", y = " << v.pos.y << "), couleur = " 
+                << v.couleur_noeud << ", id_repr = " << v.id_repr << ", gain = " << v.gain << std::endl;
 }
 
 void Api::afficher_arete(arete v)
 {
-    // TODO
     abort();
 }
 
