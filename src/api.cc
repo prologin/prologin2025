@@ -154,7 +154,7 @@ void Api::afficher_appartenance(appartenance v)
 {
 	switch(v)
     {
-		case PERSONNE:
+        case PERSONNE:
             std::cout << "PERSONNE" << std::endl;
             break;
 		case INEXISTANT:
@@ -197,8 +197,8 @@ void Api::afficher_caillou_debug(caillou_debug v)
 
 void Api::afficher_position(position v)
 {
-    // TODO
-    abort();
+    std::cout << "X: " << v.x << std::endl;
+    std::cout << "Y: " << v.y << std::endl;
 }
 
 void Api::afficher_noeud(noeud v)
