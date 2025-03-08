@@ -173,8 +173,26 @@ void Api::afficher_appartenance(appartenance v)
 
 void Api::afficher_caillou_debug(caillou_debug v)
 {
-    // TODO
-    abort();
+	switch(v)
+    {
+        case PAS_DE_CAILLOU:
+            std::cout << "PAS_DE_CAILLOU" << std::endl;
+            break;
+        case CAILLOU_BLEU:
+            std::cout << "CAILLOU_BLEU" << std::endl;
+            break;
+        case CAILLOU_JAUNE:
+            std::cout << "CAILLOU_JAUNE" << std::endl;
+            break;
+        case CAILLOU_ROUGE:
+            std::cout << "CAILLOU_ROUGE" << std::endl;
+            break;
+        case CAILLOU_VERT:
+            std::cout << "CAILLOU_VERT" << std::endl;
+            break;
+        default:
+            std::cout << "DEFAULT_CAILLOU_DEBUG" << std::endl;
+    }
 }
 
 void Api::afficher_position(position v)
