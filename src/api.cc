@@ -220,8 +220,7 @@ void Api::afficher_carte(carte v)
 
 void Api::afficher_couleurs(couleurs v)
 {
-    // TODO
-    abort();
+	std::cout << "(couleur_0 = " << v.couleur_0 << ", couleur_1 = " << v.couleur_1 << ")" << std::endl;
 }
 
 void Api::afficher_tour_adverse(tour_adverse v)
