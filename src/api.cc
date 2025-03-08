@@ -145,6 +145,8 @@ void Api::afficher_erreur(erreur v)
         case NOEUD_INVALIDE:
             std::cout << "NOEUD_INVALIDE" << std::endl;
             break;
+        default:
+            std::cout << "DEFAULT_ERREUR" << std::endl;
     }
 }
 
