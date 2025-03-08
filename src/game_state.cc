@@ -188,7 +188,19 @@ void GameState::tour_suivant() {
 void GameState::debute_tour(int joueur) {
     std::cout << "DEBUTE_TOUR" << std::endl;
     tour++;
-    //TODO recuperer les couleurs des etremitees de l'arete
+    if (arete_prise != -1)
+    {
+        Arete prec = carte.get_arete(arete_prise);
+        char c1 = prec.get_noeuds().first.get_couleur();
+        char c2 = prec.get_noeuds().second.get_couleur();
+        couleurs_a_jouer = {c1, c2};
+        arete_prise = -1;
+    }
+    else
+    {
+        couleurs_a_jouer = {-1, -1}; //TODO on reprend les couleurs du joueur précédent s'il pouvait jouer
+    }
+    //TODO (peut-etre pas ici, si le joueur peut pas jouer, alors malus dans le score)
     //TODO
 }
 
@@ -200,7 +212,8 @@ bool GameState::annuler()
     
     // Prendre le dernier coup et l'annuler
     action_hist dernier_coup = historique_actions[get_joueur_actuel()].back();
-    carte.get_arete(dernier_coup.arete_id);
+    Arete a = carte.get_arete(dernier_coup.arete_id);
+    a.set_proprietaire(PERSONNE);
     arete_prise = -1;
     historique_actions[get_joueur_actuel()].pop_back();
     return true;
