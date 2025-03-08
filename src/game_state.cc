@@ -171,9 +171,9 @@ bool GameState::est_termine() const
     return !carte.free_arete_exists();
 }
 
+// C'est fin_tour
 void GameState::tour_suivant() {
     std::cout << "SUIVANT" << std::endl;
-    tour++; // Conseil du wiki
     if (JOUEUR_1 == joueur_actuel)
     {
         joueur_actuel = JOUEUR_2;
@@ -187,7 +187,7 @@ void GameState::tour_suivant() {
 
 void GameState::debute_tour(int joueur) {
     std::cout << "DEBUTE_TOUR" << std::endl;
-    tour++;
+    tour++; // Conseil du wiki
     if (arete_prise != -1)
     {
         Arete prec = carte.get_arete(arete_prise);
@@ -211,7 +211,7 @@ bool GameState::annuler()
         return false;
     
     // Prendre le dernier coup et l'annuler
-    action_hist dernier_coup = historique_actions[get_joueur_actuel()].back();
+    action_hist dernier_coup = historique_actions[get_joueur_actuel()].back(); // TODO c'est pas ce que fait cancel() ?
     Arete a = carte.get_arete(dernier_coup.arete_id);
     a.set_proprietaire(PERSONNE);
     arete_prise = -1;
