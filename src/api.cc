@@ -57,7 +57,7 @@ carte Api::info_carte()
 {
     std::vector<arete> liste_aretes;
 
-    for (Arete& arete : game_state_->carte.get_aretes()) 
+    for (Arete& arete : game_state_->carte.get_aretes())
     {
         liste_aretes.push_back(this->info_arete(arete.get_id()));
     }
@@ -115,7 +115,7 @@ int Api::adversaire()
 
 bool Api::annuler() {
   // TODO: Verifier j'ai juste copié de l'année dernière (encore)
-  return game_state_->annuler() && cancel();
+  return true; // TODO : game_state_->annuler() && cancel();
 }
 
 int Api::tour_actuel()
