@@ -125,8 +125,27 @@ int Api::tour_actuel()
 
 void Api::afficher_erreur(erreur v)
 {
-    // TODO
-    abort();
+	switch(v)
+    {
+        case OK:
+            std::cout << "OK" << std::endl;
+            break;
+        case DEJA_CAPTURE:
+            std::cout << "DEJA_CAPTURE" << std::endl;
+            break;
+        case A_DEJA_JOUE:
+            std::cout << "A_DEJA_JOUE" << std::endl;
+            break;
+        case COULEUR_INVALIDE:
+            std::cout << "COULEUR_INVALIDE" << std::endl;
+            break;
+        case ARETE_INVALIDE:
+            std::cout << "ARETE_INVALIDE" << std::endl;
+            break;
+        case NOEUD_INVALIDE:
+            std::cout << "NOEUD_INVALIDE" << std::endl;
+            break;
+    }
 }
 
 void Api::afficher_appartenance(appartenance v)
