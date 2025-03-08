@@ -214,8 +214,17 @@ void Api::afficher_arete(arete v)
 
 void Api::afficher_carte(carte v)
 {
-    // TODO
-    abort();
+    std::cout << "===== Carte =====" << std::endl;
+    std::cout << "Noeuds:" << std::endl;
+    for (const noeud& noeud : v.noeuds)
+    {
+        afficher_noeud(noeud);
+    }
+    std::cout << "Aretes:" << std::endl;
+    for (const arete& arete : v.aretes)
+    {
+	    afficher_arete(arete);
+    }
 }
 
 void Api::afficher_couleurs(couleurs v)
