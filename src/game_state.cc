@@ -53,7 +53,6 @@ void GameState::debug_pos(position pos, caillou_debug caillou)
 
 unsigned char GameState::get_joueur_actuel() const
 {
-    std::cout << "joueur_actuel" << joueur_actuel << std::endl;
     if (joueur_actuel == JOUEUR_1)
         return 0;
     if (joueur_actuel == JOUEUR_2)
@@ -161,7 +160,9 @@ void Rules::dump_state(std::ostream& ss)
 
 bool GameState::est_termine() const
 {
-    if (arete_prise == -1)
+    return tour > 100; // TODO changer le yml (à discuter avec les aretes)
+    // TODO changer le yml pour ajouter un nombre max de tours loupés
+    if (arete_prise == -1 && get_joueur_actuel()%2 > get_joueur_actuel())
     {
         // set the scores to give the victory to the good player
         players_[get_joueur_actuel()]->score = -1;
