@@ -174,7 +174,6 @@ bool GameState::est_termine() const
 
 // C'est fin_tour
 void GameState::tour_suivant() {
-    std::cout << "SUIVANT" << std::endl;
     if (JOUEUR_1 == joueur_actuel)
     {
         joueur_actuel = JOUEUR_2;
@@ -187,7 +186,6 @@ void GameState::tour_suivant() {
 }
 
 void GameState::debute_tour(int joueur) {
-    std::cout << "DEBUTE_TOUR" << std::endl;
     tour++; // Conseil du wiki
     if (arete_prise != -1)
     {
