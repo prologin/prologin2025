@@ -111,28 +111,16 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
         if (is_noeud_in_polygon(n, polygon))
         {
             gain_nouveau_noeud += n.get_gain();
-            noeuds_concernes.insert(n.get_id());
+            noeuds_concernes.emplace(n.get_id());
         }
     }
 
     for (const Noeud& noeud_p : polygon)
     {
-        bool dedans = (noeuds_concernes.find(noeud_p.get_id()) != noeuds_concernes.end());
-
-        if (!dedans)
-        {
-            noeuds_concernes.insert(noeud_p.get_id());
-        }
+        noeuds_concernes.emplace(noeud_p.get_id());
     }
 
-    if (noeuds_concernes.empty()) // TODO Ca peut etre vide ?
-    {
-        return 0;
-    }
-
-    const unsigned int rep_id = *std::min_element(noeuds_concernes.begin(), noeuds_concernes.end(), [](const unsigned int a, const unsigned int b) {
-        return a < b;
-    }); // Choisir le premier noeud comme représentant
+    const unsigned int rep_id = *std::min_element(noeuds_concernes.begin(), noeuds_concernes.end()); // Choisir le premier noeud comme représentant
     // Contracter les noeuds sur le representant
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
