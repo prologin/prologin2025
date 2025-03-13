@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <unordered_set>
 
 // Ray-casting algorithm
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
@@ -82,15 +83,18 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     unsigned int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
     std::vector<Noeud> polygon;
+    polygon.reserve(cycle.size());
 
     // Modifie les valeurs des arêtes
     for (unsigned int i = 1; i < cycle.size(); i++)
     {
-        st->carte.get_arete(cycle[i - 1], cycle[i]).set_couleur(couleur); // a faire en premier
-        st->carte.get_arete(cycle[i - 1], cycle[i]).set_proprietaire(INEXISTANT);
+        auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
+        arete.set_couleur(couleur); // a faire en premier
+        arete.set_proprietaire(INEXISTANT);
     }
-    st->carte.get_arete(cycle[0], cycle[cycle.size()-1]).set_couleur(couleur);
-    st->carte.get_arete(cycle[0], cycle[cycle.size()-1]).set_proprietaire(INEXISTANT);
+    auto& arete = st->carte.get_arete(cycle[0], cycle[cycle.size()-1]);
+    arete.set_couleur(couleur);
+    arete.set_proprietaire(INEXISTANT);
 
     // Crée le polygon depuis le cycle
     for (const int node_id : cycle)
@@ -101,30 +105,23 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     }
 
     // Récupérer tous les noeuds concernés par cette contraction
-    std::vector<unsigned int> noeuds_concernes;
+    std::unordered_set<unsigned int> noeuds_concernes;
     for (const Noeud& n : st->carte.get_noeuds())
     {
         if (is_noeud_in_polygon(n, polygon))
         {
             gain_nouveau_noeud += n.get_gain();
-            noeuds_concernes.push_back(n.get_id());
+            noeuds_concernes.insert(n.get_id());
         }
     }
 
     for (const Noeud& noeud_p : polygon)
     {
-        bool dedans = false;
-        for (unsigned int noeud_c : noeuds_concernes)
-        {
-            if (noeud_c == noeud_p.get_id())
-            {
-                dedans = true;
-                break;
-            }
-        }
+        bool dedans = (noeuds_concernes.find(noeud_p.get_id()) != noeuds_concernes.end());
+
         if (!dedans)
         {
-            noeuds_concernes.push_back(noeud_p.get_id());
+            noeuds_concernes.insert(noeud_p.get_id());
         }
     }
 
@@ -133,13 +130,13 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
         return 0;
     }
 
-    std::sort(noeuds_concernes.begin(), noeuds_concernes.end(), [](const unsigned int a, const unsigned int b) {
-        return a < b; // TODO overkill?
-    });
+    const unsigned int rep_id = *std::min_element(noeuds_concernes.begin(), noeuds_concernes.end(), [](const unsigned int a, const unsigned int b) {
+        return a < b;
+    }); // Choisir le premier noeud comme représentant
     // Contracter les noeuds sur le representant
-    unsigned int rep_id = noeuds_concernes.front(); // Choisir le premier noeud comme représentant
-    st->carte.get_noeud(rep_id).set_gain(gain_nouveau_noeud);
-    st->carte.get_noeud(rep_id).set_couleur(st->carte.get_arete(st->historique_actions[st->get_joueur_actuel()].back().arete_id).get_couleur());
+    auto noeud& = st->carte.get_noeud(rep_id);
+    noeud.set_gain(gain_nouveau_noeud);
+    noeud.set_couleur(st->carte.get_arete(st->historique_actions[st->get_joueur_actuel()].back().arete_id).get_couleur());
     for (unsigned int n : noeuds_concernes)
     {
         st->carte.get_noeud(n).set_representant(rep_id);
