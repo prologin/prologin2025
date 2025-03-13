@@ -134,7 +134,7 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
         return a < b;
     }); // Choisir le premier noeud comme représentant
     // Contracter les noeuds sur le representant
-    auto noeud& = st->carte.get_noeud(rep_id);
+    auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
     noeud.set_couleur(st->carte.get_arete(st->historique_actions[st->get_joueur_actuel()].back().arete_id).get_couleur());
     for (unsigned int n : noeuds_concernes)
