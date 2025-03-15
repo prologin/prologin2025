@@ -152,7 +152,6 @@ void GameState::dump(std::ostream& dumposs) const
 
 void Rules::dump_state(std::ostream& ss)
 {
-   	std::cout << "DUMP" << std::endl;
     api_->game_state().dump(ss);
 }
 
