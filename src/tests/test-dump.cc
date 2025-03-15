@@ -45,7 +45,7 @@ Aretes = """
 1 9 10 0 0
 """
 [Tour_-1.Metadonnees]
-Joueur=0
+Joueur=1
 Score_J1=0
 Score_J2=0
 Arete_prise=-1
