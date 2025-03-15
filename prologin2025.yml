@@ -221,6 +221,35 @@ function:
     fct_summary: "Renvoie un nombre pseudo aléatoire."
     fct_ret_type: int
     fct_arg: []
+  -
+    fct_name: est_un_cycle
+    fct_summary: "Renvoie si un noeud est à l'extérieur d'un cycle."
+    fct_ret_type: bool
+    fct_arg: [noeuds, noeud array, "Liste des noeuds du cycle"]
+  -
+    fct_name: dans_cycle
+    fct_summary: "Renvoie si un noeud est à l'intérieur ou fait parti d'un cycle."
+    fct_ret_type: bool
+    fct_arg:
+      - [noeud, noeud, "noeud"]
+      - [noeuds, noeud array, "Liste des noeuds du cycle"]
+  -
+    fct_name: dehors_cycle
+    fct_summary: "Renvoie si un noeud est à l'extérieur d'un cycle."
+    fct_ret_type: bool
+    fct_arg:
+      - [noeud, noeud, "noeud"]
+      - [noeuds, noeud array, "Liste des noeuds du cycle"]
+  -
+    fct_name: aretes_libres
+    fct_summary: "Renvoie la liste des arêtes libres."
+    fct_ret_type: arete array
+    fct_arg: []
+  -
+    fct_name: aretes_a_jouer
+    fct_summary: "Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour toutes les couleurs)."
+    fct_ret_type: arete array
+    fct_arg: [couleurs, couleurs, "couleurs cherchées"]
 
 # Autres
   -
@@ -267,7 +296,7 @@ user_function:
     fct_ret_type: void
     fct_arg:
       - [joueur, int, "Joueur ayant causé la fusion"]
-      - [noeuds, noeud array, "Liste des noeuds ayant fusionnés"]  
+      - [noeuds, noeud array, "Liste des noeuds ayant fusionnés"]
       - [aretes_capturees, arete array, "Liste des arêtes capturées dans la fusion"]
   -
     fct_name: partie_fin
