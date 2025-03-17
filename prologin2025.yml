@@ -223,12 +223,12 @@ function:
     fct_arg: []
   -
     fct_name: est_un_cycle
-    fct_summary: "Renvoie si une liste de noeuds forment un cycle. Il faut que les noeuds soient voisin."
+    fct_summary: "Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds soient voisins."
     fct_ret_type: bool
     fct_arg: [noeuds, noeud array, "Liste des noeuds du cycle"]
   -
     fct_name: dans_cycle
-    fct_summary: "Renvoie si un noeud est à l'intérieur ou fait parti d'un cycle."
+    fct_summary: "Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle."
     fct_ret_type: bool
     fct_arg:
       - [noeud, noeud, "noeud"]
