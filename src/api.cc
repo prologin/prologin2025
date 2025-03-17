@@ -24,10 +24,11 @@ Api::Api(std::unique_ptr<GameState> game_state,
 
 noeud Api::info_noeud(int id)
 {
-    if (id < 0 || static_cast<size_t>(id) >= game_state_->carte.get_noeuds().size())
-    {
-        return {-1, {0, 0}, -1, -1, 0};
-    }
+    if (id < 0
+        || static_cast<size_t>(id) >= game_state_->carte.get_noeuds().size())
+        {
+            return {-1, {0, 0}, -1, -1, 0};
+        }
     Noeud& noeud = game_state_->carte.get_noeud(id);
 
     int id_noeud = noeud.get_id();
@@ -38,15 +39,16 @@ noeud Api::info_noeud(int id)
     int id_repr = noeud.get_representant_id();
     int gain = noeud.get_gain();
 
-    return { id_noeud, pos, couleur_noeud, id_repr, gain };
+    return {id_noeud, pos, couleur_noeud, id_repr, gain};
 }
 
 arete Api::info_arete(int id)
 {
-    if (id < 0 || static_cast<size_t>(id) >= game_state_->carte.get_aretes().size())
-    {
-        return {-1, -1, -1, -1, PERSONNE};
-    }
+    if (id < 0
+        || static_cast<size_t>(id) >= game_state_->carte.get_aretes().size())
+        {
+            return {-1, -1, -1, -1, PERSONNE};
+        }
     Arete& arete = game_state_->carte.get_arete(id);
 
     int id_arete = arete.get_id();
@@ -54,7 +56,8 @@ arete Api::info_arete(int id)
     int bout_1 = arete.get_noeuds().second.get_representant_id();
     int couleur_arete = arete.get_couleur();
 
-    return { id_arete, bout_0, bout_1, couleur_arete, game_state_->joueur_actuel };
+    return {id_arete, bout_0, bout_1, couleur_arete,
+            game_state_->joueur_actuel};
 }
 
 carte Api::info_carte()
@@ -62,23 +65,24 @@ carte Api::info_carte()
     std::vector<arete> liste_aretes;
 
     for (Arete& arete : game_state_->carte.get_aretes())
-    {
-        liste_aretes.push_back(this->info_arete(arete.get_id()));
-    }
+        {
+            liste_aretes.push_back(this->info_arete(arete.get_id()));
+        }
 
     std::vector<noeud> liste_noeuds;
 
     for (Noeud& noeud : game_state_->carte.get_noeuds())
-    {
-        liste_noeuds.push_back(this->info_noeud(noeud.get_id()));
-    }
+        {
+            liste_noeuds.push_back(this->info_noeud(noeud.get_id()));
+        }
 
-    return { liste_noeuds, liste_aretes };
+    return {liste_noeuds, liste_aretes};
 }
 
 paire_couleurs Api::info_couleur_a_jouer()
 {
-    return { game_state_->couleurs_a_jouer.first, game_state_->couleurs_a_jouer.second };
+    return {game_state_->couleurs_a_jouer.first,
+            game_state_->couleurs_a_jouer.second};
 }
 
 int Api::score(int joueur)
@@ -98,13 +102,10 @@ int Api::constante_k()
     g++;
     if (g == 97)
         g = 65;
-    return (
-        game_state_->tour * 101
-        + game_state_->carte.get_aretes().size() * 7
-        + game_state_->carte.get_noeuds().size() * 17
-        + game_state_->joueur_actuel * 661
-        + g * g % 111
-    ) % 43;
+    return (game_state_->tour * 101 + game_state_->carte.get_aretes().size() * 7
+            + game_state_->carte.get_noeuds().size() * 17
+            + game_state_->joueur_actuel * 661 + g * g % 111)
+    % 43;
 }
 
 bool Api::est_un_cycle(std::vector<int> cycle)
@@ -122,15 +123,14 @@ bool Api::dehors_cycle(int n, std::vector<int> cycle)
     return !game_state_->carte.is_in_cycle(n, cycle);
 }
 
-
 std::vector<arete> Api::aretes_libres()
 {
     std::vector<int> ars = game_state_->carte.free_aretes();
     std::vector<arete> ret;
-    for (int a: ars)
-    {
-        ret.push_back(info_arete(a));
-    }
+    for (int a : ars)
+        {
+            ret.push_back(info_arete(a));
+        }
     return ret;
 }
 
@@ -139,38 +139,37 @@ std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
     std::vector<int> ars1 = game_state_->carte.free_aretes(couleurs.couleur_0);
     std::vector<int> ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
     std::vector<arete> ret;
-    for (int a: ars1)
-    {
-        ret.push_back(info_arete(a));
-    }
-    for (int a: ars2)
-    {//TODO opti
-        bool dedans = false;
-        for (arete t: ret)
-        {
-            if (a == t.id_arete)
-            {
-                dedans = true;
-                break;
-            }
-        }
-        if (!dedans)
+    for (int a : ars1)
         {
             ret.push_back(info_arete(a));
         }
-    }
+    for (int a : ars2)
+        { //TODO opti
+            bool dedans = false;
+            for (arete t : ret)
+                {
+                    if (a == t.id_arete)
+                        {
+                            dedans = true;
+                            break;
+                        }
+                }
+            if (!dedans)
+                {
+                    ret.push_back(info_arete(a));
+                }
+        }
     return ret;
-
 }
 
 std::vector<arete> Api::aretes_du_noeud(int n)
 {
     std::vector<int> ars = game_state_->carte.get_aretes_around_noeud(n);
     std::vector<arete> ret;
-    for (int a: ars)
-    {
-        ret.push_back(info_arete(a));
-    }
+    for (int a : ars)
+        {
+            ret.push_back(info_arete(a));
+        }
     return ret;
 }
 
@@ -184,9 +183,10 @@ int Api::adversaire()
     return 2 - player_->id;
 }
 
-bool Api::annuler() {
-  // TODO: Verifier j'ai juste copié de l'année dernière (encore)
-  return game_state_->annuler() && cancel();
+bool Api::annuler()
+{
+    // TODO: Verifier j'ai juste copié de l'année dernière (encore)
+    return game_state_->annuler() && cancel();
 }
 
 int Api::tour_actuel()
@@ -205,8 +205,8 @@ std::string Api::dump_tour_actuel()
 
 void Api::afficher_erreur(erreur v)
 {
-	switch(v)
-    {
+    switch (v)
+        {
         case OK:
             std::cout << "Erreur: OK" << std::endl;
             break;
@@ -227,17 +227,17 @@ void Api::afficher_erreur(erreur v)
             break;
         default:
             std::cout << "Erreur: DEFAULT_ERREUR" << std::endl;
-    }
+        }
 }
 
 void Api::afficher_appartenance(appartenance v)
 {
-	switch(v)
-    {
+    switch (v)
+        {
         case PERSONNE:
             std::cout << "Appartenance: PERSONNE" << std::endl;
             break;
-		case INEXISTANT:
+        case INEXISTANT:
             std::cout << "Appartenance: INEXISTANT" << std::endl;
             break;
         case JOUEUR_1:
@@ -248,13 +248,13 @@ void Api::afficher_appartenance(appartenance v)
             break;
         default:
             std::cout << "Appartenance: DEFAULT_APPARTENANCE" << std::endl;
-    }
+        }
 }
 
 void Api::afficher_caillou_debug(caillou_debug v)
 {
-	switch(v)
-    {
+    switch (v)
+        {
         case PAS_DE_CAILLOU:
             std::cout << "Caillou Debug: PAS_DE_CAILLOU" << std::endl;
             break;
@@ -272,7 +272,7 @@ void Api::afficher_caillou_debug(caillou_debug v)
             break;
         default:
             std::cout << "Caillou Debug: DEFAULT_CAILLOU_DEBUG" << std::endl;
-    }
+        }
 }
 
 void Api::afficher_position(position v)
@@ -282,14 +282,17 @@ void Api::afficher_position(position v)
 
 void Api::afficher_noeud(noeud v)
 {
-    std::cout << "(id = " << v.id_noeud << ", pos = (x = " << v.pos.x << ", y = " << v.pos.y << "), couleur = "
-              << v.couleur_noeud << ", id_repr = " << v.id_repr << ", gain = " << v.gain << std::endl;
+    std::cout << "(id = " << v.id_noeud << ", pos = (x = " << v.pos.x
+              << ", y = " << v.pos.y << "), couleur = " << v.couleur_noeud
+              << ", id_repr = " << v.id_repr << ", gain = " << v.gain
+              << std::endl;
 }
 
 void Api::afficher_arete(arete v)
 {
-    std::cout << "(id : " << v.id_arete << ", bout_0 = " << v.bout_0 << ", bout_1 = " << v.bout_1 << ", couleur = "
-              << v.couleur_arete << ")" << std::endl;
+    std::cout << "(id : " << v.id_arete << ", bout_0 = " << v.bout_0
+              << ", bout_1 = " << v.bout_1 << ", couleur = " << v.couleur_arete
+              << ")" << std::endl;
 }
 
 void Api::afficher_carte(carte v)
@@ -297,19 +300,20 @@ void Api::afficher_carte(carte v)
     std::cout << "===== Carte =====" << std::endl;
     std::cout << "Noeuds:" << std::endl;
     for (const noeud& noeud : v.noeuds)
-    {
-        afficher_noeud(noeud);
-    }
+        {
+            afficher_noeud(noeud);
+        }
     std::cout << "Aretes:" << std::endl;
     for (const arete& arete : v.aretes)
-    {
-	    afficher_arete(arete);
-    }
+        {
+            afficher_arete(arete);
+        }
 }
 
 void Api::afficher_paire_couleurs(paire_couleurs v)
 {
-	std::cout << "(couleur_0 = " << v.couleur_0 << ", couleur_1 = " << v.couleur_1 << ")" << std::endl;
+    std::cout << "(couleur_0 = " << v.couleur_0
+              << ", couleur_1 = " << v.couleur_1 << ")" << std::endl;
 }
 
 void Api::afficher_tour_adverse(tour_adverse v)

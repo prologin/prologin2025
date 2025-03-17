@@ -20,7 +20,7 @@
  */
 class Api final : public rules::Api<GameState, erreur>
 {
-public:
+  public:
     Api(std::unique_ptr<GameState> game_state,
         std::shared_ptr<rules::Player> player);
     ~Api() override = default;
@@ -88,7 +88,6 @@ public:
     /// Retourne le numéro du tour actuel.
     int tour_actuel();
 
-
     std::string dump_tour_actuel();
 
     /// Affiche le contenu d'une valeur de type erreur
@@ -120,5 +119,4 @@ public:
 
     /// Affiche le contenu d'une valeur de type action_hist
     void afficher_action_hist(action_hist v);
-
 };

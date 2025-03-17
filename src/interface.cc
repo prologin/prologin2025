@@ -16,15 +16,14 @@ std::ostream& operator<<(std::ostream& os, const std::vector<T>& arr)
     os << "[";
     typename std::vector<T>::const_iterator it;
     for (it = arr.begin(); it != arr.end(); ++it)
-    {
-        if (it != arr.begin())
-            os << ", ";
-        os << *it;
-    }
+        {
+            if (it != arr.begin())
+                os << ", ";
+            os << *it;
+        }
     os << "]";
     return os;
 }
-
 
 extern "C" erreur api_capturer_arete(int id)
 {
@@ -131,7 +130,6 @@ extern "C" std::string api_dump_tour_actuel()
     return api->dump_tour_actuel();
 }
 
-
 extern "C" void api_afficher_erreur(erreur v)
 {
     api->afficher_erreur(v);
@@ -185,69 +183,69 @@ extern "C" void api_afficher_action_hist(action_hist v)
 std::ostream& operator<<(std::ostream& os, erreur v)
 {
     switch (v)
-    {
-    case OK:
-        os << "OK";
-        break;
-    case DEJA_CAPTURE:
-        os << "DEJA_CAPTURE";
-        break;
-    case A_DEJA_JOUE:
-        os << "A_DEJA_JOUE";
-        break;
-    case COULEUR_INVALIDE:
-        os << "COULEUR_INVALIDE";
-        break;
-    case ARETE_INVALIDE:
-        os << "ARETE_INVALIDE";
-        break;
-    case NOEUD_INVALIDE:
-        os << "NOEUD_INVALIDE";
-        break;
-    }
+        {
+        case OK:
+            os << "OK";
+            break;
+        case DEJA_CAPTURE:
+            os << "DEJA_CAPTURE";
+            break;
+        case A_DEJA_JOUE:
+            os << "A_DEJA_JOUE";
+            break;
+        case COULEUR_INVALIDE:
+            os << "COULEUR_INVALIDE";
+            break;
+        case ARETE_INVALIDE:
+            os << "ARETE_INVALIDE";
+            break;
+        case NOEUD_INVALIDE:
+            os << "NOEUD_INVALIDE";
+            break;
+        }
     return os;
 }
 
 std::ostream& operator<<(std::ostream& os, appartenance v)
 {
     switch (v)
-    {
-    case PERSONNE:
-        os << "PERSONNE";
-        break;
-    case INEXISTANT:
-        os << "INEXISTANT";
-        break;
-    case JOUEUR_1:
-        os << "JOUEUR_1";
-        break;
-    case JOUEUR_2:
-        os << "JOUEUR_2";
-        break;
-    }
+        {
+        case PERSONNE:
+            os << "PERSONNE";
+            break;
+        case INEXISTANT:
+            os << "INEXISTANT";
+            break;
+        case JOUEUR_1:
+            os << "JOUEUR_1";
+            break;
+        case JOUEUR_2:
+            os << "JOUEUR_2";
+            break;
+        }
     return os;
 }
 
 std::ostream& operator<<(std::ostream& os, caillou_debug v)
 {
     switch (v)
-    {
-    case PAS_DE_CAILLOU:
-        os << "PAS_DE_CAILLOU";
-        break;
-    case CAILLOU_BLEU:
-        os << "CAILLOU_BLEU";
-        break;
-    case CAILLOU_JAUNE:
-        os << "CAILLOU_JAUNE";
-        break;
-    case CAILLOU_ROUGE:
-        os << "CAILLOU_ROUGE";
-        break;
-    case CAILLOU_VERT:
-        os << "CAILLOU_VERT";
-        break;
-    }
+        {
+        case PAS_DE_CAILLOU:
+            os << "PAS_DE_CAILLOU";
+            break;
+        case CAILLOU_BLEU:
+            os << "CAILLOU_BLEU";
+            break;
+        case CAILLOU_JAUNE:
+            os << "CAILLOU_JAUNE";
+            break;
+        case CAILLOU_ROUGE:
+            os << "CAILLOU_ROUGE";
+            break;
+        case CAILLOU_VERT:
+            os << "CAILLOU_VERT";
+            break;
+        }
     return os;
 }
 
