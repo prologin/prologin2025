@@ -11,144 +11,179 @@
 extern Api* api;
 
 template <typename T>
-std::ostream& operator<<(std::ostream& os, const std::vector<T>& arr) {
+std::ostream& operator<<(std::ostream& os, const std::vector<T>& arr)
+{
     os << "[";
     typename std::vector<T>::const_iterator it;
-    for (it = arr.begin(); it != arr.end(); ++it) {
-        if (it != arr.begin())
-            os << ", ";
-        os << *it;
-    }
+    for (it = arr.begin(); it != arr.end(); ++it)
+        {
+            if (it != arr.begin())
+                os << ", ";
+            os << *it;
+        }
     os << "]";
     return os;
 }
 
-extern "C" erreur api_capturer_arete(int id) {
+extern "C" erreur api_capturer_arete(int id)
+{
     return api->capturer_arete(id);
 }
 
-extern "C" noeud api_info_noeud(int id) {
+extern "C" noeud api_info_noeud(int id)
+{
     return api->info_noeud(id);
 }
 
-extern "C" arete api_info_arete(int id) {
+extern "C" arete api_info_arete(int id)
+{
     return api->info_arete(id);
 }
 
-extern "C" carte api_info_carte() {
+extern "C" carte api_info_carte()
+{
     return api->info_carte();
 }
 
-extern "C" paire_couleurs api_info_couleur_a_jouer() {
+extern "C" paire_couleurs api_info_couleur_a_jouer()
+{
     return api->info_couleur_a_jouer();
 }
 
-extern "C" int api_score(int joueur) {
+extern "C" int api_score(int joueur)
+{
     return api->score(joueur);
 }
 
-extern "C" erreur api_debug_position(position pos, caillou_debug caillou) {
+extern "C" erreur api_debug_position(position pos, caillou_debug caillou)
+{
     return api->debug_position(pos, caillou);
 }
 
-extern "C" erreur api_debug_arete(int id, caillou_debug caillou) {
+extern "C" erreur api_debug_arete(int id, caillou_debug caillou)
+{
     return api->debug_arete(id, caillou);
 }
 
-extern "C" std::vector<action_hist> api_historique() {
+extern "C" std::vector<action_hist> api_historique()
+{
     return api->historique();
 }
 
-extern "C" int api_constante_k() {
+extern "C" int api_constante_k()
+{
     return api->constante_k();
 }
 
-extern "C" bool api_est_un_cycle(std::vector<int> cycle) {
+extern "C" bool api_est_un_cycle(std::vector<int> cycle)
+{
     return api->est_un_cycle(cycle);
 }
 
-extern "C" bool api_dans_cycle(int n, std::vector<int> cycle) {
+extern "C" bool api_dans_cycle(int n, std::vector<int> cycle)
+{
     return api->dans_cycle(n, cycle);
 }
 
-extern "C" bool api_dehors_cycle(int n, std::vector<int> cycle) {
+extern "C" bool api_dehors_cycle(int n, std::vector<int> cycle)
+{
     return api->dehors_cycle(n, cycle);
 }
 
-extern "C" std::vector<arete> api_aretes_libres() {
+extern "C" std::vector<arete> api_aretes_libres()
+{
     return api->aretes_libres();
 }
 
-extern "C" std::vector<arete> api_aretes_a_jouer(paire_couleurs couleurs) {
+extern "C" std::vector<arete> api_aretes_a_jouer(paire_couleurs couleurs)
+{
     return api->aretes_a_jouer(couleurs);
 }
 
-extern "C" std::vector<arete> api_aretes_du_noeud(int n) {
+extern "C" std::vector<arete> api_aretes_du_noeud(int n)
+{
     return api->aretes_du_noeud(n);
 }
 
-extern "C" int api_moi() {
+extern "C" int api_moi()
+{
     return api->moi();
 }
 
-extern "C" int api_adversaire() {
+extern "C" int api_adversaire()
+{
     return api->adversaire();
 }
 
-extern "C" bool api_annuler() {
+extern "C" bool api_annuler()
+{
     return api->annuler();
 }
 
-extern "C" int api_tour_actuel() {
+extern "C" int api_tour_actuel()
+{
     return api->tour_actuel();
 }
 
-extern "C" std::string api_dump_tour_actuel() {
+extern "C" std::string api_dump_tour_actuel()
+{
     return api->dump_tour_actuel();
 }
 
-extern "C" void api_afficher_erreur(erreur v) {
+extern "C" void api_afficher_erreur(erreur v)
+{
     api->afficher_erreur(v);
 }
 
-extern "C" void api_afficher_appartenance(appartenance v) {
+extern "C" void api_afficher_appartenance(appartenance v)
+{
     api->afficher_appartenance(v);
 }
 
-extern "C" void api_afficher_caillou_debug(caillou_debug v) {
+extern "C" void api_afficher_caillou_debug(caillou_debug v)
+{
     api->afficher_caillou_debug(v);
 }
 
-extern "C" void api_afficher_position(position v) {
+extern "C" void api_afficher_position(position v)
+{
     api->afficher_position(v);
 }
 
-extern "C" void api_afficher_noeud(noeud v) {
+extern "C" void api_afficher_noeud(noeud v)
+{
     api->afficher_noeud(v);
 }
 
-extern "C" void api_afficher_arete(arete v) {
+extern "C" void api_afficher_arete(arete v)
+{
     api->afficher_arete(v);
 }
 
-extern "C" void api_afficher_carte(carte v) {
+extern "C" void api_afficher_carte(carte v)
+{
     api->afficher_carte(v);
 }
 
-extern "C" void api_afficher_paire_couleurs(paire_couleurs v) {
+extern "C" void api_afficher_paire_couleurs(paire_couleurs v)
+{
     api->afficher_paire_couleurs(v);
 }
 
-extern "C" void api_afficher_tour_adverse(tour_adverse v) {
+extern "C" void api_afficher_tour_adverse(tour_adverse v)
+{
     api->afficher_tour_adverse(v);
 }
 
-extern "C" void api_afficher_action_hist(action_hist v) {
+extern "C" void api_afficher_action_hist(action_hist v)
+{
     api->afficher_action_hist(v);
 }
 
-std::ostream& operator<<(std::ostream& os, erreur v) {
-    switch (v) {
+std::ostream& operator<<(std::ostream& os, erreur v)
+{
+    switch (v)
+        {
         case OK:
             os << "OK";
             break;
@@ -167,12 +202,14 @@ std::ostream& operator<<(std::ostream& os, erreur v) {
         case NOEUD_INVALIDE:
             os << "NOEUD_INVALIDE";
             break;
-    }
+        }
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, appartenance v) {
-    switch (v) {
+std::ostream& operator<<(std::ostream& os, appartenance v)
+{
+    switch (v)
+        {
         case PERSONNE:
             os << "PERSONNE";
             break;
@@ -185,12 +222,14 @@ std::ostream& operator<<(std::ostream& os, appartenance v) {
         case JOUEUR_2:
             os << "JOUEUR_2";
             break;
-    }
+        }
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, caillou_debug v) {
-    switch (v) {
+std::ostream& operator<<(std::ostream& os, caillou_debug v)
+{
+    switch (v)
+        {
         case PAS_DE_CAILLOU:
             os << "PAS_DE_CAILLOU";
             break;
@@ -206,11 +245,12 @@ std::ostream& operator<<(std::ostream& os, caillou_debug v) {
         case CAILLOU_VERT:
             os << "CAILLOU_VERT";
             break;
-    }
+        }
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, position v) {
+std::ostream& operator<<(std::ostream& os, position v)
+{
     os << "{ ";
     os << "x"
        << "=" << v.x;
@@ -221,7 +261,8 @@ std::ostream& operator<<(std::ostream& os, position v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, noeud v) {
+std::ostream& operator<<(std::ostream& os, noeud v)
+{
     os << "{ ";
     os << "id_noeud"
        << "=" << v.id_noeud;
@@ -241,7 +282,8 @@ std::ostream& operator<<(std::ostream& os, noeud v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, arete v) {
+std::ostream& operator<<(std::ostream& os, arete v)
+{
     os << "{ ";
     os << "id_arete"
        << "=" << v.id_arete;
@@ -258,7 +300,8 @@ std::ostream& operator<<(std::ostream& os, arete v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, carte v) {
+std::ostream& operator<<(std::ostream& os, carte v)
+{
     os << "{ ";
     os << "noeuds"
        << "=" << v.noeuds;
@@ -269,7 +312,8 @@ std::ostream& operator<<(std::ostream& os, carte v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, paire_couleurs v) {
+std::ostream& operator<<(std::ostream& os, paire_couleurs v)
+{
     os << "{ ";
     os << "couleur_0"
        << "=" << v.couleur_0;
@@ -280,7 +324,8 @@ std::ostream& operator<<(std::ostream& os, paire_couleurs v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, tour_adverse v) {
+std::ostream& operator<<(std::ostream& os, tour_adverse v)
+{
     os << "{ ";
     os << "aretes_capturees"
        << "=" << v.aretes_capturees;
@@ -291,7 +336,8 @@ std::ostream& operator<<(std::ostream& os, tour_adverse v) {
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, action_hist v) {
+std::ostream& operator<<(std::ostream& os, action_hist v)
+{
     os << "{ ";
     os << "joueur"
        << "=" << v.joueur;
