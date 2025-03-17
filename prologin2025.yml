@@ -123,8 +123,8 @@ struct:
       - [noeuds, noeud array, "Liste des nœuds actifs"]
       - [aretes, arete array, "Liste des arêtes actives"]
   -
-    str_name: couleurs
-    str_summary: "Couleurs à jouer"
+    str_name: paire_couleurs
+    str_summary: "Paire de couleurs à jouer"
     str_tuple: yes
     str_field:
       - [couleur_0, int, "Couleur 0"]
@@ -179,7 +179,7 @@ function:
   -
     fct_name: info_couleur_a_jouer
     fct_summary: "Renvoie les deux couleurs à jouer."
-    fct_ret_type: couleurs
+    fct_ret_type: paire_couleurs
     fct_arg: []
   -
     fct_name: score
@@ -225,21 +225,22 @@ function:
     fct_name: est_un_cycle
     fct_summary: "Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds soient voisins."
     fct_ret_type: bool
-    fct_arg: [noeuds, noeud array, "Liste des noeuds du cycle"]
+    fct_arg:
+      - [cycle, noeud array, "Liste des noeuds du cycle"]
   -
     fct_name: dans_cycle
     fct_summary: "Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle."
     fct_ret_type: bool
     fct_arg:
-      - [noeud, noeud, "noeud"]
-      - [noeuds, noeud array, "Liste des noeuds du cycle"]
+      - [n, noeud, "noeud"]
+      - [cycle, noeud array, "Liste des noeuds du cycle"]
   -
     fct_name: dehors_cycle
     fct_summary: "Renvoie si un noeud est à l'extérieur d'un cycle."
     fct_ret_type: bool
     fct_arg:
-      - [noeud, noeud, "noeud"]
-      - [noeuds, noeud array, "Liste des noeuds du cycle"]
+      - [n, noeud, "noeud"]
+      - [cycle, noeud array, "Liste des noeuds du cycle"]
   -
     fct_name: aretes_libres
     fct_summary: "Renvoie la liste des arêtes libres."
@@ -249,7 +250,8 @@ function:
     fct_name: aretes_a_jouer
     fct_summary: "Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour toutes les couleurs)."
     fct_ret_type: arete array
-    fct_arg: [couleurs, couleurs, "couleurs cherchées"]
+    fct_arg: 
+      - [couleurs, paire_couleurs, "couleurs cherchées"]
 
 # Autres
   -

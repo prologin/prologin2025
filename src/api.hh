@@ -38,7 +38,7 @@ public:
     carte info_carte();
 
     /// Renvoie les deux couleurs à jouer.
-    couleurs info_couleur_a_jouer();
+    paire_couleurs info_couleur_a_jouer();
 
     /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
     int score(int joueur);
@@ -54,6 +54,23 @@ public:
 
     /// Renvoie un nombre pseudo aléatoire.
     int constante_k();
+
+    /// Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds
+    /// soient voisins.
+    bool est_un_cycle(std::vector<noeud> cycle);
+
+    /// Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle.
+    bool dans_cycle(noeud n, std::vector<noeud> cycle);
+
+    /// Renvoie si un noeud est à l'extérieur d'un cycle.
+    bool dehors_cycle(noeud n, std::vector<noeud> cycle);
+
+    /// Renvoie la liste des arêtes libres.
+    std::vector<arete> aretes_libres();
+
+    /// Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour
+    /// toutes les couleurs).
+    std::vector<arete> aretes_a_jouer(paire_couleurs couleurs);
 
     /// Renvoie votre numéro de joueur.
     int moi();
@@ -92,8 +109,8 @@ public:
     /// Affiche le contenu d'une valeur de type carte
     void afficher_carte(carte v);
 
-    /// Affiche le contenu d'une valeur de type couleurs
-    void afficher_couleurs(couleurs v);
+    /// Affiche le contenu d'une valeur de type paire_couleurs
+    void afficher_paire_couleurs(paire_couleurs v);
 
     /// Affiche le contenu d'une valeur de type tour_adverse
     void afficher_tour_adverse(tour_adverse v);

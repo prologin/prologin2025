@@ -105,12 +105,12 @@ typedef struct carte
     std::vector<arete> aretes; ///< Liste des arêtes actives
 } carte;
 
-/// Couleurs à jouer
-typedef struct couleurs
+/// Paire de couleurs à jouer
+typedef struct paire_couleurs
 {
     int couleur_0; ///< Couleur 0
     int couleur_1; ///< Couleur 1
-} couleurs;
+} paire_couleurs;
 
 /// Information quand au tour du joueur adverse
 typedef struct tour_adverse

@@ -73,7 +73,7 @@ carte Api::info_carte()
     return { liste_noeuds, liste_aretes };
 }
 
-couleurs Api::info_couleur_a_jouer()
+paire_couleurs Api::info_couleur_a_jouer()
 {
     return { game_state_->couleurs_a_jouer.first, game_state_->couleurs_a_jouer.second };
 }
@@ -104,6 +104,36 @@ int Api::constante_k()
     ) % 43;
 }
 
+bool Api::est_un_cycle(std::vector<noeud> cycle)
+{
+    //TODO
+    abort();
+}
+
+bool Api::dans_cycle(noeud n, std::vector<noeud> cycle)
+{
+    //TODO
+    abort();
+}
+
+bool Api::dehors_cycle(noeud n, std::vector<noeud> cycle)
+{
+    //TODO
+    abort();
+}
+
+std::vector<arete> Api::aretes_libres()
+{
+    //TODO
+    abort();
+}
+
+std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
+{
+    //TODO
+    abort();
+}
+
 int Api::moi()
 {
     return player_->id;
@@ -111,7 +141,7 @@ int Api::moi()
 
 int Api::adversaire()
 {
-    return 1 - player_->id;
+    return 1 - player_->id; // TODO vraiment ?!
 }
 
 bool Api::annuler() {
@@ -237,7 +267,7 @@ void Api::afficher_carte(carte v)
     }
 }
 
-void Api::afficher_couleurs(couleurs v)
+void Api::afficher_paire_couleurs(paire_couleurs v)
 {
 	std::cout << "(couleur_0 = " << v.couleur_0 << ", couleur_1 = " << v.couleur_1 << ")" << std::endl;
 }

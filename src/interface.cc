@@ -46,7 +46,7 @@ extern "C" carte api_info_carte()
     return api->info_carte();
 }
 
-extern "C" couleurs api_info_couleur_a_jouer()
+extern "C" paire_couleurs api_info_couleur_a_jouer()
 {
     return api->info_couleur_a_jouer();
 }
@@ -74,6 +74,31 @@ extern "C" std::vector<action_hist> api_historique()
 extern "C" int api_constante_k()
 {
     return api->constante_k();
+}
+
+extern "C" bool api_est_un_cycle(std::vector<noeud> cycle)
+{
+    return api->est_un_cycle(cycle);
+}
+
+extern "C" bool api_dans_cycle(noeud n, std::vector<noeud> cycle)
+{
+    return api->dans_cycle(n, cycle);
+}
+
+extern "C" bool api_dehors_cycle(noeud n, std::vector<noeud> cycle)
+{
+    return api->dehors_cycle(n, cycle);
+}
+
+extern "C" std::vector<arete> api_aretes_libres()
+{
+    return api->aretes_libres();
+}
+
+extern "C" std::vector<arete> api_aretes_a_jouer(paire_couleurs couleurs)
+{
+    return api->aretes_a_jouer(couleurs);
 }
 
 extern "C" int api_moi()
@@ -137,9 +162,9 @@ extern "C" void api_afficher_carte(carte v)
     api->afficher_carte(v);
 }
 
-extern "C" void api_afficher_couleurs(couleurs v)
+extern "C" void api_afficher_paire_couleurs(paire_couleurs v)
 {
-    api->afficher_couleurs(v);
+    api->afficher_paire_couleurs(v);
 }
 
 extern "C" void api_afficher_tour_adverse(tour_adverse v)
@@ -162,11 +187,17 @@ std::ostream& operator<<(std::ostream& os, erreur v)
     case DEJA_CAPTURE:
         os << "DEJA_CAPTURE";
         break;
+    case A_DEJA_JOUE:
+        os << "A_DEJA_JOUE";
+        break;
     case COULEUR_INVALIDE:
         os << "COULEUR_INVALIDE";
         break;
     case ARETE_INVALIDE:
         os << "ARETE_INVALIDE";
+        break;
+    case NOEUD_INVALIDE:
+        os << "NOEUD_INVALIDE";
         break;
     }
     return os;
@@ -214,7 +245,6 @@ std::ostream& operator<<(std::ostream& os, caillou_debug v)
     }
     return os;
 }
-
 
 std::ostream& operator<<(std::ostream& os, position v)
 {
@@ -279,7 +309,7 @@ std::ostream& operator<<(std::ostream& os, carte v)
     return os;
 }
 
-std::ostream& operator<<(std::ostream& os, couleurs v)
+std::ostream& operator<<(std::ostream& os, paire_couleurs v)
 {
     os << "{ ";
     os << "couleur_0"
