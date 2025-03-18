@@ -134,8 +134,19 @@ std::vector<arete> Api::aretes_libres()
 
 std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
 {
-    //TODO
-    abort();
+    std::vector<int> ars1 = game_state_->carte.free_aretes(couleurs.couleur_0);
+    std::vector<int> ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
+    std::vector<arete> ret;
+    for (int a: ars1)
+    {
+        ret.push_back(info_arete(a));
+    }
+    for (int a: ars2)
+    {
+        ret.push_back(info_arete(a));
+    }
+    return ret;
+
 }
 
 std::vector<arete> Api::aretes_du_noeud(int n)

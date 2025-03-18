@@ -25,6 +25,7 @@ public:
     bool noeud_exists(unsigned int id) const;
     Noeud& get_noeud(unsigned int id) const;
 
+    std::vector<int> free_aretes(char couleur) const;
     bool free_arete_exists(char couleur) const;
     bool free_arete_exists() const;
     bool free_noeud(unsigned int id) const;

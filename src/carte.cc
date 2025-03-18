@@ -84,7 +84,6 @@ bool Carte::noeud_exists(unsigned int id) const
 
 bool Carte::free_noeud(unsigned int id) const
 {
-    //std::cout << "free_noeud(" << id << ")" << std::endl;
     unsigned int nbr = 0;
     for (Arete a : aretes)
         {
@@ -96,16 +95,30 @@ bool Carte::free_noeud(unsigned int id) const
     return nbr < 2;
 }
 
-bool Carte::free_arete_exists(char couleur) const
+
+std::vector<int> Carte::free_aretes(char couleur) const
 {
-    //std::cout << "free_arete_exists(" << (int)couleur << ")" << std::endl;
+    std::vector<int> ars;
     for (Arete a : aretes)
     {
         if (a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()))
         {
-            //std::cout << "exists" << std::endl;
+            ars.push_back(a.get_id());
+        }
+    }
+    return ars;
+}
+
+bool Carte::free_arete_exists(char couleur) const
+{
+    for (Arete a : aretes)
+    {
+        if (a.get_couleur() == couleur &&
+            free_noeud(a.get_noeuds().first.get_id()) &&
+            free_noeud(a.get_noeuds().second.get_id()))
+        {
             return true;
         }
     }
