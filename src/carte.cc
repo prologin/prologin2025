@@ -125,6 +125,17 @@ bool Carte::free_arete_exists(char couleur) const
     return false;
 }
 
+std::vector<int> Carte::free_aretes() const
+{
+    std::vector<int> ars;
+    for (unsigned char c = 0 ; c < NBR_COULEUR_MAX ; c++)
+    {
+        std::vector<int> tmp = free_aretes(c);
+        ars.insert(ars.end(), tmp.begin(), tmp.end()); // extend like
+    }
+    return ars;
+}
+
 bool Carte::free_arete_exists() const
 {
     for (unsigned char c = 0 ; c < NBR_COULEUR_MAX ; c++)

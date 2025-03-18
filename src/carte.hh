@@ -27,6 +27,7 @@ public:
 
     std::vector<int> free_aretes(char couleur) const;
     bool free_arete_exists(char couleur) const;
+    std::vector<int> free_aretes() const;
     bool free_arete_exists() const;
     bool free_noeud(unsigned int id) const;
 

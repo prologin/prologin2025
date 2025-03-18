@@ -128,8 +128,13 @@ bool Api::dehors_cycle(int n, std::vector<int> cycle)
 
 std::vector<arete> Api::aretes_libres()
 {
-    //TODO
-    abort();
+    std::vector<int> ars = game_state_->carte.free_aretes();
+    std::vector<arete> ret;
+    for (int a: ars)
+    {
+        ret.push_back(info_arete(a));
+    }
+    return ret;
 }
 
 std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
