@@ -141,7 +141,7 @@ int Api::moi()
 
 int Api::adversaire()
 {
-    return 1 - player_->id; // TODO vraiment ?!
+    return 2 - player_->id;
 }
 
 bool Api::annuler() {

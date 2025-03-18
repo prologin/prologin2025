@@ -131,3 +131,8 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     }
     return score_gagnee;
 }
+
+bool is_cycle(std::vector<int> noeuds)
+{
+    //TODO
+}
