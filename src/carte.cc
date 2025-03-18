@@ -90,6 +90,8 @@ bool Carte::free_noeud(unsigned int id) const
         {
             if (a.get_proprietaire() == JOUEUR_1 || a.get_proprietaire() == JOUEUR_2)
                 nbr++;
+            if (nbr >= 2)
+                return false;
         }
     return nbr < 2;
 }
@@ -118,4 +120,18 @@ bool Carte::free_arete_exists() const
             return true;
     }
     return false;
+}
+
+std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
+{
+    std::vector<int> ars;
+    for (Arete a : aretes)
+    {
+        if (a.get_noeuds().first.get_id() == id ||
+            a.get_noeuds().second.get_id() == id)
+        {
+            ars.push_back(a.get_id());
+        }
+    }
+    return ars;
 }

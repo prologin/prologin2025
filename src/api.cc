@@ -7,6 +7,9 @@
 #include <sstream>
 #include <utility>
 
+#include "carte.hh"
+#include "contraction.hh"
+
 int g = 64;
 
 // global used in interface.cc
@@ -137,8 +140,13 @@ std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
 
 std::vector<arete> Api::aretes_du_noeud(int n)
 {
-    //TODO
-    abort();
+    std::vector<int> ars = game_state_->carte.get_aretes_around_noeud(n);
+    std::vector<arete> ret;
+    for (int a: ars)
+    {
+        ret.push_back(info_arete(a));
+    }
+    return ret;
 }
 
 int Api::moi()
