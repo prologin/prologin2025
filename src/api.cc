@@ -104,23 +104,24 @@ int Api::constante_k()
     ) % 43;
 }
 
-bool Api::est_un_cycle(std::vector<noeud> cycle)
+bool Api::est_un_cycle(std::vector<int> cycle)
 {
     //TODO
     abort();
 }
 
-bool Api::dans_cycle(noeud n, std::vector<noeud> cycle)
+bool Api::dans_cycle(int n, std::vector<int> cycle)
 {
     //TODO
     abort();
 }
 
-bool Api::dehors_cycle(noeud n, std::vector<noeud> cycle)
+bool Api::dehors_cycle(int n, std::vector<int> cycle)
 {
     //TODO
     abort();
 }
+
 
 std::vector<arete> Api::aretes_libres()
 {
@@ -134,9 +135,15 @@ std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
     abort();
 }
 
+std::vector<arete> Api::aretes_du_noeud(int n)
+{
+    //TODO
+    abort();
+}
+
 int Api::moi()
 {
-    return player_->id;
+    return 1 + player_->id;
 }
 
 int Api::adversaire()

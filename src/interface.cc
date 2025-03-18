@@ -76,17 +76,17 @@ extern "C" int api_constante_k()
     return api->constante_k();
 }
 
-extern "C" bool api_est_un_cycle(std::vector<noeud> cycle)
+extern "C" bool api_est_un_cycle(std::vector<int> cycle)
 {
     return api->est_un_cycle(cycle);
 }
 
-extern "C" bool api_dans_cycle(noeud n, std::vector<noeud> cycle)
+extern "C" bool api_dans_cycle(int n, std::vector<int> cycle)
 {
     return api->dans_cycle(n, cycle);
 }
 
-extern "C" bool api_dehors_cycle(noeud n, std::vector<noeud> cycle)
+extern "C" bool api_dehors_cycle(int n, std::vector<int> cycle)
 {
     return api->dehors_cycle(n, cycle);
 }
@@ -99,6 +99,11 @@ extern "C" std::vector<arete> api_aretes_libres()
 extern "C" std::vector<arete> api_aretes_a_jouer(paire_couleurs couleurs)
 {
     return api->aretes_a_jouer(couleurs);
+}
+
+extern "C" std::vector<arete> api_aretes_du_noeud(int n)
+{
+    return api->aretes_du_noeud(n);
 }
 
 extern "C" int api_moi()

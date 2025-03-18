@@ -2,8 +2,8 @@
 
 TEST_F(ApiTestSanteny, TestApiMoiAdversaire)
 {
-    ASSERT_EQ(api->moi(), 0);
-    ASSERT_EQ(api->adversaire(), 1);
+    ASSERT_EQ(api->moi(), 1);
+    ASSERT_EQ(api->adversaire(), 2);
 }
 
 TEST_F(ApiTestSanteny, TestApiInfoNoeudValide)

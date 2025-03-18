@@ -57,13 +57,13 @@ public:
 
     /// Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds
     /// soient voisins.
-    bool est_un_cycle(std::vector<noeud> cycle);
+    bool est_un_cycle(std::vector<int> cycle);
 
     /// Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle.
-    bool dans_cycle(noeud n, std::vector<noeud> cycle);
+    bool dans_cycle(int n, std::vector<int> cycle);
 
     /// Renvoie si un noeud est à l'extérieur d'un cycle.
-    bool dehors_cycle(noeud n, std::vector<noeud> cycle);
+    bool dehors_cycle(int n, std::vector<int> cycle);
 
     /// Renvoie la liste des arêtes libres.
     std::vector<arete> aretes_libres();
@@ -71,6 +71,9 @@ public:
     /// Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour
     /// toutes les couleurs).
     std::vector<arete> aretes_a_jouer(paire_couleurs couleurs);
+
+    /// Renvoie la liste des aretes autour d'un noeud
+    std::vector<arete> aretes_du_noeud(int n);
 
     /// Renvoie votre numéro de joueur.
     int moi();
