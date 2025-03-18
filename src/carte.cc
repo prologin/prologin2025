@@ -5,6 +5,8 @@
 #include <fstream>
 #include <string>
 
+#include "contraction.hh"
+
 int get_slice_index(const std::string& line, int index)
 {
   while (index < line.length())
@@ -206,5 +208,15 @@ bool Carte::is_cycle(std::vector<int> cycle)
 
 bool Carte::is_in_cycle(int n, std::vector<int> cycle)
 {
-    //TODO
+    if (!is_cycle(cycle))
+        return false;
+    Noeud p = get_noeud(n);
+    std::vector<Noeud> polygon;
+    for (int noeud: cycle)
+    {
+        if (n == noeud)
+            return true;
+        polygon.push_back(get_noeud(noeud));
+    }
+    return is_noeud_in_polygon(p, polygon);
 }

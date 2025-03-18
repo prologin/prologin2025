@@ -114,14 +114,12 @@ bool Api::est_un_cycle(std::vector<int> cycle)
 
 bool Api::dans_cycle(int n, std::vector<int> cycle)
 {
-    //TODO
-    abort();
+    return game_state_->carte.is_in_cycle(n, cycle);
 }
 
 bool Api::dehors_cycle(int n, std::vector<int> cycle)
 {
-    //TODO
-    abort();
+    return !game_state_->carte.is_in_cycle(n, cycle);
 }
 
 
