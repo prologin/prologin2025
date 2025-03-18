@@ -31,6 +31,7 @@ public:
     bool free_arete_exists() const;
     bool free_noeud(unsigned int id) const;
 
-
     std::vector<int> get_aretes_around_noeud(unsigned int id) const;
+    bool is_cycle(std::vector<int> cycle);
+    bool is_in_cycle(int n, std::vector<int> cycle);
 };

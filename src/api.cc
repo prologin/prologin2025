@@ -109,8 +109,7 @@ int Api::constante_k()
 
 bool Api::est_un_cycle(std::vector<int> cycle)
 {
-    //TODO
-    abort();
+    return game_state_->carte.is_cycle(cycle);
 }
 
 bool Api::dans_cycle(int n, std::vector<int> cycle)

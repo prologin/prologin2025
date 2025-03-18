@@ -159,3 +159,52 @@ std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
     }
     return ars;
 }
+
+bool Carte::is_cycle(std::vector<int> cycle)
+{
+    for (unsigned int i; i < cycle.size() - 1; i++)
+    {
+        // Cherche une arête formant un lien entre i et i + 1
+        bool arete_exists = false;
+        for (Arete& a: aretes)
+        {
+            if (a.get_noeuds().first.get_id() == cycle[i] &&
+                a.get_noeuds().second.get_id() == cycle[i + 1])
+            {
+                arete_exists = true;
+                break;
+            }
+            if (a.get_noeuds().first.get_id() == cycle[i + 1] &&
+                a.get_noeuds().second.get_id() == cycle[i])
+            {
+                arete_exists = true;
+                break;
+            }
+        }
+        if (!arete_exists)
+        {
+            return false;
+        }
+    }
+
+    // Vérifie si le premier et le dernier forment bien un cycle
+    for (Arete& a: aretes)
+    {
+        if (a.get_noeuds().first.get_id() == cycle[0] &&
+            a.get_noeuds().second.get_id() == cycle.back())
+        {
+            return true;
+        }
+        if (a.get_noeuds().first.get_id() == cycle.back() &&
+            a.get_noeuds().second.get_id() == cycle[0])
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Carte::is_in_cycle(int n, std::vector<int> cycle)
+{
+    //TODO
+}
