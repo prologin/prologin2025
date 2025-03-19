@@ -4,6 +4,7 @@
 #include "game_state.hh"
 
 #include <sstream>
+#include <string>
 
 #include "arete.hh"
 #include "carte_parser.hh"
@@ -148,7 +149,7 @@ void GameState::dump(std::ostream& dumposs) const
     dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
     dumposs << "[Tour_" << tour << ".Metadonnees]\n";
-    dumposs << "Joueur=" << get_joueur_actuel() + 1 << "\n";
+    dumposs << "Joueur=" << 2 - get_joueur_actuel() << "\n";
     dumposs << "Score_J1=" << scores[0] << "\n";
     dumposs << "Score_J2=" << scores[1] << "\n";
     dumposs << "Arete_prise=" << arete_prise << "\n";
@@ -161,6 +162,10 @@ void GameState::dump(std::ostream& dumposs) const
 
 void Rules::dump_state(std::ostream& ss)
 {
+    INFO("DUMP");
+    INFO("tour = %d", api_->game_state().tour);
+    INFO("joueur_actuel = %d", api_->game_state().joueur_actuel);
+    INFO("historique_debugs.size() = %d", api_->game_state().historique_debugs.size());
     api_->game_state().dump(ss);
 }
 
@@ -193,6 +198,7 @@ void GameState::tour_suivant() {
 }
 
 void GameState::debute_tour(int joueur) {
+    INFO("DEBUTE TOUR(tour = %d, joueur_actuel = %d)", tour, joueur_actuel);
     tour++; // Conseil du wiki
     if (arete_prise != -1)
     {
