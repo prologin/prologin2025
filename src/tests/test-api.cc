@@ -126,7 +126,7 @@ TEST_F(ApiTestSanteny, TestApiDebugPosition)
     EXPECT_EQ(api->debug_position(pos, CAILLOU_VERT), OK);
     EXPECT_EQ(api->debug_position(pos, PAS_DE_CAILLOU), OK);
 
-    //TODO ?
+    // TODO ?
 }
 
 TEST_F(ApiTestSanteny, TestApiDebugArete)
@@ -137,7 +137,7 @@ TEST_F(ApiTestSanteny, TestApiDebugArete)
     EXPECT_EQ(api->debug_arete(1, CAILLOU_VERT), OK);
     EXPECT_EQ(api->debug_arete(1, PAS_DE_CAILLOU), OK);
 
-    //TODO ?
+    // TODO ?
 }
 
 TEST_F(ApiTestSanteny, TestApiConstanteK)
