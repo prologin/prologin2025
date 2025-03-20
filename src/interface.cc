@@ -96,6 +96,12 @@ extern "C" int api_tour_actuel()
     return api->tour_actuel();
 }
 
+extern "C" std::string api_dump_tour_actuel()
+{
+    return api->dump_tour_actuel();
+}
+
+
 extern "C" void api_afficher_erreur(erreur v)
 {
     api->afficher_erreur(v);

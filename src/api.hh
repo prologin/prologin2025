@@ -68,6 +68,9 @@ public:
     /// Retourne le numéro du tour actuel.
     int tour_actuel();
 
+
+    std::string dump_tour_actuel();
+
     /// Affiche le contenu d'une valeur de type erreur
     void afficher_erreur(erreur v);
 

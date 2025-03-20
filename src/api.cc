@@ -123,6 +123,12 @@ int Api::tour_actuel()
     return game_state_->tour;
 }
 
+std::string Api::dump_tour_actuel()
+{
+    // TODO
+    abort();
+}
+
 void Api::afficher_erreur(erreur v)
 {
 	switch(v)

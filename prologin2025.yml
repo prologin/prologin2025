@@ -240,6 +240,11 @@ function:
     fct_summary: Retourne le numéro du tour actuel.
     fct_ret_type: int
     fct_arg: []
+  -
+    fct_name: dump_tour_actuel
+    fct_summary: Retourne le dump du tour actuel.
+    fct_ret_type: string
+    fct_arg: []
 
 user_function:
   -
