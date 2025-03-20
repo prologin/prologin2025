@@ -9,23 +9,17 @@
 #include "constant.hh"
 #include "game_state.hh"
 
-class ActionDebugArete : public rules::Action<GameState>
-{
-public:
+class ActionDebugArete : public rules::Action<GameState> {
+   public:
     ActionDebugArete(int id, caillou_debug caillou, int player_id)
-        : id_(id)
-        , caillou_(caillou)
-        , player_id_(player_id)
-    {
-    }
+        : id_(id), caillou_(caillou), player_id_(player_id) {}
 
-    ActionDebugArete() = default; // for register_action()
+    ActionDebugArete() = default;  // for register_action()
 
     int check(const GameState& st) const override;
     void apply_on(GameState* st) const override;
 
-    void handle_buffer(utils::Buffer& buf) override
-    {
+    void handle_buffer(utils::Buffer& buf) override {
         buf.handle(id_);
         buf.handle(caillou_);
         buf.handle(player_id_);
@@ -34,9 +28,8 @@ public:
     uint32_t player_id() const override { return player_id_; };
     uint32_t id() const override { return ID_ACTION_DEBUG_ARETE; }
 
-private:
+   private:
     int id_;
     caillou_debug caillou_;
     int player_id_;
 };
-

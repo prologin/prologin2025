@@ -3,16 +3,17 @@
 
 #pragma once
 
-#include "carte.hh"
-#include <fstream>
 #include <filesystem>
+#include <fstream>
 #include <utility>
+#include "carte.hh"
 
 class CarteParser {
-  public:
+   public:
     CarteParser(std::filesystem::path path) : mapfile_(std::move(path)) {}
 
     [[nodiscard]] Carte Parse();
-  private:
+
+   private:
     std::filesystem::path mapfile_;
 };

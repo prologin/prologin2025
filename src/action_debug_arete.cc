@@ -3,18 +3,16 @@
 
 #include "actions.hh"
 
-int ActionDebugArete::check(const GameState& st) const
-{
-    if (caillou_ != PAS_DE_CAILLOU && caillou_ != CAILLOU_BLEU
-        && caillou_ != CAILLOU_JAUNE && caillou_ != CAILLOU_ROUGE
-        && caillou_ != CAILLOU_VERT)
+int ActionDebugArete::check(const GameState& st) const {
+    if (caillou_ != PAS_DE_CAILLOU && caillou_ != CAILLOU_BLEU &&
+        caillou_ != CAILLOU_JAUNE && caillou_ != CAILLOU_ROUGE &&
+        caillou_ != CAILLOU_VERT)
         return COULEUR_INVALIDE;
     if (!st.carte.arete_exists(id_))
         return ARETE_INVALIDE;
     return OK;
 }
 
-void ActionDebugArete::apply_on(GameState* st) const
-{
+void ActionDebugArete::apply_on(GameState* st) const {
     st->debug_arete(id_, caillou_);
 }

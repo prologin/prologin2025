@@ -1,15 +1,13 @@
 #include "../game_state.hh"
-#include "test-helpers.hh"
 #include "contraction.hh"
+#include "test-helpers.hh"
 
-TEST_F(ApiTestSanteny, TestContractionGetVide)
-{
+TEST_F(ApiTestSanteny, TestContractionGetVide) {
     const auto& st = api->game_state();
     ASSERT_EQ(get_cycle_from_arete(0, st.carte).size(), 0);
 }
 
-TEST_F(ApiTestSanteny, TestContractionGetTriangle)
-{
+TEST_F(ApiTestSanteny, TestContractionGetTriangle) {
     auto& st = api->game_state();
     Carte& carte = st.carte;
     carte.get_arete(2).set_proprietaire(JOUEUR_1);
@@ -19,8 +17,7 @@ TEST_F(ApiTestSanteny, TestContractionGetTriangle)
     ASSERT_EQ(get_cycle_from_arete(2, st.carte).size(), 3);
 }
 
-TEST_F(ApiTestSanteny, TestContractionGetComplique)
-{
+TEST_F(ApiTestSanteny, TestContractionGetComplique) {
     auto& st = api->game_state();
     Carte& carte = st.carte;
     carte.get_arete(0).set_proprietaire(JOUEUR_1);

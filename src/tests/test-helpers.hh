@@ -16,7 +16,7 @@
 
 namespace {
 template <typename... Ts>
-rules::Players make_players(Ts &&...ids) {
+rules::Players make_players(Ts&&... ids) {
     rules::Players players;
     (players.add(
          std::make_shared<rules::Player>(std::forward<Ts>(ids), rules::PLAYER)),
@@ -27,8 +27,8 @@ rules::Players make_players(Ts &&...ids) {
 }  // namespace
 
 class ApiTestSanteny : public ::testing::Test {
-public:
-protected:
+   public:
+   protected:
     constexpr static int PLAYER_ID_1 = 0;
     constexpr static int PLAYER_ID_2 = 1;
 

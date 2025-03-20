@@ -13,9 +13,7 @@
 
 #include "carte.hh"
 
-
-struct Debug
-{
+struct Debug {
     int x;
     int y;
     unsigned int id_arete;
@@ -23,20 +21,21 @@ struct Debug
     bool is_pos;
 };
 
-struct Contraction
-{
+struct Contraction {
     std::vector<int> noeuds;
     int representant;
 };
 
-class GameState final : public rules::GameState
-{
-public:
-    int tour = -1; // Conseil du wiki
+class GameState final : public rules::GameState {
+   public:
+    int tour = -1;  // Conseil du wiki
     bool init;
     Carte carte;
-    enum appartenance joueur_actuel = JOUEUR_1; // TODO tester avec des champions qu'ils ont chacun le « bon joueur » au début et à la fin du jeu.
-    std::pair<char, char> couleurs_a_jouer = {-1, -1}; // -1 signifie qu'on joue la couleur qu'on veut
+    enum appartenance joueur_actuel =
+        JOUEUR_1;  // TODO tester avec des champions qu'ils ont chacun le « bon
+                   // joueur » au début et à la fin du jeu.
+    std::pair<char, char> couleurs_a_jouer = {
+        -1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
     Contraction contraction;
     std::vector<Debug> historique_debugs;
@@ -45,7 +44,8 @@ public:
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, const std::string& tomlfile);
-    GameState(const rules::Players& players, const std::filesystem::path& tomlfile);
+    GameState(const rules::Players& players,
+              const std::filesystem::path& tomlfile);
     GameState(const GameState& st) = default;
     ~GameState() override = default;
 
@@ -64,7 +64,7 @@ public:
 
     void dump(std::ostream& dumposs) const;
 
-private:
+   private:
     void dump_noeuds(std::ostream& os) const;
     void dump_aretes(std::ostream& os) const;
     void dump_carte(std::ostream& dumposs) const;

@@ -3,12 +3,10 @@
 
 #include "actions.hh"
 
-int ActionDebugPosition::check(const GameState& st) const
-{
+int ActionDebugPosition::check(const GameState& st) const {
     return OK;
 }
 
-void ActionDebugPosition::apply_on(GameState* st) const
-{
+void ActionDebugPosition::apply_on(GameState* st) const {
     st->debug_pos(pos_, caillou_);
 }

@@ -1,11 +1,16 @@
 #include "arete.hh"
 
-Arete::Arete(unsigned int id, const Noeud& noeud0, const Noeud& noeud1, unsigned char couleur)
-    : id(id), noeud0(noeud0), noeud1(noeud1), couleur(couleur), proprietaire(PERSONNE)
-{}
+Arete::Arete(unsigned int id,
+             const Noeud& noeud0,
+             const Noeud& noeud1,
+             unsigned char couleur)
+    : id(id),
+      noeud0(noeud0),
+      noeud1(noeud1),
+      couleur(couleur),
+      proprietaire(PERSONNE) {}
 
-bool Arete::capturer(enum appartenance id_joueur)
-{
+bool Arete::capturer(enum appartenance id_joueur) {
     if (couleur != 0)
         return false;
 
@@ -16,43 +21,36 @@ bool Arete::capturer(enum appartenance id_joueur)
     return true;
 }
 
-unsigned char Arete::get_couleur() const
-{
+unsigned char Arete::get_couleur() const {
     return couleur;
 }
 
-bool Arete::set_couleur(unsigned char c)
-{
+bool Arete::set_couleur(unsigned char c) {
     if (proprietaire == INEXISTANT)
         return false;
     couleur = c;
     return true;
 }
 
-unsigned int Arete::get_id() const
-{
+unsigned int Arete::get_id() const {
     return id;
 }
 
-enum appartenance Arete::get_proprietaire() const
-{
+enum appartenance Arete::get_proprietaire() const {
     return proprietaire;
 }
 
-bool Arete::set_proprietaire(enum appartenance p)
-{
+bool Arete::set_proprietaire(enum appartenance p) {
     if (proprietaire == INEXISTANT)
         return false;
     proprietaire = p;
     return true;
 }
 
-const std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const
-{
+const std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const {
     return std::make_pair(std::ref(noeud0), std::ref(noeud1));
 }
 
-bool Arete::is_part_of_cluster() const
-{
+bool Arete::is_part_of_cluster() const {
     return noeud0.is_part_of_cluster() && noeud1.is_part_of_cluster();
 }

@@ -3,10 +3,8 @@
 
 #include <sstream>
 
-
-
-TEST_F(ApiTestSanteny, DumpSimple)
-{auto &state = api->game_state();
+TEST_F(ApiTestSanteny, DumpSimple) {
+    auto& state = api->game_state();
     std::ostringstream dump;
     state.dump(dump);
     std::string expected = R"([Tour_-1]

@@ -8,12 +8,11 @@
 #include "arete.hh"
 #include "noeud.hh"
 
-class Carte
-{
+class Carte {
     std::vector<Noeud> noeuds;
     std::vector<Arete> aretes;
 
-  public:
+   public:
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte(std::vector<Noeud>&& noeuds, std::vector<Arete>&& aretes);
     Carte() = default;
@@ -40,8 +39,8 @@ class Carte
     [[nodiscard]] bool free_arete_exists() const;
     [[nodiscard]] bool free_noeud(unsigned int id) const;
 
-    [[nodiscard]] std::vector<int>
-    get_aretes_around_noeud(unsigned int id) const;
+    [[nodiscard]] std::vector<int> get_aretes_around_noeud(
+        unsigned int id) const;
 
     bool is_cycle(std::vector<int> cycle);
     bool is_in_cycle(int n, std::vector<int> cycle);
