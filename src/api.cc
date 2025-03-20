@@ -4,6 +4,7 @@
 #include "api.hh"
 
 #include <memory>
+#include <sstream>
 #include <utility>
 
 int g = 64;
@@ -125,8 +126,11 @@ int Api::tour_actuel()
 
 std::string Api::dump_tour_actuel()
 {
-    // TODO
-    abort();
+    static std::string s;
+    std::ostringstream ss;
+    game_state_->dump(ss);
+    s = ss.str();
+    return s.c_str();
 }
 
 void Api::afficher_erreur(erreur v)
