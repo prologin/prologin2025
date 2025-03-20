@@ -212,7 +212,25 @@ Historique_contraction={}
     ASSERT_EQ(s, expected);
 }
 
-//TODO historique
-//TODO capturer arete
+TEST_F(ApiTestSanteny, TestApiHistorique)
+{
+    EXPECT_EQ(api->historique().size(), 0);
+    EXPECT_EQ(api->debug_arete(1, CAILLOU_JAUNE), OK);
+    EXPECT_EQ(api->historique().size(), 0);
+    EXPECT_EQ(api->capturer_arete(0), OK);
+    EXPECT_EQ(api->historique().size(), 1);
+    EXPECT_EQ(api->capturer_arete(0), A_DEJA_JOUE);
+    EXPECT_EQ(api->historique().size(), 1);
+}
+
+TEST_F(ApiTestSanteny, TestApiCapturerArete)
+{
+    EXPECT_EQ(api->capturer_arete(18), ARETE_INVALIDE);
+    EXPECT_EQ(api->capturer_arete(-1), ARETE_INVALIDE);
+    EXPECT_EQ(api->capturer_arete(0), OK);
+    EXPECT_EQ(api->game_state().couleurs_a_jouer.first, -1);
+    EXPECT_EQ(api->game_state().couleurs_a_jouer.second, -1);
+}
+
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
