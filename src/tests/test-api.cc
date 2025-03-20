@@ -271,6 +271,26 @@ TEST_F(ApiTestSanteny, TestApiAretesDuNoeud) {
     EXPECT_EQ(api->aretes_du_noeud(0)[1].id_arete, 1);
     EXPECT_EQ(api->aretes_du_noeud(5).size(), 5);
 }
+TEST_F(ApiTestSanteny, TestApiTour)
+{
+  EXPECT_EQ(api->tour_actuel(), -1);
+}
+
+TEST_F(ApiTestSanteny, TestApiHistorique)
+{
+  EXPECT_EQ(api->historique().size(), 0);
+  EXPECT_EQ(api->debug_arete(1, CAILLOU_JAUNE), OK);
+  EXPECT_EQ(api->historique().size(), 0);
+  EXPECT_EQ(api->capturer_arete(0), OK);
+  EXPECT_EQ(api->historique().size(), 1);
+  EXPECT_EQ(api->capturer_arete(0), A_DEJA_JOUE);
+  EXPECT_EQ(api->historique().size(), 1);
+}
+
+TEST_F(ApiTestSanteny, TestApiCapturerArete)
+{
+    
+}
 
 // TODO tester invalide
 // TODO tester info_noeud apres fusion
