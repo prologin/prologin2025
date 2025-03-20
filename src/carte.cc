@@ -164,7 +164,7 @@ std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
 
 bool Carte::is_cycle(std::vector<int> cycle)
 {
-    for (unsigned int i; i < cycle.size() - 1; i++)
+    for (unsigned int i = 0; i < cycle.size() - 1; i++)
     {
         // Cherche une arête formant un lien entre i et i + 1
         bool arete_exists = false;
