@@ -25,6 +25,9 @@ GameState::GameState(const rules::Players& players, const std::string& tomlfile)
     CarteParser parser(tomlfile);
     carte = parser.Parse();
 
+    if (carte.get_noeuds().size() > NBR_TOUR_MAX)
+        abort();
+
     historique_actions.emplace_back();
     historique_actions.emplace_back();
 }
@@ -34,6 +37,12 @@ GameState::GameState(const rules::Players& players, const std::filesystem::path&
 {
     CarteParser parser(tomlfile);
     carte = parser.Parse();
+
+    if (carte.get_noeuds().size() > NBR_TOUR_MAX)
+        abort();
+
+    historique_actions.emplace_back();
+    historique_actions.emplace_back();
 }
 
 GameState* GameState::copy() const
@@ -159,16 +168,15 @@ void Rules::dump_state(std::ostream& ss)
 
 bool GameState::est_termine() const
 {
-    return tour > 100; // TODO changer le yml (à discuter avec les aretes)
-    // TODO changer le yml pour ajouter un nombre max de tours loupés
     if (arete_prise == -1 && get_joueur_actuel()%2 > get_joueur_actuel())
+    // TODO skip (pour Poustou)
     {
         // set the scores to give the victory to the good player
         players_[get_joueur_actuel()]->score = -1;
         players_[(get_joueur_actuel())%2]->score = 1; // moyen sur
         return true;
     }
-    return !carte.free_arete_exists();
+    return !carte.free_arete_exists() || tour > NBR_TOUR_MAX;
 }
 
 // C'est fin_tour
