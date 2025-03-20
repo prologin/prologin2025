@@ -7,8 +7,12 @@ player_count: 2
 
 constant:
   -
+    cst_name: NBR_TOUR_MAX
+    cst_val: 306
+    cst_comment: "Nombre maximal de tours"
+  -
     cst_name: NBR_MAX_NOEUDS
-    cst_val: 1000
+    cst_val: 150
     cst_comment: "Nombre maximal de nœuds"
   -
     cst_name: NBR_MIN_NOEUDS
@@ -16,19 +20,19 @@ constant:
     cst_comment: "Nombre minimal de nœuds"
   -
     cst_name: Y_MAX
-    cst_val: 1000000000
+    cst_val: 100
     cst_comment: "Ordonnée maximale d'un nœud"
   -
     cst_name: Y_MIN
-    cst_val: -1000000000
+    cst_val: -100
     cst_comment: "Ordonnée minimale d'un nœud"
   -
     cst_name: X_MAX
-    cst_val: 1000000000
+    cst_val: 100
     cst_comment: "Abscisse maximale d'un nœud"
   -
     cst_name: X_MIN
-    cst_val: -1000000000
+    cst_val: -100
     cst_comment: "Abscisse minimale d'un nœud"
   -
     cst_name: GAINS_MAX
@@ -47,9 +51,9 @@ constant:
     cst_val: 1
     cst_comment: "Nombre minimum de couleurs"
   -
-    cst_name: MALUS
-    cst_val: -1
-    cst_comment: "Malus appliqué lorsqu'un tour est sauté"
+    cst_name: NBR_MAX_SAUT
+    cst_val: 3
+    cst_comment: "Nombre maximal de tours sautés"
 
     
 

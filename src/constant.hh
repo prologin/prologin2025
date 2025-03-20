@@ -4,23 +4,26 @@
 #pragma once
 
 
+/// Nombre maximal de tours
+#define NBR_TOUR_MAX 306
+
 /// Nombre maximal de nœuds
-#define NBR_MAX_NOEUDS 1000
+#define NBR_MAX_NOEUDS 150
 
 /// Nombre minimal de nœuds
 #define NBR_MIN_NOEUDS 3
 
 /// Ordonnée maximale d'un nœud
-#define Y_MAX 1000000000
+#define Y_MAX 100
 
 /// Ordonnée minimale d'un nœud
-#define Y_MIN -1000000000
+#define Y_MIN -100
 
 /// Abscisse maximale d'un nœud
-#define X_MAX 1000000000
+#define X_MAX 100
 
 /// Abscisse minimale d'un nœud
-#define X_MIN -1000000000
+#define X_MIN -100
 
 /// Gains maximum d'un nœud
 #define GAINS_MAX 100
@@ -34,8 +37,8 @@
 /// Nombre minimum de couleurs
 #define NBR_COULEUR_MIN 1
 
-/// Malus appliqué lorsqu'un tour est sauté
-#define MALUS -1
+/// Nombre maximal de tours sautés
+#define NBR_MAX_SAUT 3
 
 
 /// Erreurs possibles après avoir effectué une action
