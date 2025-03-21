@@ -200,6 +200,7 @@ void GameState::tour_suivant() {
 void GameState::debute_tour(int joueur) {
     INFO("DEBUTE TOUR(tour = %d, joueur_actuel = %d)", tour, joueur_actuel);
     tour++; // Conseil du wiki
+    historique_debugs.clear();
     if (arete_prise != -1)
     {
         Arete prec = carte.get_arete(arete_prise);
