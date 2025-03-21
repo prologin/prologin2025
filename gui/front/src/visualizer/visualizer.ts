@@ -1,7 +1,7 @@
 import { Container, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix } from "pixi.js";
-import { MapData, MapTOMLData, isMapData, parseMap } from "./mapParser";
 import { COLOR_MAP } from "../resources";
-import { NodeMap } from "./noeud/noeudMap";
+import { MapData } from "../data/mapData";
+import { NodeMap } from "../data/noeud/noeudMap";
 import { Vector2 } from "../utils/vector2";
 import { app } from "../globals";
 
@@ -24,34 +24,12 @@ export class Visualizer {
   static ARETE_WIDTH: number = 15;
 
 
-  constructor(mapContent: MapTOMLData | MapData | void) {
+  constructor(mapContent: MapData) {
     this.container = new Container();
-    if (isMapData(mapContent)) {
-      this.mapData = mapContent as MapData;
-    } else {
-      const mapToml: MapTOMLData = mapContent as MapTOMLData;
-      this.mapData = mapContent ?
-        parseMap(mapToml) : {
-          edges: [],
-          height: 0,
-          invalidEdges: [],
-          minX: 0,
-          minY: 0,
-          nodes: [],
-          width: 0,
-        };
-    }
+    this.mapData = mapContent;
     this.nodeTilemap = new NodeMap(this.mapData, Visualizer.nodeSpacing, Visualizer.nodeSpriteSize);
     this.allowMove = () => true;
     this.allowScroll = () => true;
-  }
-
-  /**
-   * @brief Charge une carte dans le visualiseur
-   * @param texteCarte: Contenu du fichier de la carte
-   */
-  loadMap(texteCarte: MapTOMLData) {
-    this.mapData = parseMap(texteCarte);
   }
 
   draw() {

@@ -14,8 +14,8 @@ build_gui_front:
     - yarn build
   rules:
     - changes:
-      - gui/front/*
-      - .gitlab-ci.yml
+        - gui/front/**/*
+        - .gitlab-ci.yml
 
 lint_gui_front:
   image: node:lts
@@ -26,7 +26,7 @@ lint_gui_front:
     - yarn lint
   rules:
     - changes:
-      - gui/front/*
+        - gui/front/**/*
 
 fake_job:
   stage: build

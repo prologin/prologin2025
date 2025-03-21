@@ -1,10 +1,10 @@
 import { Container, ContainerChild, FederatedPointerEvent, Graphics, Texture } from "pixi.js";
-import { Arete } from "../visualizer/arete";
+import { Arete } from "../data/arete";
 import { COLOR_MAP } from "../resources";
 import { EditorArete } from "./editorArete";
 import { EditorNode } from "./editorNode";
-import { MapData } from "../visualizer/mapParser";
-import { Noeud } from "../visualizer/noeud/noeud";
+import { MapData } from "../data/mapData";
+import { Noeud } from "../data/noeud/noeud";
 import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 import { app } from "../globals";
@@ -73,7 +73,7 @@ export class Editor extends Visualizer {
   master: MasterType;
 
   constructor() {
-    super();
+    super(new MapData([], [], [], 0, 0, 0, 0)); // TODO: Use the map
     this.master = {
       allAretes: this.allAretes,
       allNodes: this.allNodes,

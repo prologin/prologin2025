@@ -1,6 +1,6 @@
 import { Assets, Container, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
 import { COLOR_MAP } from "../../resources";
-import { MapData } from "../mapParser";
+import { MapData } from "../mapData";
 import { Noeud } from "./noeud";
 import { Vector2 } from "../../utils/vector2";
 import { app } from "../../globals";

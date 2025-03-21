@@ -1,9 +1,9 @@
 import "./style.css";
 
-import { MapData, MapTOMLData } from "./visualizer/mapParser";
-
 import { Editor } from "./editor/editor";
-import TOML from "toml";
+import { IStrategy } from "./data/iStrategy.ts";
+import { MapData } from "./data/mapData";
+import { Replay } from "./data/replay.ts";
 import { Visualizer } from "./visualizer/visualizer";
 import { app } from "./globals";
 import { loadResources } from "./resources";
@@ -26,17 +26,17 @@ async function run(type: string) {
     editor = new Editor();
     editor.draw();
   } else {
-    let visualizerMap: MapData | MapTOMLData;
     if (map === undefined) {
-      const response = await fetch("/santeny.toml");
-      const data = await response.text();
-      const tomlData = TOML.parse(data);
-      visualizerMap = tomlData["Carte"];
+      const filename = await fetch("/dump.toml");
+      const replay: IStrategy = new Replay(await filename.text());
+      for (let i = 0; i < replay.getNombreTour(); i++) {
+        const visualiseur = new Visualizer(replay.fetchTour(i - 1).map!!);
+        visualiseur.draw();
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
     } else {
-      visualizerMap = map;
+      new Visualizer(map).draw();
     }
-    visualiseur = new Visualizer(visualizerMap);
-    visualiseur.draw();
   }
 }
 
