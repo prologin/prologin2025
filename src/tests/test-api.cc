@@ -232,5 +232,62 @@ TEST_F(ApiTestSanteny, TestApiCapturerArete)
     EXPECT_EQ(api->game_state().couleurs_a_jouer.second, -1);
 }
 
+TEST_F(ApiTestSanteny, TestApiEstUnCycle)
+{
+  // petit
+  std::vector c1{2, 4, 6, 5};
+  EXPECT_TRUE(api->est_un_cycle(c1));
+  std::vector c2{2, 4, 5, 6};
+  EXPECT_FALSE(api->est_un_cycle(c2));
+
+  // grand
+  std::vector c3{2, 0, 1, 8, 10, 6, 4};
+  EXPECT_TRUE(api->est_un_cycle(c3));
+  std::vector c4{2, 1, 0, 8, 10, 6, 4};
+  EXPECT_FALSE(api->est_un_cycle(c4));
+}
+
+TEST_F(ApiTestSanteny, TestApiDansCycle)
+{
+  std::vector c1{2, 4, 6, 5};
+  EXPECT_TRUE(api->dans_cycle(2, c1));
+  EXPECT_TRUE(api->dans_cycle(4, c1));
+  EXPECT_TRUE(api->dans_cycle(5, c1));
+  EXPECT_FALSE(api->dans_cycle(7, c1));
+
+  std::vector c2{2, 4, 5, 6};
+  EXPECT_FALSE(api->dans_cycle(2, c2));
+
+  std::vector c3{2, 0, 1, 8, 10, 6, 4};
+  EXPECT_TRUE(api->dans_cycle(2, c3));
+  EXPECT_TRUE(api->dans_cycle(4, c3));
+  EXPECT_TRUE(api->dans_cycle(5, c3));
+  EXPECT_FALSE(api->dans_cycle(9, c3));
+
+  std::vector c4{2, 1, 0, 8, 10, 6, 4};
+  EXPECT_FALSE(api->dans_cycle(5, c4));
+}
+
+TEST_F(ApiTestSanteny, TestApiDehorsCycle)
+{
+  std::vector c1{2, 4, 6, 5};
+  EXPECT_FALSE(api->dehors_cycle(2, c1));
+  EXPECT_FALSE(api->dehors_cycle(4, c1));
+  EXPECT_FALSE(api->dehors_cycle(5, c1));
+  EXPECT_TRUE(api->dehors_cycle(7, c1));
+
+  std::vector c2{2, 4, 5, 6};
+  EXPECT_TRUE(api->dehors_cycle(2, c2));
+
+  std::vector c3{2, 0, 1, 8, 10, 6, 4};
+  EXPECT_FALSE(api->dehors_cycle(2, c3));
+  EXPECT_FALSE(api->dehors_cycle(4, c3));
+  EXPECT_FALSE(api->dehors_cycle(5, c3));
+  EXPECT_TRUE(api->dehors_cycle(9, c3));
+
+  std::vector c4{2, 1, 0, 8, 10, 6, 4};
+  EXPECT_TRUE(api->dehors_cycle(5, c4));
+}
+
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
