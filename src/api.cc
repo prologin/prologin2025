@@ -144,8 +144,20 @@ std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
         ret.push_back(info_arete(a));
     }
     for (int a: ars2)
-    {
-        ret.push_back(info_arete(a));
+    {//TODO opti
+        bool dedans = false;
+        for (arete t: ret)
+        {
+            if (a == t.id_arete)
+            {
+                dedans = true;
+                break;
+            }
+        }
+        if (!dedans)
+        {
+            ret.push_back(info_arete(a));
+        }
     }
     return ret;
 

@@ -234,60 +234,88 @@ TEST_F(ApiTestSanteny, TestApiCapturerArete)
 
 TEST_F(ApiTestSanteny, TestApiEstUnCycle)
 {
-  // petit
-  std::vector c1{2, 4, 6, 5};
-  EXPECT_TRUE(api->est_un_cycle(c1));
-  std::vector c2{2, 4, 5, 6};
-  EXPECT_FALSE(api->est_un_cycle(c2));
+    // petit
+    std::vector c1{2, 4, 6, 5};
+    EXPECT_TRUE(api->est_un_cycle(c1));
+    std::vector c2{2, 4, 5, 6};
+    EXPECT_FALSE(api->est_un_cycle(c2));
 
-  // grand
-  std::vector c3{2, 0, 1, 8, 10, 6, 4};
-  EXPECT_TRUE(api->est_un_cycle(c3));
-  std::vector c4{2, 1, 0, 8, 10, 6, 4};
-  EXPECT_FALSE(api->est_un_cycle(c4));
+    // grand
+    std::vector c3{2, 0, 1, 8, 10, 6, 4};
+    EXPECT_TRUE(api->est_un_cycle(c3));
+    std::vector c4{2, 1, 0, 8, 10, 6, 4};
+    EXPECT_FALSE(api->est_un_cycle(c4));
 }
 
 TEST_F(ApiTestSanteny, TestApiDansCycle)
 {
-  std::vector c1{2, 4, 6, 5};
-  EXPECT_TRUE(api->dans_cycle(2, c1));
-  EXPECT_TRUE(api->dans_cycle(4, c1));
-  EXPECT_TRUE(api->dans_cycle(5, c1));
-  EXPECT_FALSE(api->dans_cycle(7, c1));
+    std::vector c1{2, 4, 6, 5};
+    EXPECT_TRUE(api->dans_cycle(2, c1));
+    EXPECT_TRUE(api->dans_cycle(4, c1));
+    EXPECT_TRUE(api->dans_cycle(5, c1));
+    EXPECT_FALSE(api->dans_cycle(7, c1));
 
-  std::vector c2{2, 4, 5, 6};
-  EXPECT_FALSE(api->dans_cycle(2, c2));
+    std::vector c2{2, 4, 5, 6};
+    EXPECT_FALSE(api->dans_cycle(2, c2));
 
-  std::vector c3{2, 0, 1, 8, 10, 6, 4};
-  EXPECT_TRUE(api->dans_cycle(2, c3));
-  EXPECT_TRUE(api->dans_cycle(4, c3));
-  EXPECT_TRUE(api->dans_cycle(5, c3));
-  EXPECT_FALSE(api->dans_cycle(9, c3));
+    std::vector c3{2, 0, 1, 8, 10, 6, 4};
+    EXPECT_TRUE(api->dans_cycle(2, c3));
+    EXPECT_TRUE(api->dans_cycle(4, c3));
+    EXPECT_TRUE(api->dans_cycle(5, c3));
+    EXPECT_FALSE(api->dans_cycle(9, c3));
 
-  std::vector c4{2, 1, 0, 8, 10, 6, 4};
-  EXPECT_FALSE(api->dans_cycle(5, c4));
+    std::vector c4{2, 1, 0, 8, 10, 6, 4};
+    EXPECT_FALSE(api->dans_cycle(5, c4));
 }
 
 TEST_F(ApiTestSanteny, TestApiDehorsCycle)
 {
-  std::vector c1{2, 4, 6, 5};
-  EXPECT_FALSE(api->dehors_cycle(2, c1));
-  EXPECT_FALSE(api->dehors_cycle(4, c1));
-  EXPECT_FALSE(api->dehors_cycle(5, c1));
-  EXPECT_TRUE(api->dehors_cycle(7, c1));
+    std::vector c1{2, 4, 6, 5};
+    EXPECT_FALSE(api->dehors_cycle(2, c1));
+    EXPECT_FALSE(api->dehors_cycle(4, c1));
+    EXPECT_FALSE(api->dehors_cycle(5, c1));
+    EXPECT_TRUE(api->dehors_cycle(7, c1));
 
-  std::vector c2{2, 4, 5, 6};
-  EXPECT_TRUE(api->dehors_cycle(2, c2));
+    std::vector c2{2, 4, 5, 6};
+    EXPECT_TRUE(api->dehors_cycle(2, c2));
 
-  std::vector c3{2, 0, 1, 8, 10, 6, 4};
-  EXPECT_FALSE(api->dehors_cycle(2, c3));
-  EXPECT_FALSE(api->dehors_cycle(4, c3));
-  EXPECT_FALSE(api->dehors_cycle(5, c3));
-  EXPECT_TRUE(api->dehors_cycle(9, c3));
+    std::vector c3{2, 0, 1, 8, 10, 6, 4};
+    EXPECT_FALSE(api->dehors_cycle(2, c3));
+    EXPECT_FALSE(api->dehors_cycle(4, c3));
+    EXPECT_FALSE(api->dehors_cycle(5, c3));
+    EXPECT_TRUE(api->dehors_cycle(9, c3));
 
-  std::vector c4{2, 1, 0, 8, 10, 6, 4};
-  EXPECT_TRUE(api->dehors_cycle(5, c4));
+    std::vector c4{2, 1, 0, 8, 10, 6, 4};
+    EXPECT_TRUE(api->dehors_cycle(5, c4));
+}
+
+TEST_F(ApiTestSanteny, TestApiAretesLibres)
+{
+    EXPECT_EQ(api->aretes_libres().size(), 18);
+}
+
+TEST_F(ApiTestSanteny, TestApiAretesAJouer)
+{
+    EXPECT_EQ(api->aretes_a_jouer({0, 0}).size(), 5);
+    int a;
+    a = api->aretes_a_jouer({0, 0})[0].id_arete;
+    EXPECT_EQ(a, 1);
+    a = api->aretes_a_jouer({0, 0})[1].id_arete;
+    EXPECT_EQ(a, 2);
+    a = api->aretes_a_jouer({0, 0})[4].id_arete;
+    EXPECT_EQ(a, 14);
+
+    EXPECT_EQ(api->aretes_a_jouer({0, 1}).size(), 14);
+}
+
+TEST_F(ApiTestSanteny, TestApiAretesDuNoeud)
+{
+    EXPECT_EQ(api->aretes_du_noeud(0).size(), 2);
+    EXPECT_EQ(api->aretes_du_noeud(0)[0].id_arete, 0);
+    EXPECT_EQ(api->aretes_du_noeud(0)[1].id_arete, 1);
+    EXPECT_EQ(api->aretes_du_noeud(5).size(), 5);
 }
 
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
+//TODO tester les aretes libres dans un cas plus complexe (avec des couleurs (pas -1, -1))
