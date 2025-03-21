@@ -268,6 +268,33 @@ TEST_F(ApiTestSanteny, TestApiAretesDuNoeud)
     EXPECT_EQ(api->aretes_du_noeud(5).size(), 5);
 }
 
+TEST_F(ApiTestSanteny, TestApiAretesLibres)
+{
+    EXPECT_EQ(api->aretes_libres().size(), 18);
+}
+
+TEST_F(ApiTestSanteny, TestApiAretesAJouer)
+{
+    EXPECT_EQ(api->aretes_a_jouer({0, 0}).size(), 5);
+    int a;
+    a = api->aretes_a_jouer({0, 0})[0].id_arete;
+    EXPECT_EQ(a, 1);
+    a = api->aretes_a_jouer({0, 0})[1].id_arete;
+    EXPECT_EQ(a, 2);
+    a = api->aretes_a_jouer({0, 0})[4].id_arete;
+    EXPECT_EQ(a, 14);
+
+    EXPECT_EQ(api->aretes_a_jouer({0, 1}).size(), 14);
+}
+
+TEST_F(ApiTestSanteny, TestApiAretesDuNoeud)
+{
+    EXPECT_EQ(api->aretes_du_noeud(0).size(), 2);
+    EXPECT_EQ(api->aretes_du_noeud(0)[0].id_arete, 0);
+    EXPECT_EQ(api->aretes_du_noeud(0)[1].id_arete, 1);
+    EXPECT_EQ(api->aretes_du_noeud(5).size(), 5);
+}
+
 //TODO tester invalide
 //TODO tester info_noeud apres fusion
 //TODO tester les aretes libres dans un cas plus complexe (avec des couleurs (pas -1, -1))
