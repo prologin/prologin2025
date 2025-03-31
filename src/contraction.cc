@@ -85,9 +85,9 @@ std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
 }
 
 // FIXME Opti this function.
-unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigned char couleur)
+int contract_cycle(const std::vector<int> cycle, GameState* st, unsigned char couleur)
 {
-    unsigned int score_gagnee = 0;
+    int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
     std::vector<Noeud> polygon;
     polygon.reserve(cycle.size());
@@ -135,5 +135,6 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     {
         st->carte.get_noeud(n).set_representant(rep_id);
     }
+
     return score_gagnee;
 }
