@@ -17,6 +17,13 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
     for (ssize_t i = 0; i < n; ++i)
     {
         const Noeud& a = polygon[i];
+
+        // it's important to check this, otherwise the result is
+        // not determinate for points on the edge of the polygon
+        if (a.get_id() == p.get_id()) {
+            return false;
+        }
+
         const Noeud& b = polygon[(i + 1) % n];
 
         auto [ax, ay] = a.get_coord();
@@ -99,6 +106,7 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     {
         const Noeud& noeud = st->carte.get_noeud(node_id);
         score_gagnee += noeud.get_gain();
+        gain_nouveau_noeud += noeud.get_gain();
         polygon.push_back(noeud);
     }
 
