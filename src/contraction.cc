@@ -126,6 +126,16 @@ int contract_cycle(const std::vector<int> cycle, GameState* st, unsigned char co
         noeuds_concernes.emplace(noeud_p.get_id());
     }
 
+    for (Arete& arete : st->carte.get_aretes()) {
+        const auto [noeud_a, noeud_b] = arete.get_noeuds();
+        if (
+            noeuds_concernes.find(noeud_a.get_id()) != noeuds_concernes.end()
+            && noeuds_concernes.find(noeud_b.get_id()) != noeuds_concernes.end()
+        ) {
+            st->carte.get_arete(arete.get_id()).set_proprietaire(INEXISTANT); // get_arete in order to get a reference and edit it
+        }
+    }
+
     const unsigned int rep_id = *std::min_element(noeuds_concernes.begin(), noeuds_concernes.end()); // Choisir le premier noeud comme représentant
     // Contracter les noeuds sur le representant
     auto& noeud = st->carte.get_noeud(rep_id);

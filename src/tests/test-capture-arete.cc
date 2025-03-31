@@ -178,11 +178,11 @@ TEST_F(ApiTestSanteny, TestPriseCycleAvecUnNoeudDedans)
     EXPECT_EQ(st.carte.get_arete(15).get_proprietaire(), INEXISTANT);
     EXPECT_EQ(st.carte.get_arete(8).get_proprietaire(), INEXISTANT);
 
-    // EXPECT_EQ(st.carte.get_arete(9).get_proprietaire(), INEXISTANT); // aretes in polygon
-    // EXPECT_EQ(st.carte.get_arete(10).get_proprietaire(), INEXISTANT);
-    // EXPECT_EQ(st.carte.get_arete(12).get_proprietaire(), INEXISTANT);
-    // EXPECT_EQ(st.carte.get_arete(13).get_proprietaire(), INEXISTANT);
-    // EXPECT_EQ(st.carte.get_arete(14).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(9).get_proprietaire(), INEXISTANT); // aretes in polygon
+    EXPECT_EQ(st.carte.get_arete(10).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(12).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(13).get_proprietaire(), INEXISTANT);
+    EXPECT_EQ(st.carte.get_arete(14).get_proprietaire(), INEXISTANT);
 
     // Check score
     EXPECT_EQ(api->score(1), 5);
