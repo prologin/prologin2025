@@ -115,6 +115,7 @@ struct:
       - [bout_0, int, "Identifiant du bout 0 de l'arête"]
       - [bout_1, int, "Identifiant du bout 1 de l'arête"]
       - [couleur_arete, int, "Couleur de l'arête"]
+      - [proprietaire, appartenance, "Propriétaire de l'arête"]
   -
     str_name: carte
     str_summary: "Information de la carte"
@@ -124,14 +125,14 @@ struct:
       - [aretes, arete array, "Liste des arêtes actives"]
   -
     str_name: paire_couleurs
-    str_summary: "Paire de couleurs à jouer"
+    str_summary: "Paire de couleurs"
     str_tuple: yes
     str_field:
       - [couleur_0, int, "Couleur 0"]
       - [couleur_1, int, "Couleur 1"]
   -
     str_name: tour_adverse
-    str_summary: "Information quand au tour du joueur adverse"
+    str_summary: "Informations quant au tour du joueur adverse"
     str_tuple: no
     str_field:
       - [aretes_capturees, arete array, "Liste des arêtes capturées par l'adversaire"]
@@ -303,8 +304,8 @@ user_function:
     fct_ret_type: void
     fct_arg:
       - [joueur, int, "Joueur ayant causé la fusion"]
-      - [noeuds, noeud array, "Liste des noeuds ayant fusionnés"]
-      - [aretes_capturees, arete array, "Liste des arêtes capturées dans la fusion"]
+      - [noeuds, int array, "Liste des identifiants des noeuds ayant fusionnés"]
+      - [arete_capturee, int, "Identifiant de l'arête capturée qui a terminé le cycle"]
   -
     fct_name: partie_fin
     fct_summary: Fonction appelée à la fin de la partie.

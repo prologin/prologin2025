@@ -96,6 +96,7 @@ typedef struct arete
     int bout_0; ///< Identifiant du bout 0 de l'arête
     int bout_1; ///< Identifiant du bout 1 de l'arête
     int couleur_arete; ///< Couleur de l'arête
+    appartenance proprietaire; ///< Propriétaire de l'arête
 } arete;
 
 /// Information de la carte
@@ -105,14 +106,14 @@ typedef struct carte
     std::vector<arete> aretes; ///< Liste des arêtes actives
 } carte;
 
-/// Paire de couleurs à jouer
+/// Paire de couleurs
 typedef struct paire_couleurs
 {
     int couleur_0; ///< Couleur 0
     int couleur_1; ///< Couleur 1
 } paire_couleurs;
 
-/// Information quand au tour du joueur adverse
+/// Informations quant au tour du joueur adverse
 typedef struct tour_adverse
 {
     std::vector<arete> aretes_capturees; ///< Liste des arêtes capturées par l'adversaire

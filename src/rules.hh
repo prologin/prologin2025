@@ -18,7 +18,7 @@
 
 using f_champion_partie_init = void (*)();
 using f_champion_jouer_tour = void (*)();
-using f_champion_post_fusion = void (*)(int joueur, std::vector<noeud> noeuds, std::vector<arete> aretes_capturees);
+using f_champion_post_fusion = void (*)(int joueur, std::vector<int> noeuds, int arete_capturee);
 using f_champion_partie_fin = void (*)();
 
 class Rules : public rules::TurnBasedRules
