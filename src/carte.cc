@@ -49,15 +49,19 @@ Arete& Carte::get_arete(unsigned int id) const
 
 Arete& Carte::get_arete(unsigned int a, unsigned int b) const
 {
+    const auto& noeud_a = get_noeud(a);
+    const auto& noeud_b = get_noeud(b);
     for (uint i = 0; i < aretes.size(); i++) //TODO opti
     {
-        Arete& ar = const_cast<Arete&>(aretes[i]);
+        const auto& ar = aretes[i];
         const std::pair<const Noeud&, const Noeud&> noeuds = ar.get_noeuds();
-        if (noeuds.first.get_id() == a && noeuds.second.get_id() == b)
+
+        if (noeuds.first.get_representant_id() == noeud_a.get_representant_id() && noeuds.second.get_representant_id() == noeud_b.get_representant_id())
             return ar;
-        if (noeuds.second.get_id() == a && noeuds.first.get_id() == b)
+        if (noeuds.second.get_representant_id() == noeud_a.get_representant_id() && noeuds.first.get_representant_id() == noeud_b.get_representant_id())
             return ar;
     }
+
     throw std::out_of_range("get_arete(a, b): pas d'arête");
 }
 
@@ -109,7 +113,10 @@ std::vector<int> Carte::free_aretes(unsigned char couleur) const
     {
         if (a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id()))
+            free_noeud(a.get_noeuds().second.get_id()) &&
+            a.get_proprietaire() != JOUEUR_1 &&
+            a.get_proprietaire() != JOUEUR_2
+        )
         {
             ars.push_back(a.get_id());
         }
@@ -123,7 +130,9 @@ bool Carte::free_arete_exists(unsigned char couleur) const
     {
         if (a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id()))
+            free_noeud(a.get_noeuds().second.get_id()) &&
+            a.get_proprietaire() != JOUEUR_1 &&
+            a.get_proprietaire() != JOUEUR_2)
         {
             return true;
         }
@@ -168,6 +177,7 @@ std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
 }
 
 bool Carte::is_cycle(std::vector<int> cycle)
+// TODO: should we use representant_id instead ?
 {
     for (unsigned int i = 0; i < cycle.size() - 1; i++)
     {
