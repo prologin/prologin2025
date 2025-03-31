@@ -40,13 +40,11 @@ std::vector<Noeud> Carte::get_noeuds() const
 
 Arete& Carte::get_arete(unsigned int id) const
 {
-    for (uint i = 0; i < aretes.size(); i++) //TODO opti
-    {
-        Arete& a = const_cast<Arete&>(aretes[i]);
-        if (a.get_id() == id)
-            return a;
+    if (id >= aretes.size()) {
+        throw std::out_of_range("get_arete(id): pas d'arête");
     }
-    throw std::out_of_range("get_arete(id): pas d'arête");
+
+    return const_cast<Arete&>(aretes[id]);
 }
 
 Arete& Carte::get_arete(unsigned int a, unsigned int b) const
@@ -65,13 +63,11 @@ Arete& Carte::get_arete(unsigned int a, unsigned int b) const
 
 Noeud& Carte::get_noeud(unsigned int id) const
 {
-    for (uint i = 0; i < noeuds.size(); i++) //TODO opti
-    {
-        Noeud& n = const_cast<Noeud&>(noeuds[i]);
-        if (n.get_id() == id)
-            return n;
+    if (id >= noeuds.size()) {
+        throw std::out_of_range("get_noeud(id): pas de noeud");
     }
-    throw std::out_of_range("get_noeud(id): pas de noeud");
+
+    return const_cast<Noeud&>(noeuds[id]);
 }
 
 bool Carte::arete_exists(unsigned int id) const
@@ -87,18 +83,26 @@ bool Carte::noeud_exists(unsigned int id) const
 bool Carte::free_noeud(unsigned int id) const
 {
     unsigned int nbr = 0;
+    const auto& noeud = get_noeud(id);
     for (Arete a : aretes)
-        {
-            if (a.get_proprietaire() == JOUEUR_1 || a.get_proprietaire() == JOUEUR_2)
-                nbr++;
-            if (nbr >= 2)
-                return false;
-        }
-    return nbr < 2;
+    {
+        if (
+            (
+                a.get_noeuds().first.get_representant_id() == noeud.get_representant_id()
+                || a.get_noeuds().second.get_representant_id() == noeud.get_representant_id()
+            )
+            && (a.get_proprietaire() == JOUEUR_1 || a.get_proprietaire() == JOUEUR_2)
+        )
+            nbr++;
+
+        if (nbr >= 2)
+            return false;
+    }
+
+    return true;
 }
 
-
-std::vector<int> Carte::free_aretes(char couleur) const
+std::vector<int> Carte::free_aretes(unsigned char couleur) const
 {
     std::vector<int> ars;
     for (Arete a : aretes)
@@ -113,7 +117,7 @@ std::vector<int> Carte::free_aretes(char couleur) const
     return ars;
 }
 
-bool Carte::free_arete_exists(char couleur) const
+bool Carte::free_arete_exists(unsigned char couleur) const
 {
     for (Arete a : aretes)
     {
@@ -151,10 +155,11 @@ bool Carte::free_arete_exists() const
 std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
 {
     std::vector<int> ars;
+    const auto& noeud = get_noeud(id);
     for (Arete a : aretes)
     {
-        if (a.get_noeuds().first.get_id() == id ||
-            a.get_noeuds().second.get_id() == id)
+        if (a.get_noeuds().first.get_representant_id() == noeud.get_representant_id() ||
+            a.get_noeuds().second.get_representant_id() == noeud.get_representant_id())
         {
             ars.push_back(a.get_id());
         }
