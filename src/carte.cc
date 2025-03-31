@@ -53,7 +53,7 @@ Arete& Carte::get_arete(unsigned int a, unsigned int b) const
     const auto& noeud_b = get_noeud(b);
     for (uint i = 0; i < aretes.size(); i++) //TODO opti
     {
-        const auto& ar = aretes[i];
+        auto& ar = const_cast<Arete&>(aretes[i]);
         const std::pair<const Noeud&, const Noeud&> noeuds = ar.get_noeuds();
 
         if (noeuds.first.get_representant_id() == noeud_a.get_representant_id() && noeuds.second.get_representant_id() == noeud_b.get_representant_id())
@@ -177,22 +177,24 @@ std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
 }
 
 bool Carte::is_cycle(std::vector<int> cycle)
-// TODO: should we use representant_id instead ?
 {
     for (unsigned int i = 0; i < cycle.size() - 1; i++)
     {
         // Cherche une arête formant un lien entre i et i + 1
         bool arete_exists = false;
+        const auto& noeud = get_noeud(cycle[i]);
+        const auto& noeud_suivant = get_noeud(cycle[i + 1]);
+
         for (Arete& a: aretes)
         {
-            if (a.get_noeuds().first.get_id() == cycle[i] &&
-                a.get_noeuds().second.get_id() == cycle[i + 1])
+            if (a.get_noeuds().first.get_representant_id() == noeud.get_representant_id() &&
+                a.get_noeuds().second.get_representant_id() == noeud_suivant.get_representant_id())
             {
                 arete_exists = true;
                 break;
             }
-            if (a.get_noeuds().first.get_id() == cycle[i + 1] &&
-                a.get_noeuds().second.get_id() == cycle[i])
+            if (a.get_noeuds().first.get_representant_id() == noeud_suivant.get_representant_id() &&
+                a.get_noeuds().second.get_representant_id() == noeud.get_representant_id())
             {
                 arete_exists = true;
                 break;
@@ -207,13 +209,15 @@ bool Carte::is_cycle(std::vector<int> cycle)
     // Vérifie si le premier et le dernier forment bien un cycle
     for (Arete& a: aretes)
     {
-        if (a.get_noeuds().first.get_id() == cycle[0] &&
-            a.get_noeuds().second.get_id() == cycle.back())
+        const auto& noeud = get_noeud(cycle[0]);
+        const auto& noeud_autre = get_noeud(cycle.back());
+        if (a.get_noeuds().first.get_representant_id() == noeud.get_representant_id() &&
+            a.get_noeuds().second.get_representant_id() == noeud_autre.get_representant_id())
         {
             return true;
         }
-        if (a.get_noeuds().first.get_id() == cycle.back() &&
-            a.get_noeuds().second.get_id() == cycle[0])
+        if (a.get_noeuds().first.get_representant_id() == noeud_autre.get_representant_id() &&
+            a.get_noeuds().second.get_representant_id() == noeud.get_representant_id())
         {
             return true;
         }
@@ -225,13 +229,19 @@ bool Carte::is_in_cycle(int n, std::vector<int> cycle)
 {
     if (!is_cycle(cycle))
         return false;
+
     Noeud p = get_noeud(n);
     std::vector<Noeud> polygon;
+
     for (int noeud: cycle)
     {
-        if (n == noeud)
+        const auto& noeud_cycle = get_noeud(noeud);
+
+        if (p.get_representant_id() == noeud_cycle.get_representant_id())
             return true;
-        polygon.push_back(get_noeud(noeud));
+
+        polygon.push_back(noeud_cycle);
     }
+
     return is_noeud_in_polygon(p, polygon);
 }
