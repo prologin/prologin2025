@@ -89,11 +89,9 @@ unsigned int contract_cycle(const std::vector<int> cycle, GameState* st, unsigne
     for (unsigned int i = 1; i < cycle.size(); i++)
     {
         auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
-        arete.set_couleur(couleur); // a faire en premier
         arete.set_proprietaire(INEXISTANT);
     }
     auto& arete = st->carte.get_arete(cycle[0], cycle[cycle.size()-1]);
-    arete.set_couleur(couleur);
     arete.set_proprietaire(INEXISTANT);
 
     // Crée le polygon depuis le cycle
