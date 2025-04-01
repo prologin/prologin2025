@@ -1,0 +1,79 @@
+{
+  "nodes": {
+    "futils": {
+      "locked": {
+        "lastModified": 1649676176,
+        "narHash": "sha256-OWKJratjt2RW151VUlJPRALb7OU2S5s+f0vLj4o1bHM=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "a4b154ebbdc88c8498a5c7b01589addc9e9cb678",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1741600792,
+        "narHash": "sha256-yfDy6chHcM7pXpMF4wycuuV+ILSTG486Z/vLx/Bdi6Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ebe2788eafd539477f83775ef93c3c7e244421d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-24.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1741600792,
+        "narHash": "sha256-yfDy6chHcM7pXpMF4wycuuV+ILSTG486Z/vLx/Bdi6Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ebe2788eafd539477f83775ef93c3c7e244421d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-24.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "stechec2": "stechec2"
+      }
+    },
+    "stechec2": {
+      "inputs": {
+        "futils": "futils",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1741636688,
+        "narHash": "sha256-kUh7vGHqs4bWXYuDxC4XtvIBFyjDhb0s6O8fqm2EioE=",
+        "ref": "lagg/python-update",
+        "rev": "d82fd8225cf05f9179f3433e5ac20d4003e54554",
+        "revCount": 934,
+        "type": "git",
+        "url": "https://gitlab.com/prologin/tech/tools/stechec2.git"
+      },
+      "original": {
+        "ref": "lagg/python-update",
+        "type": "git",
+        "url": "https://gitlab.com/prologin/tech/tools/stechec2.git"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

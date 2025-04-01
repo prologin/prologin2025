@@ -1,4 +1,47 @@
-build_gui_front:
+.common:
+  image: nixpkgs/nix-flakes:nixos-24.11
+  cache:
+    key: "nix"
+    paths:
+      - ".nix-cache"
+  variables:
+    DEST_ARTIFACT: "build-result"
+  before_script:
+    - export NIX_SUBSTITUTERS="file://$(pwd)/.nix-cache?priority=10&trusted=true $NIX_SUBSTITUTERS"
+    - nix path-info --all | sort > /tmp/nix-before
+    - |
+      export NIX_CONFIG="
+        extra-trusted-substituters = $NIX_SUBSTITUTERS
+        extra-substituters = $NIX_SUBSTITUTERS
+        $NIX_CONFIG
+        $NIX_EXTRA_CONFIG"
+    - nix profile install nixpkgs#coreutils nixpkgs#findutils nixpkgs#gnugrep
+  after_script:
+    - nix path-info --all | sort > /tmp/nix-after
+    - comm -13 /tmp/nix-before /tmp/nix-after | grep -v ".drv" > /tmp/nix-new
+    - xargs -a /tmp/nix-new nix copy --to "file://$(pwd)/.nix-cache" --stdin
+    - if [ -d result ]; then cp -r result/ $DEST_ARTIFACT; fi
+  artifacts:
+    when: on_success
+    untracked: true
+    paths:
+      - $DEST_ARTIFACT
+
+
+build_front:
+  extends: .common
+  stage: build
+  pages: true
+  variables:
+    DEST_ARTIFACT: "public"
+  script:
+    - nix build .#prologin2025-front
+  rules:
+    - changes:
+      - gui/front/**
+      - .gitlab-ci.yml
+
+lint_front:
   image: node:lts
   stage: build
   cache:
@@ -11,24 +54,14 @@ build_gui_front:
   script:
     - cd gui/front
     - yarn install
-    - yarn build
-  rules:
-    - changes:
-        - gui/front/**/*
-        - .gitlab-ci.yml
-
-lint_gui_front:
-  image: node:lts
-  stage: build
-  script:
-    - cd gui/front
-    - yarn install
     - yarn lint
   rules:
     - changes:
-        - gui/front/**/*
+      - gui/front/**
+      - .gitlab-ci.yml
 
-fake_job:
+backend:
+  extends: .common
   stage: build
   script:
-    - echo "Fake job to trigger a pipeline of no others and make pipeline required"
+    - nix build .#prologin2025
