@@ -10,8 +10,8 @@ TEST_F(ApiTestSanteny, TestContractionGetVide)
 
 TEST_F(ApiTestSanteny, TestContractionGetTriangle)
 {
-    const auto& st = api->game_state();
-    const Carte& carte = st.carte;
+    auto& st = api->game_state();
+    Carte& carte = st.carte;
     carte.get_arete(2).set_proprietaire(JOUEUR_1);
     ASSERT_EQ(carte.get_arete(2).get_proprietaire(), JOUEUR_1);
     carte.get_arete(3).set_proprietaire(JOUEUR_1);
@@ -21,8 +21,8 @@ TEST_F(ApiTestSanteny, TestContractionGetTriangle)
 
 TEST_F(ApiTestSanteny, TestContractionGetComplique)
 {
-    const auto& st = api->game_state();
-    const Carte& carte = st.carte;
+    auto& st = api->game_state();
+    Carte& carte = st.carte;
     carte.get_arete(0).set_proprietaire(JOUEUR_1);
     carte.get_arete(1).set_proprietaire(JOUEUR_2);
     carte.get_arete(3).set_proprietaire(JOUEUR_2);

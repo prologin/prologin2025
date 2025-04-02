@@ -1,8 +1,6 @@
 #include "carte.hh"
 
 #include <stdexcept>
-#include <iostream>
-#include <fstream>
 #include <string>
 
 #include "contraction.hh"
@@ -37,40 +35,75 @@ std::vector<Noeud> Carte::get_noeuds() const
     return noeuds;
 }
 
-Arete& Carte::get_arete(unsigned int id) const
+const Arete& Carte::get_arete(unsigned int id) const
 {
     if (id >= aretes.size()) {
         throw std::out_of_range("get_arete(id): pas d'arête");
     }
 
-    return const_cast<Arete&>(aretes[id]);
+    return aretes[id];
 }
 
-Arete& Carte::get_arete(unsigned int a, unsigned int b) const
+Arete& Carte::get_arete(unsigned int id)
+{
+    if (id >= aretes.size()) {
+        throw std::out_of_range("get_arete(id): pas d'arête");
+    }
+
+    return aretes[id];
+}
+
+const Arete& Carte::get_arete(unsigned int a, unsigned int b) const
 {
     const auto& noeud_a = get_noeud(a);
     const auto& noeud_b = get_noeud(b);
-    for (uint i = 0; i < aretes.size(); i++) //TODO opti
+    for (const auto& arete : aretes) //TODO opti
     {
-        auto& ar = const_cast<Arete&>(aretes[i]);
-        const std::pair<const Noeud&, const Noeud&> noeuds = ar.get_noeuds();
+        const std::pair<const Noeud&, const Noeud&> noeuds = arete.get_noeuds();
 
         if (noeuds.first.get_representant_id() == noeud_a.get_representant_id() && noeuds.second.get_representant_id() == noeud_b.get_representant_id())
-            return ar;
+            return arete;
+
         if (noeuds.second.get_representant_id() == noeud_a.get_representant_id() && noeuds.first.get_representant_id() == noeud_b.get_representant_id())
-            return ar;
+            return arete;
     }
 
     throw std::out_of_range("get_arete(a, b): pas d'arête");
 }
 
-Noeud& Carte::get_noeud(unsigned int id) const
+Arete& Carte::get_arete(unsigned int a, unsigned int b) {
+    const auto& noeud_a = get_noeud(a);
+    const auto& noeud_b = get_noeud(b);
+    for (auto& arete : aretes) //TODO opti
+    {
+        const std::pair<const Noeud&, const Noeud&> noeuds = arete.get_noeuds();
+
+        if (noeuds.first.get_representant_id() == noeud_a.get_representant_id() && noeuds.second.get_representant_id() == noeud_b.get_representant_id())
+            return arete;
+
+        if (noeuds.second.get_representant_id() == noeud_a.get_representant_id() && noeuds.first.get_representant_id() == noeud_b.get_representant_id())
+            return arete;
+    }
+
+    throw std::out_of_range("get_arete(a, b): pas d'arête");
+}
+
+const Noeud& Carte::get_noeud(unsigned int id) const
 {
     if (id >= noeuds.size()) {
         throw std::out_of_range("get_noeud(id): pas de noeud");
     }
 
-    return const_cast<Noeud&>(noeuds[id]);
+    return noeuds[id];
+}
+
+Noeud& Carte::get_noeud(unsigned int id)
+{
+    if (id >= noeuds.size()) {
+        throw std::out_of_range("get_noeud(id): pas de noeud");
+    }
+
+    return noeuds[id];
 }
 
 bool Carte::arete_exists(unsigned int id) const
