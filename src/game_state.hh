@@ -3,9 +3,8 @@
 
 #pragma once
 
-
+#include <array>
 #include <filesystem>
-#include <fstream>
 #include <string>
 #include <vector>
 
@@ -41,7 +40,7 @@ public:
     int arete_prise = -1;
     Contraction contraction;
     std::vector<Debug> historique_debugs;
-    std::vector<std::vector<action_hist>> historique_actions;
+    std::array<std::vector<action_hist>, 2> historique_actions;
     std::vector<int> scores = {0, 0};
 
     GameState(const rules::Players& players);
@@ -64,8 +63,8 @@ public:
     void sync_score();
 
     void dump(std::ostream& dumposs) const;
-private:
 
+private:
     void dump_noeuds(std::ostream& os) const;
     void dump_aretes(std::ostream& os) const;
     void dump_carte(std::ostream& dumposs) const;
