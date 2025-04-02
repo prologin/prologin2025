@@ -1,26 +1,37 @@
 import "./style.css";
 
+import { app, initApp } from "./globals";
+
 import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
 import { Visualizer } from "./visualizer/visualizer";
-import { app } from "./globals";
+
 import { loadResources } from "./resources";
 
-const appCanva = app.canvas;
-
 document.oncontextmenu = () => false;
-document.body.insertBefore(appCanva, document.body.firstChild);
-appCanva.style.display = "none";
 
 let editor: Editor | undefined;
 let visualiseur: Visualizer | undefined;
 let map: MapData | undefined;
 
+const editorButton = document.getElementById("editorButton");
+const visualizerButton = document.getElementById("visualizerButton");
+const backButton = document.getElementById("backButton");
+const colors = document.getElementById("colors");
+const editionMenu = document.getElementById("edition-menu");
+
 async function run(type: string) {
-  appCanva.style.display = "";
+  app.canvas.style.display = "block";
   await loadResources();
+
+  if (editionMenu !== null) {
+    editionMenu.style.display = "none";
+  }
+  if (colors !== null) {
+    colors.style.display = "none";
+  }
 
   if (type === "editor") {
     editor = new Editor();
@@ -40,43 +51,45 @@ async function run(type: string) {
   }
 }
 
-const editorButton = document.getElementById("editorButton");
-const visualizerButton = document.getElementById("visualizerButton");
-const backButton = document.getElementById("backButton");
-const colors = document.getElementById("colors");
-const editionMenu = document.getElementById("edition-menu");
+// TODO: supprimer le menu et lancer directement le visualiseur
+async function showMenu() {
+  await initApp();
+  app.canvas.style.display = "none";
 
-if (editionMenu !== null) {
-  editionMenu.style.display = "none";
-}
-if (colors !== null) {
-  colors.style.display = "none";
-}
-
-editorButton?.addEventListener("click", () => {
-  map = undefined;
-  editorButton.style.display = "none";
-  if (visualizerButton != null)
-    visualizerButton.style.display = "none";
-  run("editor");
-});
-
-visualizerButton?.addEventListener("click", () => {
-  visualizerButton.style.display = "none";
-  if (editorButton != null)
-    editorButton.style.display = "none";
-  run("visualizer");
-});
-
-backButton?.addEventListener("click", () => {
-  appCanva.style.display = "none";
-  if (map === undefined) {
-    map = editor?.exporter();
+  if (editionMenu !== null) {
+    editionMenu.style.display = "none";
   }
-  editor?.hide();
-  visualiseur?.hide();
-  if (visualizerButton != null)
-    visualizerButton.style.display = "";
-  if (editorButton != null)
-    editorButton.style.display = "";
-});
+  if (colors !== null) {
+    colors.style.display = "none";
+  }
+
+  editorButton?.addEventListener("click", () => {
+    map = undefined;
+    editorButton.style.display = "none";
+    if (visualizerButton != null)
+      visualizerButton.style.display = "none";
+    run("editor");
+  });
+
+  visualizerButton?.addEventListener("click", () => {
+    visualizerButton.style.display = "none";
+    if (editorButton != null)
+      editorButton.style.display = "none";
+    run("visualizer");
+  });
+
+  backButton?.addEventListener("click", () => {
+    app.canvas.style.display = "none";
+    if (map === undefined) {
+      map = editor?.exporter();
+    }
+    editor?.hide();
+    visualiseur?.hide();
+    if (visualizerButton != null)
+      visualizerButton.style.display = "";
+    if (editorButton != null)
+      editorButton.style.display = "";
+  });
+}
+
+showMenu();
