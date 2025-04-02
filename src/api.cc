@@ -45,7 +45,7 @@ arete Api::info_arete(int id)
 {
     if (id < 0 || static_cast<size_t>(id) >= game_state_->carte.get_aretes().size())
     {
-        return {-1, -1, -1, -1};
+        return {-1, -1, -1, -1, PERSONNE};
     }
     Arete& arete = game_state_->carte.get_arete(id);
 
@@ -54,7 +54,7 @@ arete Api::info_arete(int id)
     int bout_1 = arete.get_noeuds().second.get_representant_id();
     int couleur_arete = arete.get_couleur();
 
-    return { id_arete, bout_0, bout_1, couleur_arete };
+    return { id_arete, bout_0, bout_1, couleur_arete, game_state_->joueur_actuel };
 }
 
 carte Api::info_carte()
