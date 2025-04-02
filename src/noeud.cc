@@ -1,7 +1,7 @@
 #include "noeud.hh"
 
 Noeud::Noeud(unsigned int id, char gain, std::pair<int, int> coord, unsigned char couleur)
-    : id(id), gain(gain), coord(coord), couleur(couleur)
+    : id(id), couleur(couleur), gain(gain), coord(coord)
 {
     representant = id;
 }
