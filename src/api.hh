@@ -23,7 +23,7 @@ class Api final : public rules::Api<GameState, erreur>
 public:
     Api(std::unique_ptr<GameState> game_state,
         std::shared_ptr<rules::Player> player);
-    ~Api() {}
+    ~Api() override = default;
 
     /// Capture d'une arête
     ApiActionFunc<ActionCapturerArete> capturer_arete{this};

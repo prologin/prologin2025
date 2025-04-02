@@ -18,7 +18,8 @@ public:
         , player_id_(player_id)
     {
     }
-    ActionDebugArete() {} // for register_action()
+
+    ActionDebugArete() = default; // for register_action()
 
     int check(const GameState& st) const override;
     void apply_on(GameState* st) const override;
