@@ -3,17 +3,41 @@
 
 - Gain : valeur (positive ou négative) d’un nœud étant ajouté au score.
 - Score : score d’un joueur (utilisé par stechec).
-- Nœud : sommet (graphe).
-  - Nœud jeu : nœud utilisé dans les règles du jeu.
-  - Nœud géométrique : nœud qui apparait sur la carte. Un nœud jeu est constitué d'un ou plusieurs nœuds géométriques.
-- Arête : arc (graphe) qui relie géométriquement 2 noeuds géométriques.
-  - Elles peuvent appartenir à personne, appartenir à un joueur ou être inexistante (si elles font parti d'un noeud jeu (amas)).
-- Cycle : cycle (graphe) qui constitue le bord d’un amas. Ce cycle utilise les nœuds jeu.
-- Amas : ensemble de nœuds géométriques et d'arêtes faisant parti d'un même nœud jeu.
-- Polygone : cycle (graphe) reliant des nœuds géométriques. Les polygones utilisent les nœuds géométriques.
-- Contraction : opération transformant plusieurs nœuds (jeu) en un seul nœud (jeu). Ce seul nœud (jeu) est constitué de plusieurs nœuds géométriques.
+- Nœud : sommet (graphe) dans le sens géométrique. (Ancien nœud géométrique.)
+- Amas : sommet (graphe) dans le sens du jeu. Un amas est constitué d'un ou plusieurs nœud(s).
+- Arête : arc (graphe) qui relie géométriquement 2 nœuds géométriques.
+  - Elles peuvent appartenir à personne, appartenir à un joueur ou être inexistante (si elles font parti d'un nœud jeu (amas)).
+- Cycle : cycle (graphe) qui constitue le bord d’un nouvel amas. Ce cycle est constitués d'amas.
+- Polygone : cycle (graphe) reliant des nœuds géométriques. Les polygones utilisent les nœuds (géométriques).
+- Contraction : opération transformant plusieurs amas en un seul amas. Cet amas est constitué de plusieurs nœuds géométriques.
 
 Ne pas utiliser “point” qui peut être ambigüe avec “score”, “nœud” et “gain” (se référer à 2024).
+
+## Conventions
+
+Ces conventions ont pour objectif de définir des règles pour se comprendre.
+
+### Dessin
+
+Arêtes :
+ - Arête disponible : ligne noire ou de couleur
+ - Arête prise : arête disponible entourée ou doublée
+ - Arête inexistante : ligne ondulée (ou barrée)
+ - Représentation de la couleur, 2 possibilités :
+   - Dessiner l'arête de couleur.
+   - Écrire l'information comme défini dans « Données ».
+ - Données ``ID(couleur)`` :
+   - ID : nombre
+   - couleur : lettre ou forme (si l'arête est en noir)
+
+Noeud :
+ - Données :
+   - ID : lettre au centre
+   - gain : nombre en bas à gauche
+   - représentant de l'amas : en bas à droite (s'il y en a un différent de lui-même (et pas obligatoire))
+
+
+Amas : Patatoïde entourant tous les noeuds et toutes les arêtes.
 
 ## Théorie
 TODO le r
@@ -38,7 +62,7 @@ On fait une fusion si on a un cycle d'arêtes prises :
 #### Arête d'un amas
 Une arête fait parti d'un amas si :
 
-- Ses 2 bouts sont des noeuds géométriques qui font parti de l'amas ;
+- Ses 2 bouts sont des nœuds géométriques qui font parti de l'amas ;
 - Elle est inexistante.
 
 On remarque donc qu'il peut avoir des arêtes ayant ses 2 bouts dans un amas sans être inexistante (donc elle appartient à personne), ainsi elle est imprenable.
