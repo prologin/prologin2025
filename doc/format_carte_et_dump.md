@@ -25,7 +25,7 @@ Couleur ID_1 ID_2
 - ``Historique_contraction`` peut être vide.
 - ``Caillou`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
-- ``Amas`` est à ``1`` si l'arête est dans un amas sinon ``0``.
+- ``Bord`` est à ``1`` si l'arête est au bord d'un amas, sinon ``0``.
 - ``Arete_prise`` peut être égal à ``-1`` si aucune arête n'a été prise.
 ```toml
 [Tour_1]
@@ -35,7 +35,7 @@ Couleur X Y Gain Représentant
 ...
 """
 Aretes="""
-Couleur ID_1 ID_2 Propriétaire Amas
+Couleur ID_1 ID_2 Propriétaire Bord
 ...
 """
 [Tour_1.Metadonnees]
