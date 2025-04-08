@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <vector>
+
 /// Nombre maximal de tours
 #define NBR_TOUR_MAX 306
 
