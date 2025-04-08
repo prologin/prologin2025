@@ -21,7 +21,7 @@ Couleur ID_1 ID_2
 ## Dump
 - ``Joueur`` est le joueur qui a joué durant ce tour (1 ou 2).
 - ``Représentant`` est l'id du noeud représentant de l'amas. Si le noeud n'en fait pas parti, c'est lui-même.
-- ``Propriétaire`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne).
+- ``Propriétaire`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne et -1 si elle n'existe plus).
 - ``Historique_contraction`` peut être vide.
 - ``Caillou`` est un entier entre 0 et 3 inclus.
 - ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
