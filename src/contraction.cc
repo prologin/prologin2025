@@ -46,9 +46,10 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
 
 // return cycle with at most one node per amas!
 // oui ca fonctionne, 8 avril 2025
-std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
+std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
+                                               const Carte& carte)
 {
-    std::vector<int> cycle;
+    std::vector<unsigned int> cycle;
     if (carte.get_arete(id_arete).get_proprietaire() == PERSONNE)
         return cycle;
 
@@ -59,7 +60,7 @@ std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
 
     while (cycle[0] != cycle[cycle.size() - 1])
         {
-            uint i = 0;
+            unsigned int i = 0;
             for (; i < carte.get_aretes().size(); i++)
                 {
                     const Arete& cur_arete = carte.get_arete(i);
@@ -100,11 +101,11 @@ std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
 
 // This function should return a fully correct polygon, that means really the outer border of the merging
 std::vector<Noeud> get_polygon_from_cycle(GameState* st,
-                                          const std::vector<int> cycle)
+                                          const std::vector<unsigned int> cycle)
 {}
 
 // FIXME Opti this function.
-int contract_cycle(const std::vector<int> cycle,
+int contract_cycle(const std::vector<unsigned int> cycle,
                    GameState* st,
                    unsigned char couleur)
 {
