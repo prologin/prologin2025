@@ -9,7 +9,7 @@ Noeud::Noeud(unsigned int id,
     , gain(gain)
     , representant(id)
     , coord(coord)
-    , aretes_amas{}
+    , polygon_amas{}
 {}
 
 int Noeud::get_gain() const
@@ -67,17 +67,12 @@ bool Noeud::is_part_of_cluster() const
     return id != representant;
 }
 
-std::unordered_set<unsigned int> Noeud::get_aretes_amas() const
+std::vector<Noeud*> Noeud::get_polygon_amas() const
 {
-    return aretes_amas;
+    return polygon_amas;
 }
 
-void Noeud::set_aretes_amas(std::unordered_set<unsigned int> aretes)
+void Noeud::set_polygon_amas(std::vector<Noeud*> polygon)
 {
-    aretes_amas = aretes;
-}
-
-void Noeud::add_aretes_amas(std::unordered_set<unsigned int> aretes)
-{
-    aretes_amas.insert(aretes.begin(), aretes.end());
+    polygon_amas = polygon;
 }

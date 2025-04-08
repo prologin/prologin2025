@@ -98,6 +98,7 @@ std::vector<int> get_cycle_from_arete(int id_arete, const Carte& carte)
     return cycle;
 }
 
+// This function should return a fully correct polygon, that means really the outer border of the merging
 std::vector<Noeud> get_polygon_from_cycle(GameState* st,
                                           const std::vector<int> cycle)
 {}
