@@ -8,6 +8,7 @@
 #include <unordered_set>
 
 // Ray-casting algorithm
+// polygon first and last noeud must not be the same
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon)
 {
     int crossings = 0;
@@ -99,10 +100,53 @@ std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
     return cycle;
 }
 
-// This function should return a fully correct polygon, that means really the outer border of the merging
+/*
+* This is a helper function that needs to find a path between depart and arrivee.
+* All nodes of the path except arrivee must have depart as its representant
+*/
+std::vector<Noeud>
+find_shortest_path(GameState* st, const Noeud& depart, const Noeud& arrivee)
+{
+    // TODO
+}
+
+/*
+* This function should return a fully correct polygon, that means really the outer border of the merging
+* cycle : vector of id of noeud
+*/
 std::vector<Noeud> get_polygon_from_cycle(GameState* st,
                                           const std::vector<unsigned int> cycle)
-{}
+{
+    // Find pseudo polygon (sections from amas might not be correct in that polygon, that's fixed just after)...
+    Arete& start = st->carte.get_arete(cycle[0], cycle[1]);
+
+    Noeud& noeud0 = st->carte.get_noeud(cycle[0]);
+    Noeud& noeud1 = st->carte.get_noeud(cycle[1]);
+
+    std::vector<Noeud> pseudo_polygon;
+    pseudo_polygon.push_back(noeud0);
+    pseudo_polygon.push_back(noeud1);
+
+    for (unsigned int i = 2; i < cycle.size(); i++)
+        {
+            Noeud& last = pseudo_polygon.back();
+            Noeud& noeud = st->carte.get_noeud(cycle[i]);
+
+            if (last.get_polygon_amas().size() == 1)
+                {
+                    pseudo_polygon.push_back(noeud);
+                }
+            else
+                {
+                    std::vector<Noeud> middle =
+                    find_shortest_path(st, last, noeud);
+                    pseudo_polygon.insert(pseudo_polygon.end(), middle.begin(),
+                                          middle.end());
+                }
+        }
+
+    // ... it's fixed here, for each amas choose between the 2 possibilities
+}
 
 // FIXME Opti this function.
 int contract_cycle(const std::vector<unsigned int> cycle,
