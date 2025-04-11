@@ -40,7 +40,7 @@ class Carte
     [[nodiscard]] bool free_arete_exists() const;
     [[nodiscard]] bool free_noeud(unsigned int id) const;
 
-    [[nodiscard]] std::vector<int>
+    [[nodiscard]] std::vector<unsigned int>
     get_aretes_around_noeud(unsigned int id) const;
 
     bool is_cycle(std::vector<int> cycle);

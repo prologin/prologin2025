@@ -10,7 +10,9 @@ Noeud::Noeud(unsigned int id,
     , representant(id)
     , coord(coord)
     , polygon_amas{}
-{}
+{
+    polygon_amas.push_back(this);
+}
 
 int Noeud::get_gain() const
 {

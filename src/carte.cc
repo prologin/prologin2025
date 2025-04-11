@@ -212,9 +212,9 @@ bool Carte::free_arete_exists() const
     return false;
 }
 
-std::vector<int> Carte::get_aretes_around_noeud(unsigned int id) const
+std::vector<unsigned int> Carte::get_aretes_around_noeud(unsigned int id) const
 {
-    std::vector<int> ars;
+    std::vector<unsigned int> ars;
     const auto& noeud = get_noeud(id);
     for (Arete a : aretes)
         {
