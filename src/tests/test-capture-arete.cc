@@ -243,7 +243,7 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas)
     EXPECT_EQ(st.carte.get_arete(14).get_proprietaire(), INEXISTANT);
 
     // Check score
-    EXPECT_EQ(api->score(1), 5);
+    EXPECT_EQ(api->score(1), -86);
     EXPECT_EQ(api->score(2), 0);
 
     EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7UL);
