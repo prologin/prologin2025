@@ -36,10 +36,6 @@ build_front:
     DEST_ARTIFACT: "public"
   script:
     - nix build .#prologin2025-front
-  rules:
-    - changes:
-      - gui/front/**
-      - .gitlab-ci.yml
 
 lint_front:
   image: node:lts
@@ -55,10 +51,6 @@ lint_front:
     - cd gui/front
     - yarn install
     - yarn lint
-  rules:
-    - changes:
-      - gui/front/**
-      - .gitlab-ci.yml
 
 backend:
   extends: .common
