@@ -40,7 +40,26 @@ Noeud :
 Amas : Patatoïde entourant tous les noeuds et toutes les arêtes.
 
 ## Théorie
-TODO le r
+Le jeu se joue sur un graphe planaire non orienté.
+Chaque nœud u a une couleur.
+Chaque arête x = (u, v) a également une couleur R(x) (qui peut être différente de R(u) et R(v)).
+Les deux joueurs prennent tour à tour possession d’une arête du graphe. (Colorons une arête en rouge lorsqu’elle est possédée par le joueur 1 et un bleu lorsqu’elle est possédée par le joueur 2.)
+Un nœud ne peut pas avoir plus de deux arêtes adjacentes non-neutres.
+
+Lorsqu’un joueur prend possession d’une arête (u, v), le joueur adverse est contraint de prendre une arête de la couleur R(u) ou de la couleur R(v), c'est-à-dire, de la couleur décrite par l’un des nœuds de la dernière arête sélectionnée.
+
+Si un joueur ne peut pas sélectionner une arête, alors : 
+6 Si son score est supérieur (ou égal 🇫🇷) au score de son adversaire, alors la partie s’arrête.
+6 Sinon, son tour est sauté.
+
+Les joueurs augmentent leurs scores en formant des cycles. Le joueur fermant le cycle gagne la somme de tous les nœuds du cycle. Les nœuds internes ne sont pas comptabilisés.
+
+Lorsqu’un cycle est fermé, il est contracté et les évènements suivant arrivent : 
+- Le gain du nœud devient la somme des gains des nœuds du cycle et des nœuds internes.
+- La couleur du noeud est la couleur de la dernière arrête posée.
+ 
+La victoire est donnée au joueur ayant le plus gros score. En cas d’égalité, elle est donnée au dernier joueur ayant posé une arête.
+
 
 ## Précisions
 ### Fusions
