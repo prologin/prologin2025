@@ -49,8 +49,8 @@ Un nœud ne peut pas avoir plus de deux arêtes adjacentes non-neutres.
 Lorsqu’un joueur prend possession d’une arête (u, v), le joueur adverse est contraint de prendre une arête de la couleur R(u) ou de la couleur R(v), c'est-à-dire, de la couleur décrite par l’un des nœuds de la dernière arête sélectionnée.
 
 Si un joueur ne peut pas sélectionner une arête, alors : 
-6 Si son score est supérieur (ou égal 🇫🇷) au score de son adversaire, alors la partie s’arrête.
-6 Sinon, son tour est sauté.
+- Si son score est supérieur (ou égal 🇫🇷) au score de son adversaire, alors la partie s’arrête.
+- Sinon, son tour est sauté.
 
 Les joueurs augmentent leurs scores en formant des cycles. Le joueur fermant le cycle gagne la somme de tous les nœuds du cycle. Les nœuds internes ne sont pas comptabilisés.
 
