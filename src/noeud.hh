@@ -7,19 +7,18 @@
 #include <memory>
 #include <vector>
 
-class Noeud
-{
+class Noeud {
     unsigned int id;
     unsigned char couleur;
     int gain;
     unsigned int representant;
-    std::pair<int, int> coord; // X Y
+    std::pair<int, int> coord;  // X Y
 
     /* Polygone de l'amas
     Par convention, un noeud seul est son propre polygone. */
     std::vector<Noeud*> polygon_amas;
 
-  public:
+   public:
     Noeud(unsigned int id,
           char gain,
           std::pair<int, int> coord,
@@ -30,7 +29,7 @@ class Noeud
     unsigned char get_couleur() const;
     bool set_couleur(unsigned char c);
     std::pair<int, int> get_coord() const;
-    unsigned int get_id() const; // Signature cohérente avec les arêtes
+    unsigned int get_id() const;  // Signature cohérente avec les arêtes
     unsigned int get_representant_id() const;
     void set_representant(unsigned int rep);
     bool is_part_of_cluster() const;

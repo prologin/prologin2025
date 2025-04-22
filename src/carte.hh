@@ -12,11 +12,7 @@ class Carte {
     std::vector<Noeud> noeuds;
     std::vector<Arete> aretes;
 
-<<<<<<< HEAD
-  public:
-=======
    public:
->>>>>>> f639704 (style(back): format everything)
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);
     Carte(std::vector<Noeud>&& noeuds, std::vector<Arete>&& aretes);
     Carte() = default;
