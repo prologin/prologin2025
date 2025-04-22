@@ -26,9 +26,6 @@ GameState::GameState(const rules::Players& players, const std::string& tomlfile)
 
     if (carte.get_noeuds().size() > NBR_TOUR_MAX)
         abort();
-
-    historique_actions.emplace_back();
-    historique_actions.emplace_back();
 }
 
 GameState::GameState(const rules::Players& players,
@@ -40,9 +37,6 @@ GameState::GameState(const rules::Players& players,
 
     if (carte.get_noeuds().size() > NBR_TOUR_MAX)
         abort();
-
-    historique_actions.emplace_back();
-    historique_actions.emplace_back();
 }
 
 GameState* GameState::copy() const
