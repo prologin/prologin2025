@@ -150,9 +150,9 @@ TEST_F(ApiTestSanteny, TestPriseCycleMaisPasJusquAuBout)
     EXPECT_EQ(api->score(2), 0);
 }
 
-//YAKA : prendre presque un cycle complexe mais pas tout à fait
+// YAKA : prendre presque un cycle complexe mais pas tout à fait
 
-//YAKA : prendre un cycle avec des noeuds dedans
+// YAKA : prendre un cycle avec des noeuds dedans
 TEST_F(ApiTestSanteny, TestPriseCycleAvecUnNoeudDedans)
 {
     auto& st = api->game_state();
@@ -249,6 +249,6 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas)
     EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7UL);
 }
 
-//YAKA : prendre un cycle avec tous les noeuds dedans
-//YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
-//YAKA : vérifier prendre 1 arete puis 1 arete de couleurs incorectes
+// YAKA : prendre un cycle avec tous les noeuds dedans
+// YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
+// YAKA : vérifier prendre 1 arete puis 1 arete de couleurs incorectes

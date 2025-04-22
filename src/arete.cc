@@ -14,7 +14,7 @@ bool Arete::capturer(enum appartenance id_joueur) {
     if (couleur != 0)
         return false;
 
-    if (id_joueur < 1 || id_joueur > 2) // FIXME: C'est cassé
+    if (id_joueur < 1 || id_joueur > 2)  // FIXME: C'est cassé
         return false;
 
     proprietaire = id_joueur;

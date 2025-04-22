@@ -53,7 +53,6 @@ Arete& Carte::get_arete(unsigned int id)
         {
             throw std::out_of_range("get_arete(id): pas d'arête");
         }
-
     return aretes[id];
 }
 
@@ -178,16 +177,14 @@ std::vector<int> Carte::free_aretes(unsigned char couleur) const
 bool Carte::free_arete_exists(unsigned char couleur) const
 {
     for (Arete a : aretes)
-        {
-            if (a.get_couleur() == couleur
-                && free_noeud(a.get_noeuds().first.get_id())
-                && free_noeud(a.get_noeuds().second.get_id())
-                && a.get_proprietaire() != JOUEUR_1
-                && a.get_proprietaire() != JOUEUR_2)
-                {
-                    return true;
-                }
-        }
+        if (a.get_couleur() == couleur
+            && free_noeud(a.get_noeuds().first.get_id())
+            && free_noeud(a.get_noeuds().second.get_id())
+            && a.get_proprietaire() != JOUEUR_1
+            && a.get_proprietaire() != JOUEUR_2)
+            {
+                return true;
+            }
     return false;
 }
 

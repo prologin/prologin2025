@@ -164,7 +164,8 @@ std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs)
 
 std::vector<arete> Api::aretes_du_noeud(int n)
 {
-    std::vector<unsigned int> ars = game_state_->carte.get_aretes_around_noeud(n);
+    std::vector<unsigned int> ars =
+    game_state_->carte.get_aretes_around_noeud(n);
     std::vector<arete> ret;
     for (int a : ars)
         {

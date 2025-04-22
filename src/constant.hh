@@ -119,8 +119,7 @@ typedef struct tour_adverse
     std::vector<arete>
     aretes_capturees; ///< Liste des arêtes capturées par l'adversaire
     std::vector<int>
-    noeuds_fusionnes; ///< Liste des indentifiants des nœuds qui ont été
-                      ///< fusionnés pendant le tour adverse
+    noeuds_fusionnes; ///< Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse
 } tour_adverse;
 
 /// Un coup

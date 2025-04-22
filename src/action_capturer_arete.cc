@@ -67,31 +67,31 @@ int ActionCapturerArete::check(const GameState& st) const
                 {
                     return COULEUR_INVALIDE;
                 }
+            // Verify that the noeuds can have one more arete
+            const Noeud& node_zero = arete.get_noeuds().first;
+            const Noeud& node_one = arete.get_noeuds().second;
+            const std::vector<Arete> aretes = st.carte.get_aretes();
+            if (!checkNoeuds(node_zero, node_one, aretes))
+                return NOEUD_INVALIDE;
+
+            if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first)
+                && !st.carte.free_arete_exists(st.couleurs_a_jouer.second))
+                throw std::out_of_range(
+                "check: On devrait pas arriver là. Aucune arête n'est valide.");
+            return OK;
         }
-    // Verify that the noeuds can have one more arete
-    const Noeud& node_zero = arete.get_noeuds().first;
-    const Noeud& node_one = arete.get_noeuds().second;
-    const std::vector<Arete> aretes = st.carte.get_aretes();
-    if (!checkNoeuds(node_zero, node_one, aretes))
-        return NOEUD_INVALIDE;
 
-    if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first)
-        && !st.carte.free_arete_exists(st.couleurs_a_jouer.second))
-        throw std::out_of_range(
-        "check: On devrait pas arriver là. Aucune arête n'est valide.");
-    return OK;
-}
-
-void ActionCapturerArete::apply_on(GameState* st) const
-{
-    Arete& arete = st->carte.get_arete(id_);
-    st->arete_prise = id_;
-    arete.set_proprietaire(st->joueur_actuel);
-    // Vérifie s'il y a besoin de faire une contraction
-    const std::vector<unsigned int> cycle = get_cycle_from_arete(id_, st->carte);
-    st->historique_actions[player_id_].push_back({player_id_, id_});
-    if (cycle.empty())
-        return;
-    st->scores[st->joueur_actuel - 2] +=
-    contract_cycle(cycle, st, st->carte.get_arete(id_).get_couleur());
-}
+    void ActionCapturerArete::apply_on(GameState * st) const
+    {
+        Arete& arete = st->carte.get_arete(id_);
+        st->arete_prise = id_;
+        arete.set_proprietaire(st->joueur_actuel);
+        // Vérifie s'il y a besoin de faire une contraction
+        const std::vector<unsigned int> cycle =
+        get_cycle_from_arete(id_, st->carte);
+        st->historique_actions[player_id_].push_back({player_id_, id_});
+        if (cycle.empty())
+            return;
+        st->scores[st->joueur_actuel - 2] +=
+        contract_cycle(cycle, st, st->carte.get_arete(id_).get_couleur());
+    }

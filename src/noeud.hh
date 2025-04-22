@@ -24,8 +24,6 @@ class Noeud
           char gain,
           std::pair<int, int> coord,
           unsigned char couleur);
-    Noeud(const Noeud& other) = default;
-    Noeud(Noeud&& other) = default;
 
     int get_gain() const;
     bool set_gain(int g);
@@ -36,7 +34,8 @@ class Noeud
     unsigned int get_representant_id() const;
     void set_representant(unsigned int rep);
     bool is_part_of_cluster() const;
-    // Renvoie le polygone de l'amas de ce noeud, valable uniquement sur les représentants
+    // Renvoie le polygone de l'amas de ce noeud, valable uniquement sur les
+    // représentants
     std::vector<Noeud*> get_polygon_amas() const;
     // Fonction pour modifier le polygone de l'amas (d'un représentant)
     void set_polygon_amas(std::vector<Noeud*> polygon);
