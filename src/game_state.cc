@@ -13,7 +13,7 @@
 
 GameState::GameState(const rules::Players& players)
     : rules::GameState(players) {
-    std::cout << "GameState(players)" << std::endl;
+    WARN("GameState(players)");
     // FIXME
 }
 
@@ -133,10 +133,10 @@ void GameState::dump(std::ostream& dumposs) const {
 }
 
 void Rules::dump_state(std::ostream& ss) {
-    INFO("DUMP");
-    INFO("tour = %d", api_->game_state().tour);
-    INFO("joueur_actuel = %d", api_->game_state().joueur_actuel);
-    INFO("historique_debugs.size() = %d",
+    INFO("dump_state()");
+    INFO("  tour = %d", api_->game_state().tour);
+    INFO("  joueur_actuel = %d", api_->game_state().joueur_actuel);
+    INFO("  historique_debugs.size() = %d",
          api_->game_state().historique_debugs.size());
     api_->game_state().dump(ss);
 }
@@ -144,12 +144,27 @@ void Rules::dump_state(std::ostream& ss) {
 /* UTILS */
 
 bool GameState::est_termine() const {
-    if (arete_prise == -1 && get_joueur_actuel() % 2 > get_joueur_actuel())
-    // TODO skip (pour Poustou)
+    if (sauts[0] > NBR_MAX_SAUT)
+    {
+        DEBUG("FIN: JOUEUR 0 MAX SAUTS");
+        players_[0]->score = -1;
+        players_[1]->score = 1;
+        return true;
+    }
+    if (sauts[1] > NBR_MAX_SAUT)
+    {
+        DEBUG("FIN: JOUEUR 1 MAX SAUTS");
+        players_[1]->score = -1;
+        players_[0]->score = 1;
+        return true;
+    }
+    
+    if (arete_prise == -1 && scores[1 - get_joueur_actuel()] < scores[get_joueur_actuel()])
     {
         // set the scores to give the victory to the good player
         players_[get_joueur_actuel()]->score = -1;
-        players_[(get_joueur_actuel()) % 2]->score = 1;  // moyen sur
+        players_[1 - (get_joueur_actuel())]->score = 1;  // moyen sur
+        DEBUG("FIN: TOUR SAUTÉ");
         return true;
     }
     return !carte.free_arete_exists() || tour > NBR_TOUR_MAX;
@@ -157,6 +172,12 @@ bool GameState::est_termine() const {
 
 // C'est fin_tour
 void GameState::tour_suivant() {
+    DEBUG("GameState::tour_suivant()");
+    if (arete_prise == -1)
+    {
+        DEBUG("  saut du joueur %d", get_joueur_actuel());
+        sauts[get_joueur_actuel()]++;
+    }
     if (JOUEUR_1 == joueur_actuel) {
         joueur_actuel = JOUEUR_2;
     } else {
@@ -176,11 +197,8 @@ void GameState::debute_tour(int joueur) {
         couleurs_a_jouer = {c1, c2};
         arete_prise = -1;
     } else {
-        couleurs_a_jouer = {-1, -1};  // TODO on reprend les couleurs du joueur
-                                      // précédent s'il pouvait jouer
+        couleurs_a_jouer = {-1, -1};
     }
-    // TODO (peut-etre pas ici, si le joueur peut pas jouer, alors malus dans le
-    // score)
     // TODO
 }
 
@@ -203,4 +221,8 @@ bool GameState::annuler() {
 void GameState::sync_score() {
     players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
     players_[get_joueur_actuel() ^ 1]->score = scores[get_joueur_actuel() ^ 1];
+}
+
+bool GameState::post_fusion() const {
+    return contraction.noeuds.size() > 0;
 }

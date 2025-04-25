@@ -282,6 +282,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
                    unsigned char couleur) {
     int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
+    st->contraction.noeuds.clear();
 
     // Modifie les valeurs des arêtes (au bord) qui sont contractées
     for (unsigned int i = 1; i < cycle.size(); i++) {
@@ -339,6 +340,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
         noeuds_concernes.begin(),
         noeuds_concernes.end());  // Choisir le premier noeud comme représentant
     // Contracter les noeuds sur le representant
+    st->contraction.representant = rep_id;
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
     noeud.set_couleur(
@@ -348,6 +350,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
             .get_couleur());
     noeud.set_polygon_amas(polygon);
     for (unsigned int n : noeuds_concernes) {
+        st->contraction.noeuds.push_back(n);
         st->carte.get_noeud(n).set_representant(rep_id);
     }
 

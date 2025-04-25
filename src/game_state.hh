@@ -22,7 +22,7 @@ struct Debug {
 };
 
 struct Contraction {
-    std::vector<int> noeuds;
+    std::vector<int> noeuds; // Garder int (et non pas unsigned) pour suivre le code généré de rules.hh
     int representant;
 };
 
@@ -37,10 +37,11 @@ class GameState final : public rules::GameState {
     std::pair<char, char> couleurs_a_jouer = {
         -1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
-    Contraction contraction;
+    Contraction contraction; //TODO vérifier que c'est bien initialisé
     std::vector<Debug> historique_debugs;
     std::array<std::vector<action_hist>, 2> historique_actions;
     std::vector<int> scores = {0, 0};
+    std::array<int, 2> sauts;
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, const std::string& tomlfile);
@@ -63,6 +64,8 @@ class GameState final : public rules::GameState {
     void sync_score();
 
     void dump(std::ostream& dumposs) const;
+
+    bool post_fusion() const;
 
    private:
     void dump_noeuds(std::ostream& os) const;

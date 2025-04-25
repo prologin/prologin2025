@@ -89,6 +89,19 @@ void Rules::at_spectator_end(rules::ClientMessenger_sptr) {
 }
 
 void Rules::player_turn() {
+    if (api_->game_state().post_fusion())
+    {
+        try {
+            std::function<void(int, std::vector<int>, int)> f = champion_post_fusion_;
+            sandbox_.execute<int, std::vector<int>, int>(f,
+                api_->game_state().get_joueur_actuel() + 1,
+                api_->game_state().contraction.noeuds,
+                api_->game_state().arete_prise);
+
+        } catch (utils::SandboxTimeout&) {
+            FATAL("player_turn: timeout");
+        }
+    }
     try {
         sandbox_.execute(champion_jouer_tour_);
     } catch (utils::SandboxTimeout&) {

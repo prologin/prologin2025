@@ -72,6 +72,7 @@ carte Api::info_carte() {
 }
 
 paire_couleurs Api::info_couleur_a_jouer() {
+    DEBUG("Api::info_couleur_a_jouer()");
     return {game_state_->couleurs_a_jouer.first,
             game_state_->couleurs_a_jouer.second};
 }
@@ -121,6 +122,9 @@ std::vector<arete> Api::aretes_libres() {
 std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs) {
     std::vector<int> ars1 = game_state_->carte.free_aretes(couleurs.couleur_0);
     std::vector<int> ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
+    DEBUG("Api::aretes_libres({%d, %d})", couleurs.couleur_0, couleurs.couleur_1);
+    DEBUG("  nbr aretes 1 : %d", ars1.size());
+    DEBUG("  nbr aretes 2 : %d", ars2.size());
     std::vector<arete> ret;
     for (int a : ars1) {
         ret.push_back(info_arete(a));

@@ -17,8 +17,15 @@ void jouer_tour(void)
     debug_position(pos, CAILLOU_BLEU);
     arete_array aretes = aretes_a_jouer(info_couleur_a_jouer());
     if (aretes.length == 0)
+    {
+        printf("0 arete\n");
         return;
-    capturer_arete(aretes.items[0].id_arete);
+    }
+    printf("CAPTURE arete = %d\narete = ", aretes.items[0].id_arete);
+    afficher_arete(aretes.items[0]);
+    int r = capturer_arete(aretes.items[0].id_arete);
+    printf("Valeur (int) retour de la capture d'arete %d\n", r);
+    afficher_erreur(r);
     // TODO
 }
 

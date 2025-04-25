@@ -17,16 +17,18 @@ bool checkNoeuds(const Noeud& node_zero,
     int count_one = 0;
 
     for (const Arete& arete : aretes) {
-        if (arete.get_noeuds().first.get_id() == node_zero.get_id() ||
-            arete.get_noeuds().second.get_id() == node_zero.get_id()) {
+        if ((arete.get_noeuds().first.get_id() == node_zero.get_id() ||
+            arete.get_noeuds().second.get_id() == node_zero.get_id()) &&
+            (arete.get_proprietaire() == JOUEUR_1 || arete.get_proprietaire() == JOUEUR_2)) {
             count_zero++;
             if (count_zero >= 2) {
                 return false;
             }
         }
 
-        if (arete.get_noeuds().first.get_id() == node_one.get_id() ||
-            arete.get_noeuds().second.get_id() == node_one.get_id()) {
+        if ((arete.get_noeuds().first.get_id() == node_one.get_id() ||
+            arete.get_noeuds().second.get_id() == node_one.get_id()) &&
+            (arete.get_proprietaire() == JOUEUR_1 || arete.get_proprietaire() == JOUEUR_2)) {
             count_one++;
             if (count_one >= 2) {
                 return false;
@@ -47,6 +49,12 @@ int ActionCapturerArete::check(const GameState& st) const {
         return DEJA_CAPTURE;
     if (arete.is_part_of_cluster())
         return ARETE_INVALIDE;
+    // Verify that the noeuds can have one more arete
+    const Noeud& node_zero = arete.get_noeuds().first;
+    const Noeud& node_one = arete.get_noeuds().second;
+    const std::vector<Arete> aretes = st.carte.get_aretes();
+    if (!checkNoeuds(node_zero, node_one, aretes))
+        return NOEUD_INVALIDE;
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1) {
         // On joue la couleur qu'on veut
         return OK;
@@ -56,12 +64,6 @@ int ActionCapturerArete::check(const GameState& st) const {
             arete.get_couleur() != st.couleurs_a_jouer.second) {
             return COULEUR_INVALIDE;
         }
-        // Verify that the noeuds can have one more arete
-        const Noeud& node_zero = arete.get_noeuds().first;
-        const Noeud& node_one = arete.get_noeuds().second;
-        const std::vector<Arete> aretes = st.carte.get_aretes();
-        if (!checkNoeuds(node_zero, node_one, aretes))
-            return NOEUD_INVALIDE;
 
         if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first) &&
             !st.carte.free_arete_exists(st.couleurs_a_jouer.second))

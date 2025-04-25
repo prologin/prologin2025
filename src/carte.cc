@@ -5,15 +5,6 @@
 
 #include "contraction.hh"
 
-int get_slice_index(const std::string& line, int index) {
-    while (index < line.length()) {
-        if (line[index] == ' ' || line[index] == '\0' || line[index] == '\n')
-            return index;
-        index++;
-    }
-    // TODO return what?
-}
-
 Carte::Carte(std::vector<Noeud>&& noeuds, std::vector<Arete>&& aretes)
     : noeuds(std::move(noeuds)), aretes(std::move(aretes)) {}
 
@@ -130,23 +121,24 @@ bool Carte::free_noeud(unsigned int id) const {
     return true;
 }
 
-std::vector<int> Carte::free_aretes(unsigned char couleur) const {
+std::vector<int> Carte::free_aretes(char couleur) const {
     std::vector<int> ars;
+    DEBUG("Carte::free_aretes(%d)", couleur);
     for (Arete a : aretes) {
-        if (a.get_couleur() == couleur &&
+        if ((a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()) &&
             a.get_proprietaire() != JOUEUR_1 &&
-            a.get_proprietaire() != JOUEUR_2) {
+            a.get_proprietaire() != JOUEUR_2) || couleur == -1) {
             ars.push_back(a.get_id());
         }
     }
     return ars;
 }
 
-bool Carte::free_arete_exists(unsigned char couleur) const {
+bool Carte::free_arete_exists(char couleur) const {
     for (Arete a : aretes)
-        if (a.get_couleur() == couleur &&
+        if ((a.get_couleur() == couleur || couleur == -1) &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()) &&
             a.get_proprietaire() != JOUEUR_1 &&
