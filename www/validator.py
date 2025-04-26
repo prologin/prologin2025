@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 
-from sys import stdin
+from sys import stdin, stderr
 from tomllib import load as toml_chargement
 from typing import List
 
@@ -121,6 +121,10 @@ def valide_carte(carte):
 
 
 if __name__ == "__main__":
-    stdin_binary = stdin.buffer
-    toml = toml_chargement(stdin_binary)
-    valide_carte(toml)
+    try:
+        stdin_binary = stdin.buffer
+        toml = toml_chargement(stdin_binary)
+        valide_carte(toml)
+    except Exception as e:
+        print(f"Erreur : {e}", file=stderr)
+        exit(1)
