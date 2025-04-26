@@ -52,5 +52,5 @@ const std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const {
 }
 
 bool Arete::is_part_of_cluster() const {
-    return noeud0.is_part_of_cluster() && noeud1.is_part_of_cluster();
+    return proprietaire == INEXISTANT && noeud0.get_representant_id() == noeud1.get_representant_id();  // Actually just INEXISTANT is enough...
 }

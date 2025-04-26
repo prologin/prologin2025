@@ -50,8 +50,16 @@ int ActionCapturerArete::check(const GameState& st) const {
     if (arete.is_part_of_cluster())
         return ARETE_INVALIDE;
     // Verify that the noeuds can have one more arete
+
     const Noeud& node_zero = arete.get_noeuds().first;
     const Noeud& node_one = arete.get_noeuds().second;
+
+    // Vérifie que les deux noeuds sont dans un amas différent
+    if (node_zero.get_representant_id() == node_one.get_representant_id()) {
+        return NOEUD_INVALIDE;
+    }
+
+    // Verify that the noeuds can have one more arete
     const std::vector<Arete> aretes = st.carte.get_aretes();
     if (!checkNoeuds(node_zero, node_one, aretes))
         return NOEUD_INVALIDE;
