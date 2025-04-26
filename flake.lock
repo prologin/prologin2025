@@ -81,11 +81,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1745667449,
-        "narHash": "sha256-wLXXozUQU16lGE0gRfP1eSTY219+kxfIWfIcyNh/mP8=",
+        "lastModified": 1745697543,
+        "narHash": "sha256-ai9AYlmoiVvGZAV3grEVIGOGgraUOs2ig/5rmODoTVQ=",
         "ref": "refs/heads/main",
-        "rev": "9fe37b78cd97d4bbc9ba2b740100569292c5c785",
-        "revCount": 915,
+        "rev": "b369cea559efa1ea61c17343ed4ae4a9cd38ee37",
+        "revCount": 916,
         "type": "git",
         "url": "https://gitlab.com/prologin/tech/tools/stechec2.git"
       },
