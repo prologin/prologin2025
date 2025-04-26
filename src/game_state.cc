@@ -112,8 +112,9 @@ void GameState::dump_contraction(std::ostream& dumposs) const {
     if (contraction.noeuds.size() > 0) {
         dumposs << "representant=" << contraction.representant;
         dumposs << ", noeuds=";
-        for (int n : contraction.noeuds) {
-            dumposs << n << ", ";
+        dumposs << contraction.noeuds[0];
+        for (size_t i = 1; i < contraction.noeuds.size(); i++) {
+            dumposs <<", " << contraction.noeuds[i];
         }
     }
     dumposs << "}";
