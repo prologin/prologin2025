@@ -111,11 +111,12 @@ void GameState::dump_contraction(std::ostream& dumposs) const {
     dumposs << "Historique_contraction={";
     if (contraction.noeuds.size() > 0) {
         dumposs << "representant=" << contraction.representant;
-        dumposs << ", noeuds=";
+        dumposs << ", noeuds=[";
         dumposs << contraction.noeuds[0];
         for (size_t i = 1; i < contraction.noeuds.size(); i++) {
             dumposs <<", " << contraction.noeuds[i];
         }
+        dumposs << "]";
     }
     dumposs << "}";
 }
