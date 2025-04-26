@@ -209,6 +209,9 @@ void GameState::debute_tour(int joueur) {
         couleurs_a_jouer = {-1, -1};
     }
     arete_prise = -1;
+
+    contraction.noeuds.clear();
+    contraction.representant = -1;
     // TODO
 }
 

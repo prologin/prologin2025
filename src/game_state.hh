@@ -37,7 +37,7 @@ class GameState final : public rules::GameState {
     std::pair<char, char> couleurs_a_jouer = {
         -1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
-    Contraction contraction; //TODO vérifier que c'est bien initialisé
+    Contraction contraction = {};
     std::vector<Debug> historique_debugs;
     std::array<std::vector<action_hist>, 2> historique_actions;
     std::vector<int> scores = {0, 0};
