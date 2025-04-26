@@ -3,9 +3,11 @@
 
 #pragma once
 
+#include <filesystem>
+#include <fstream>
+
 #include <gtest/gtest.h>
 
-#include <fstream>
 #include <rules/player.hh>
 
 #include "../api.hh"
@@ -33,10 +35,24 @@ protected:
     void SetUp() override {
         utils::Logger::get().level() = utils::Logger::DEBUG_LEVEL;
         const auto players = make_players(PLAYER_ID_1, PLAYER_ID_2);
-        std::string is{"santeny.toml"};
-        auto st = std::make_unique<GameState>(players, is);
+        auto maps = resolve_maps_path() / "santeny.toml";
+
+        if (!std::filesystem::exists(maps)) {
+            throw std::runtime_error(std::filesystem::absolute(maps).string() + " doesn't exists");
+        }
+
+        auto st = std::make_unique<GameState>(players, maps);
         api = std::make_unique<Api>(std::move(st), players[0]);
     }
 
     std::unique_ptr<Api> api;
+private:
+    std::filesystem::path resolve_maps_path() {
+        // MAPS_DIR is environnement variable set by cmake/ctest
+        const char *maps_dir = getenv("MAPS_DIR");
+        if (maps_dir == nullptr) {
+            return std::filesystem::current_path();
+        }
+        return maps_dir;
+    }
 };

@@ -2,50 +2,89 @@
   description = "Prologin 2025 Final Game";
 
   inputs = {
-    stechec2.url = "git+https://gitlab.com/prologin/tech/tools/stechec2.git?ref=lagg/python-update";
+    stechec2.url = "git+https://gitlab.com/prologin/tech/tools/stechec2.git";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
+    futils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { stechec2, nixpkgs, ... }:
-    let
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "x86_64-darwin"
-        "aarch64-darwin" ];
-      forAllSystems = nixpkgs.lib.genAttrs systems;
-
-      overlay = final: prev: rec {
-        prologin2025 = final.mkStechec2Game {
+  outputs = {
+    self,
+    stechec2,
+    nixpkgs,
+    futils,
+    ...
+  }: let
+    supportedSystems = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "x86_64-darwin"
+      "aarch64-darwin"
+    ];
+  in (
+    {
+      overlays.default = final: prev: let
+        libStechec2 = stechec2.lib.stechec2 {pkgs = final;};
+      in {
+        prologin2025 = libStechec2.mkStechec2Game {
           name = "prologin2025";
-          game = ./.;
-          version = "1.0";
-        };
-
-        prologin2025-front = final.callPackage ./gui/front { };
-        prologin2025-yml = final.stdenv.mkDerivation {
-          name = "prologin2025-yml";
           src = ./.;
-          installPhase = ''
-            mkdir $out
-            cp $src/prologin2025.yml $out
-          '';
+          doCheck = false;
         };
-        # prologin2025-spectator = final.callPackage ./gui/spectator {
-        #   prologin2025-front = final.prologin2025-front;
-        #   prologin2025-yml = final.prologin2025-yml;
-        # };
+        prologin2025-front = final.callPackage ./gui/front {};
       };
+    }
+    // (futils.lib.eachSystem supportedSystems (system: let
+      php-overlay = final: prev: {
+        php-unwrapped-prologin = final.php.unwrapped.overrideAttrs (attrs: {
+          configureFlags = attrs.configureFlags ++ ["--enable-embed"];
+        });
+      };
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [stechec2.overlays.default self.overlays.default php-overlay];
+      };
+    in {
+      formatter = pkgs.alejandra;
+      packages = {
+        inherit (pkgs) prologin2025 prologin2025-front;
+      };
+      devShells.default = with pkgs;
+        mkShell {
+          inputsFrom = [prologin2025-front];
+          buildInputs = [
+            cmake
+            cppzmq
+            gflags
+            gtest
+            libsodium
 
-    in
-      let
-        pkgs = (system: import nixpkgs {
-          inherit system;
-          overlays = [ stechec2.overlay overlay ];
-        });
-      in rec {
-        packages = forAllSystems (system: {
-          inherit (pkgs system) prologin2025 prologin2025-yml prologin2025-front; # prologin2025-spectator;
-        });
-      };
+            # game
+            prologin2025
+            stechec2-all
+
+            # languages
+            python3
+            pkg-config
+            glib
+            php-unwrapped-prologin.dev
+            libxml2
+            systemd
+            libargon2
+            pcre2
+            ncurses
+            mono
+            maven
+            gnumake
+            ocaml
+            rustc
+            cargo
+            nodejs
+            jdk8
+            ghc
+            spidermonkey_128
+            gcc
+          ];
+        };
+    }))
+  );
 }

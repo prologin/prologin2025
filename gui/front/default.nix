@@ -1,5 +1,10 @@
-{ stdenv, fetchYarnDeps, yarnConfigHook, yarnBuildHook, nodejs }:
-
+{
+  stdenv,
+  fetchYarnDeps,
+  yarnConfigHook,
+  yarnBuildHook,
+  nodejs,
+}:
 stdenv.mkDerivation rec {
   pname = "prologin2025-front";
   version = "1.0.0";
