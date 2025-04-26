@@ -9,7 +9,8 @@ Noeud::Noeud(unsigned int id,
       gain(gain),
       representant(id),
       coord(coord),
-      polygon_amas{} {
+      polygon_amas{},
+      voisins_amas{nullptr, nullptr} {
     polygon_amas.push_back(this);
 }
 
@@ -63,4 +64,22 @@ std::vector<Noeud*> Noeud::get_polygon_amas() const {
 
 void Noeud::set_polygon_amas(std::vector<Noeud*> polygon) {
     polygon_amas = polygon;
+}
+
+std::array<Noeud*, 2> Noeud::get_voisins_amas() const {
+    return voisins_amas;
+}
+
+void Noeud::reset_voisins_amas() {
+    voisins_amas = {nullptr, nullptr};
+}
+
+void Noeud::add_voisins_amas(Noeud* voisin) {
+    if (voisins_amas[0] == nullptr) {
+        voisins_amas[0] = voisin;
+    } else if (voisins_amas[1] == nullptr) {
+        voisins_amas[1] = voisin;
+    } else {
+        throw std::out_of_range("Noeud::add_voisins_amas: pas de place dans les voisins");
+    }
 }
