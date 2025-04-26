@@ -83,3 +83,7 @@ void Noeud::add_voisins_amas(Noeud* voisin) {
         throw std::out_of_range("Noeud::add_voisins_amas: pas de place dans les voisins");
     }
 }
+
+bool Noeud::is_noeud_voisin(const Noeud* voisin) const {
+    return (voisins_amas[0] == voisin || voisins_amas[1] == voisin);
+}

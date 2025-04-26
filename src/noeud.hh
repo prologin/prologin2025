@@ -45,4 +45,5 @@ class Noeud {
     std::array<Noeud*, 2> get_voisins_amas() const;
     void reset_voisins_amas();
     void add_voisins_amas(Noeud* voisin);
+    bool is_noeud_voisin(const Noeud* voisin) const;
 };

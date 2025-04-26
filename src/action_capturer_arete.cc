@@ -44,6 +44,14 @@ int ActionCapturerArete::check(const GameState& st) const {
         return ARETE_INVALIDE;
     }
 
+    // Check if the two amas are already connected
+    if (repr_zero.is_noeud_voisin(&repr_one)) {
+        return ARETE_INVALIDE;
+    }
+    if (repr_one.is_noeud_voisin(&repr_zero)) {
+        return ARETE_INVALIDE;
+    }
+
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1) {
         // On joue la couleur qu'on veut
         return OK;
