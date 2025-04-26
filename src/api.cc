@@ -121,7 +121,9 @@ std::vector<arete> Api::aretes_libres() {
 
 std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs) {
     std::vector<int> ars1 = game_state_->carte.free_aretes(couleurs.couleur_0);
-    std::vector<int> ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
+    std::vector<int> ars2;
+    if (couleurs.couleur_0 != couleurs.couleur_1)
+        ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
     DEBUG("Api::aretes_a_jouer({%d, %d})", couleurs.couleur_0, couleurs.couleur_1);
     DEBUG("  nbr aretes 1 : %d", ars1.size());
     DEBUG("  nbr aretes 2 : %d", ars2.size());

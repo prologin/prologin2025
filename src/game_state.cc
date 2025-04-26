@@ -193,18 +193,21 @@ void GameState::tour_suivant() {
 }
 
 void GameState::debute_tour(int joueur) {
-    INFO("DEBUTE TOUR(tour = %d, joueur_actuel = %d)", tour, joueur_actuel);
+    DEBUG("debute_tour(joueur = %d)", joueur_actuel);
+    DEBUG("  tour = %d, ", tour);
     tour++;  // Conseil du wiki
     historique_debugs.clear();
     if (arete_prise != -1) {
         Arete prec = carte.get_arete(arete_prise);
         char c1 = prec.get_noeuds().first.get_couleur();
         char c2 = prec.get_noeuds().second.get_couleur();
+        DEBUG("  c1 = %d", c1);
+        DEBUG("  c2 = %d", c1);
         couleurs_a_jouer = {c1, c2};
-        arete_prise = -1;
     } else {
         couleurs_a_jouer = {-1, -1};
     }
+    arete_prise = -1;
     // TODO
 }
 

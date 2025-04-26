@@ -127,8 +127,8 @@ std::vector<int> Carte::free_aretes(char couleur) const {
     for (Arete a : aretes) {
         if ((a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id()) &&
-            a.get_proprietaire() == PERSONNE) || couleur == -1) {
+            free_noeud(a.get_noeuds().second.get_id()) || couleur == -1) &&
+            a.get_proprietaire() == PERSONNE) {
             ars.push_back(a.get_id());
         }
     }
@@ -140,8 +140,7 @@ bool Carte::free_arete_exists(char couleur) const {
         if ((a.get_couleur() == couleur || couleur == -1) &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()) &&
-            a.get_proprietaire() != JOUEUR_1 &&
-            a.get_proprietaire() != JOUEUR_2) {
+            a.get_proprietaire() == PERSONNE) {
             return true;
         }
     return false;
