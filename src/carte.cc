@@ -125,9 +125,9 @@ std::vector<int> Carte::free_aretes(char couleur) const {
     std::vector<int> ars;
     DEBUG("Carte::free_aretes(%d)", couleur);
     for (Arete a : aretes) {
-        if ((a.get_couleur() == couleur &&
+        if (((a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id()) || couleur == -1) &&
+            free_noeud(a.get_noeuds().second.get_id())) || couleur == -1) &&
             a.get_proprietaire() == PERSONNE) {
             ars.push_back(a.get_id());
         }
