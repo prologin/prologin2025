@@ -128,8 +128,7 @@ std::vector<int> Carte::free_aretes(char couleur) const {
         if ((a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()) &&
-            a.get_proprietaire() != JOUEUR_1 &&
-            a.get_proprietaire() != JOUEUR_2) || couleur == -1) {
+            a.get_proprietaire() == PERSONNE) || couleur == -1) {
             ars.push_back(a.get_id());
         }
     }
