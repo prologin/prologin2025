@@ -75,6 +75,8 @@ void GameState::dump_aretes(std::ostream& os) const {
         os << arete.get_noeuds().second.get_id() << " ";
         if (arete.get_proprietaire() == PERSONNE)
             os << arete.get_proprietaire() << " ";
+        else if (arete.get_proprietaire() == INEXISTANT)
+            os << -1 << " ";
         else
             os << arete.get_proprietaire() - JOUEUR_1 + 1 << " ";
         os << arete.is_part_of_cluster() << "\n";
@@ -158,7 +160,10 @@ bool GameState::est_termine() const {
         players_[0]->score = 1;
         return true;
     }
-    
+
+    DEBUG("SCORE J1 = %d", scores[0]);
+    DEBUG("SCORE J2 = %d", scores[1]);
+
     if (arete_prise == -1 && scores[1 - get_joueur_actuel()] < scores[get_joueur_actuel()])
     {
         // set the scores to give the victory to the good player
