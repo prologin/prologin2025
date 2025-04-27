@@ -24,6 +24,7 @@ def on_segment(p, q, r):
         min(p[1], r[1]) < q[1] < max(p[1], r[1])
     )
 
+
 def is_endpoint(p1, q1, p2, q2):
     return (
         (p1[0] == p2[0] and p1[1] == p2[1]) or
@@ -31,6 +32,7 @@ def is_endpoint(p1, q1, p2, q2):
         (q1[0] == p2[0] and q1[1] == p2[1]) or
         (q1[0] == q2[0] and q1[1] == q2[1])
     )
+
 
 def orientation(p, q, r):
     val = (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])
@@ -40,6 +42,7 @@ def orientation(p, q, r):
         return 1
     else:
         return 2
+
 
 def segments_intersect(p1, q1, p2, q2):
     o1 = orientation(p1, q1, p2)
@@ -63,7 +66,6 @@ def segments_intersect(p1, q1, p2, q2):
         return True
 
     return False  # No valid intersection
-
 
 
 def lire_noeuds(noeuds):
@@ -180,8 +182,7 @@ def valide_carte(carte):
             D = coords[id4]
             if segments_intersect(A, B, C, D):
                 print(A, B, C, D)
-                raise ValueError(f"Les arêtes n°{i} et n°{j} entrent en colision.")
-    # TODO verifier que les arêtes ne se superposent pas
+                raise ValueError(f"Les arêtes n°{i} et n°{j} entrent en colision.") 
 
 
 if __name__ == "__main__":
