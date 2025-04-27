@@ -17,6 +17,55 @@ NBR_COULEUR_MIN = 1
 NBR_COULEUR_MAX = 10
 
 
+# Transpilé par Mistral depuis le code du Front
+def on_segment(p, q, r):
+    return (
+        min(p[0], r[0]) < q[0] < max(p[0], r[0]) and
+        min(p[1], r[1]) < q[1] < max(p[1], r[1])
+    )
+
+def is_endpoint(p1, q1, p2, q2):
+    return (
+        (p1[0] == p2[0] and p1[1] == p2[1]) or
+        (p1[0] == q2[0] and p1[1] == q2[1]) or
+        (q1[0] == p2[0] and q1[1] == p2[1]) or
+        (q1[0] == q2[0] and q1[1] == q2[1])
+    )
+
+def orientation(p, q, r):
+    val = (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])
+    if val == 0:
+        return 0
+    elif val > 0:
+        return 1
+    else:
+        return 2
+
+def segments_intersect(p1, q1, p2, q2):
+    o1 = orientation(p1, q1, p2)
+    o2 = orientation(p1, q1, q2)
+    o3 = orientation(p2, q2, p1)
+    o4 = orientation(p2, q2, q1)
+
+    # General intersection case
+    if o1 != o2 and o3 != o4:
+        if not is_endpoint(p1, q1, p2, q2):
+            return True
+
+    # Special case: Collinear points lying on the segment (excluding endpoints)
+    if o1 == 0 and on_segment(p1, p2, q1):
+        return True
+    if o2 == 0 and on_segment(p1, q2, q1):
+        return True
+    if o3 == 0 and on_segment(p2, p1, q2):
+        return True
+    if o4 == 0 and on_segment(p2, q1, q2):
+        return True
+
+    return False  # No valid intersection
+
+
+
 def lire_noeuds(noeuds):
     i = 0
     couleurs = set()
@@ -74,6 +123,7 @@ def lire_noeuds(noeuds):
 def lire_aretes(aretes, nbr_noeuds):
     i = 0
     couleurs = set()
+    binoms = []
     for ligne in aretes.split("\n"):
         arete = ligne.split(" ")
         if len(arete) == 1 and len(arete[0]) == 0:
@@ -100,12 +150,15 @@ def lire_aretes(aretes, nbr_noeuds):
         if id1 == id2:
             raise ValueError(f"L'arête n°{i} relie deux fois le même noeud.")
         
+        binoms.append((id1, id2))
         i += 1
 
     # Continguiété des couleurs
     for i in range(len(couleurs)):
         if i not in couleurs:
             raise ValueError(f"Les couleurs doivent être contiguës")
+    
+    return binoms
 
 
 def valide_carte(carte):
@@ -116,7 +169,18 @@ def valide_carte(carte):
         if cle not in cles:
             raise ValueError(f"La table {cle} n'est pas reconnue.")
     coords = lire_noeuds(carte["Carte"]["Noeuds"])
-    lire_aretes(carte["Carte"]["Aretes"], len(coords))
+    aretes = lire_aretes(carte["Carte"]["Aretes"], len(coords))
+    for i in range(len(aretes)):
+        for j in range(i + 1, len(aretes)):
+            id1, id2 = aretes[i]
+            id3, id4 = aretes[j]
+            A = coords[id1]
+            B = coords[id2]
+            C = coords[id3]
+            D = coords[id4]
+            if segments_intersect(A, B, C, D):
+                print(A, B, C, D)
+                raise ValueError(f"Les arêtes n°{i} et n°{j} entrent en colision.")
     # TODO verifier que les arêtes ne se superposent pas
 
 
