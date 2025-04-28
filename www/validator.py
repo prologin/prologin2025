@@ -110,9 +110,9 @@ def lire_noeuds(noeuds):
         raise ValueError(f"Le nombre de noeuds doivent être dans l'interval [{NBR_MIN_NOEUDS, NBR_MAX_NOEUDS}].")
     
     # Continguiété des couleurs
-    for i in range(len(couleurs)):
-        if i not in couleurs:
-            raise ValueError(f"Les couleurs doivent être contiguës")
+    # for i in range(len(couleurs)):
+    #     if i not in couleurs:
+    #         raise ValueError(f"Les couleurs doivent être contiguës")
     
     # Coordonnees non superposé
     for i in range(len(coordonnees)):
@@ -156,9 +156,9 @@ def lire_aretes(aretes, nbr_noeuds):
         i += 1
 
     # Continguiété des couleurs
-    for i in range(len(couleurs)):
-        if i not in couleurs:
-            raise ValueError(f"Les couleurs doivent être contiguës")
+    # for i in range(len(couleurs)):
+    #     if i not in couleurs:
+    #         raise ValueError(f"Les couleurs doivent être contiguës")
     
     return binoms
 
