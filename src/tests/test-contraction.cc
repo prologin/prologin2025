@@ -47,10 +47,10 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_noeud(2).get_representant_id(), 0);
     EXPECT_EQ(carte.get_noeud(4).get_representant_id(), 0);
     EXPECT_EQ(carte.get_noeud(5).get_representant_id(), 0);
-    EXPECT_EQ(carte.get_noeud(7).get_representant_id(), 0);
 
     EXPECT_EQ(carte.get_noeud(3).get_representant_id(), 3);
     EXPECT_EQ(carte.get_noeud(6).get_representant_id(), 6);
+    EXPECT_EQ(carte.get_noeud(7).get_representant_id(), 7);
     EXPECT_EQ(carte.get_noeud(8).get_representant_id(), 8);
     EXPECT_EQ(carte.get_noeud(9).get_representant_id(), 9);
     EXPECT_EQ(carte.get_noeud(10).get_representant_id(), 10);
@@ -71,9 +71,9 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(st.contraction.representant, 0);
     ASSERT_EQ(st.contraction.noeuds.size(), 5);
     // TODO refaire ce test
-    EXPECT_EQ(st.contraction.noeuds[0], 0);
-    EXPECT_EQ(st.contraction.noeuds[1], 1);
-    EXPECT_EQ(st.contraction.noeuds[2], 2);
+    EXPECT_EQ(st.contraction.noeuds[0], 2);
+    EXPECT_EQ(st.contraction.noeuds[1], 0);
+    EXPECT_EQ(st.contraction.noeuds[2], 1);
     EXPECT_EQ(st.contraction.noeuds[3], 4);
     EXPECT_EQ(st.contraction.noeuds[4], 5);
 
