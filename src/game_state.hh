@@ -36,7 +36,7 @@ class GameState final : public rules::GameState {
     std::vector<Debug> historique_debugs;
     std::array<std::vector<action_hist>, 2> historique_actions;
     std::vector<int> scores = {0, 0};
-    std::array<int, 2> sauts;
+    std::array<int, 2> sauts = {0, 0};
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, const std::string& tomlfile);
