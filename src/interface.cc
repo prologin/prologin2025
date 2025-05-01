@@ -147,6 +147,10 @@ extern "C" void api_afficher_action_hist(action_hist v) {
     api->afficher_action_hist(v);
 }
 
+extern "C" void api_afficher_fusion(fusion v) {
+    api->afficher_fusion(v);
+}
+
 std::ostream& operator<<(std::ostream& os, erreur v) {
     switch (v) {
         case OK:
