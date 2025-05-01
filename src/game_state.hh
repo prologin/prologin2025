@@ -52,7 +52,7 @@ class GameState final : public rules::GameState {
 
     unsigned char get_joueur_actuel() const;
 
-    [[nodiscard]] bool est_termine() const;
+    [[nodiscard]] bool est_termine();
     void tour_suivant();
     void debute_tour(int joueur);
     bool annuler();
@@ -68,4 +68,6 @@ class GameState final : public rules::GameState {
     void dump_carte(std::ostream& dumposs) const;
     void dump_debug(std::ostream& dumposs) const;
     void dump_contraction(std::ostream& dumposs) const;
+
+    void set_scores(int joueur);
 };

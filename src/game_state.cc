@@ -147,19 +147,27 @@ void Rules::dump_state(std::ostream& ss) {
 
 /* UTILS */
 
-bool GameState::est_termine() const {
+void GameState::set_scores(int joueur_gagnant)
+{
+    if (scores[joueur_gagnant] > scores[1 - joueur_gagnant])
+        return;
+    
+    int tmp = scores[joueur_gagnant];
+    scores[joueur_gagnant] = scores[1 - joueur_gagnant];
+    scores[1 - joueur_gagnant] = tmp;
+}
+
+bool GameState::est_termine() {
     if (sauts[0] > NBR_MAX_SAUT)
     {
         DEBUG("FIN: JOUEUR 0 MAX SAUTS");
-        players_[0]->score = -1;
-        players_[1]->score = 1;
+        set_scores(1);
         return true;
     }
     if (sauts[1] > NBR_MAX_SAUT)
     {
         DEBUG("FIN: JOUEUR 1 MAX SAUTS");
-        players_[1]->score = -1;
-        players_[0]->score = 1;
+        set_scores(-1);
         return true;
     }
 
@@ -169,8 +177,9 @@ bool GameState::est_termine() const {
     if (arete_prise == -1 && scores[1 - get_joueur_actuel()] < scores[get_joueur_actuel()])
     {
         // set the scores to give the victory to the good player
-        players_[get_joueur_actuel()]->score = -1;
-        players_[1 - (get_joueur_actuel())]->score = 1;  // moyen sur
+        set_scores(1 - get_joueur_actuel());
+        players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
+        players_[1 - (get_joueur_actuel())]->score = scores[1 - get_joueur_actuel()];
         DEBUG("FIN: TOUR SAUTÉ");
         return true;
     }
