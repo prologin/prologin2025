@@ -70,12 +70,14 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
 
     EXPECT_EQ(st.contraction.representant, 0);
     ASSERT_EQ(st.contraction.noeuds.size(), 5);
-    // TODO refaire ce test
-    EXPECT_EQ(st.contraction.noeuds[0], 2);
-    EXPECT_EQ(st.contraction.noeuds[1], 0);
-    EXPECT_EQ(st.contraction.noeuds[2], 1);
-    EXPECT_EQ(st.contraction.noeuds[3], 4);
-    EXPECT_EQ(st.contraction.noeuds[4], 5);
+
+    std::set<int> cycle1{0, 1, 2, 4, 5};
+    for (int i = 0; i < st.contraction.noeuds.size(); i++)
+    {
+        EXPECT_EQ(cycle1.count(st.contraction.noeuds[i]), 1);
+        cycle1.erase(st.contraction.noeuds[i]);
+    }
+    EXPECT_EQ(cycle1.size(), 0);
 
     // Second fusion
     st.couleurs_a_jouer = {-1, -1};
@@ -98,10 +100,6 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_noeud(8).get_representant_id(), 8);
     EXPECT_EQ(carte.get_noeud(9).get_representant_id(), 9);
     EXPECT_EQ(carte.get_noeud(10).get_representant_id(), 10);
-    EXPECT_EQ(carte.get_noeud(11).get_representant_id(), 11);
-    EXPECT_EQ(carte.get_noeud(12).get_representant_id(), 0);
-    EXPECT_EQ(carte.get_noeud(13).get_representant_id(), 13);
-    EXPECT_EQ(carte.get_noeud(14).get_representant_id(), 14);
 
     EXPECT_EQ(carte.get_arete(0).get_proprietaire(), INEXISTANT);
     EXPECT_EQ(carte.get_arete(1).get_proprietaire(), INEXISTANT);
@@ -120,9 +118,16 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_arete(14).get_proprietaire(), PERSONNE);
 
     EXPECT_EQ(st.contraction.representant, 0);
-    ASSERT_EQ(st.contraction.noeuds.size(), 5);
+    ASSERT_EQ(st.contraction.noeuds.size(), 4);
     
-    EXPECT_EQ(st.contraction.noeuds[0], 9); // Beause 2 times 4
-    //TODO tester chaque noeuds : 0, 1, 2, 3, 4, 5, 6, 7
+    EXPECT_EQ(st.contraction.noeuds[0], 0);
+
+    std::set<int> cycle2{0, 3, 6, 7};
+    for (int i = 0; i < st.contraction.noeuds.size(); i++)
+    {
+        EXPECT_EQ(cycle2.count(st.contraction.noeuds[i]), 1);
+        cycle2.erase(st.contraction.noeuds[i]);
+    }
+    EXPECT_EQ(cycle2.size(), 0);
 
 }

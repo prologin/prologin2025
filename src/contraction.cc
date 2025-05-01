@@ -39,17 +39,20 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
     return (crossings % 2) != 0;
 }
 
-bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon) {
+bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon)
+{
     int crossings = 0;
     ssize_t n = polygon.size();
     auto [px, py] = p.get_coord();
 
-    for (ssize_t i = 0; i < n; ++i) {
+    for (ssize_t i = 0; i < n; ++i)
+    {
         const Noeud* a = polygon[i];
 
         // it's important to check this, otherwise the result is
         // not deterministic for points on the edge of the polygon
-        if (a->get_id() == p.get_id()) {
+        if (a->get_id() == p.get_id())
+        {
             return false;
         }
 
@@ -58,10 +61,12 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon) {
         auto [ax, ay] = a->get_coord();
         auto [bx, by] = b->get_coord();
 
-        if ((ay > py) != (by > py)) {
+        if ((ay > py) != (by > py))
+        {
             double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
 
-            if (intersectionX >= px) {
+            if (intersectionX >= px)
+            {
                 crossings++;
             }
         }
@@ -172,9 +177,9 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
  * This function should return a fully correct polygon, that means really the
  * outer border of the merging cycle : vector of id of noeud
  */
-std::vector<Noeud*> get_polygon_from_cycle(
-    GameState* st,
-    const std::vector<unsigned int> cycle) {
+std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
+                                           const std::vector<unsigned int> cycle)
+{
     // Find pseudo polygon (sections from amas might not be correct in that
     // polygon, that's fixed just after)...
     Noeud& noeud0 = st->carte.get_noeud(cycle[0]);
@@ -182,15 +187,18 @@ std::vector<Noeud*> get_polygon_from_cycle(
     std::vector<Noeud*> pseudo_polygon;
     pseudo_polygon.push_back(&noeud0);
 
-    for (unsigned int i = 1; i < cycle.size(); i++) {
+    for (unsigned int i = 1; i < cycle.size(); i++)
+    {
         Noeud* last = pseudo_polygon.back();
         Noeud& noeud = st->carte.get_noeud(cycle[i]);
 
-        if (last->get_polygon_amas().size() ==
-            1) {  // Last one was a single node, so the path between it and the
+        if (last->get_polygon_amas().size() == 1)
+        {  // Last one was a single node, so the path between it and the
             // next one is simple
             pseudo_polygon.push_back(&noeud);
-        } else {  // Last one was a bout of an amas, so we need to find a path
+        }
+        else
+        {  // Last one was a bout of an amas, so we need to find a path
             // in the amas from the last one to the next one (amas + 1)
             std::vector<Noeud*> middle = find_shortest_path(st, *last, noeud);
             pseudo_polygon.insert(pseudo_polygon.end(), middle.begin(),
@@ -201,18 +209,23 @@ std::vector<Noeud*> get_polygon_from_cycle(
     // ... it's fixed here, for each amas choose between the 2 possibilities
     Noeud* beginning = nullptr;
     unsigned int beginning_i = 0;
-    for (unsigned int i = 0; i < pseudo_polygon.size(); i++) {
+    for (unsigned int i = 0; i < pseudo_polygon.size(); i++)
+    {
         Noeud* n = pseudo_polygon[i];
         const Noeud& repr = st->carte.get_noeud(n->get_representant_id());
 
-        if (repr.get_polygon_amas().size() == 1) {
+        if (repr.get_polygon_amas().size() == 1)
+        {
             continue;
-        } else if (beginning == nullptr) {
+        }
+        else if (beginning == nullptr)
+        {
             beginning_i = i;
             beginning = n;
-        } else if (i + 1 < pseudo_polygon.size() &&
-                   pseudo_polygon[i + 1]->get_representant_id() !=
-                       n->get_representant_id()) {
+        }
+        else if (i + 1 < pseudo_polygon.size() &&
+                   pseudo_polygon[i + 1]->get_representant_id() != n->get_representant_id())
+            {
             // Choose path between beginning and n
             unsigned int bout_min = std::min(beginning->get_id(), n->get_id());
             unsigned int bout_max = std::max(beginning->get_id(), n->get_id());
@@ -280,12 +293,17 @@ std::vector<Noeud*> get_polygon_from_cycle(
 int contract_cycle(const std::vector<unsigned int> cycle,
                    GameState* st,
                    unsigned char couleur) {
+    std::cout << "C" << std::endl;
+    for (auto n : cycle)
+        std::cout << "CYCLE" << n << std::endl;
     int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
     st->contraction.noeuds.clear();
 
     // Modifie les valeurs des arêtes (au bord) qui sont contractées
+    st->contraction.noeuds.push_back(cycle[0]);
     for (unsigned int i = 1; i < cycle.size(); i++) {
+        st->contraction.noeuds.push_back(cycle[i]);
         auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
         arete.set_proprietaire(INEXISTANT);
     }
@@ -293,10 +311,12 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     arete.set_proprietaire(INEXISTANT);
 
     // Calcul du score et du gain, sans doublon en cas d'amas (au bord)
-    for (const int node_id : cycle) {
+    for (const int node_id : cycle)
+    {
         const Noeud& noeud = st->carte.get_noeud(node_id);
 
-        if (noeud.get_representant_id() == noeud.get_id()) {
+        if (noeud.get_representant_id() == noeud.get_id())
+        {
             score_gagnee += noeud.get_gain();
             gain_nouveau_noeud += noeud.get_gain();
         }
@@ -306,9 +326,12 @@ int contract_cycle(const std::vector<unsigned int> cycle,
 
     // Récupérer tous les noeuds (internes) concernés par cette contraction
     std::unordered_set<unsigned int> noeuds_concernes;
-    for (const Noeud& n : st->carte.get_noeuds()) {
-        if (is_noeud_in_polygon(n, polygon)) {
-            if (n.get_representant_id() == n.get_id()) {
+    for (const Noeud& n : st->carte.get_noeuds())
+    {
+        if (is_noeud_in_polygon(n, polygon))
+        {
+            if (n.get_representant_id() == n.get_id())
+            {
                 gain_nouveau_noeud += n.get_gain();
             }
             noeuds_concernes.emplace(n.get_id());
@@ -317,22 +340,24 @@ int contract_cycle(const std::vector<unsigned int> cycle,
 
     // Ajouter les noeuds du polygone (bords dont noeuds déjà contractés) aux
     // noeuds concernés
-    for (const Noeud* noeud_p : polygon) {
+    for (const Noeud* noeud_p : polygon)
+    {
         noeuds_concernes.emplace(noeud_p->get_id());
     }
 
     // Rendre les arêtes (internes) contractées inexistantes
-    for (Arete& arete : st->carte.get_aretes()) {
+    for (Arete& arete : st->carte.get_aretes())
+    {
         const auto [noeud_a, noeud_b] = arete.get_noeuds();
         int x = (noeud_a.get_coord().first + noeud_b.get_coord().first) / 2;
         int y = (noeud_a.get_coord().second + noeud_b.get_coord().second) / 2;
         if (noeuds_concernes.find(noeud_a.get_id()) != noeuds_concernes.end() &&
             noeuds_concernes.find(noeud_b.get_id()) != noeuds_concernes.end() &&
-            is_noeud_in_polygon(Noeud(-1, -1, std::make_pair(x, y), -1),
-                                polygon)) {
-            st->carte.get_arete(arete.get_id())
-                .set_proprietaire(INEXISTANT);  // get_arete in order to get a
-                                                // reference and edit it
+            is_noeud_in_polygon(Noeud(-1, -1, std::make_pair(x, y), -1), polygon))
+        {
+            st->carte.get_arete(arete.get_id()).set_proprietaire(INEXISTANT);  // get_arete in order to get a
+                                                                               // reference and edit it
+            std::cout << "arete" << arete.get_id() << std::endl;
         }
     }
 
@@ -343,14 +368,10 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     st->contraction.representant = rep_id;
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
-    noeud.set_couleur(
-        st->carte
-            .get_arete(
-                st->historique_actions[st->get_joueur_actuel()].back().arete_id)
-            .get_couleur());
+    noeud.set_couleur(st->carte.get_arete(st->historique_actions[st->get_joueur_actuel()].back().arete_id).get_couleur());
     noeud.set_polygon_amas(polygon);
-    for (unsigned int n : noeuds_concernes) {
-        st->contraction.noeuds.push_back(n);
+    for (unsigned int n : noeuds_concernes)
+    {
         st->carte.get_noeud(n).set_representant(rep_id);
     }
 
