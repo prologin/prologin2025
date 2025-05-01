@@ -296,7 +296,7 @@ void Api::afficher_action_hist(action_hist v) {
     abort();
 }
 
-void afficher_fusion(fusion v)
+void Api::afficher_fusion(fusion v)
 {
     // TODO
     abort();
