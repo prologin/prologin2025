@@ -133,6 +133,6 @@ typedef struct fusion
     int tour; ///< Tour de la fusion
     int joueur_fusion; ///< Joueur ayant provoqué la fusion
     int repr; ///< Reprentant de l'iceberg
-    std::vector<noeud> noeuds_fusion; ///< Noeuds ayant été fusionnés
-    std::vector<arete> aretes_fusion; ///< Aretes ayant été fusionnés
+    std::vector<int> noeuds_fusion; ///< Identifiants des noeuds ayant été fusionnés
+    std::vector<int> aretes_fusion; ///< Identifiants des arêtes ayant été fusionnés
 } fusion;

@@ -21,11 +21,6 @@ struct Debug {
     bool is_pos;
 };
 
-struct Contraction {
-    std::vector<int> noeuds; // Garder int (et non pas unsigned) pour suivre le code généré de rules.hh
-    int representant;
-};
-
 class GameState final : public rules::GameState {
    public:
     int tour = -1;  // Conseil du wiki
@@ -37,7 +32,7 @@ class GameState final : public rules::GameState {
     std::pair<char, char> couleurs_a_jouer = {
         -1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
-    Contraction contraction = {};
+    fusion contraction = {};
     std::vector<Debug> historique_debugs;
     std::array<std::vector<action_hist>, 2> historique_actions;
     std::vector<int> scores = {0, 0};

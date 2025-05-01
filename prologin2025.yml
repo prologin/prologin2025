@@ -152,8 +152,8 @@ struct:
       - [tour, int, "Tour de la fusion"]
       - [joueur_fusion, int, "Joueur ayant provoqué la fusion"]
       - [repr, int, "Reprentant de l'iceberg"]
-      - [noeuds_fusion, noeud array, "Noeuds ayant été fusionnés"]
-      - [aretes_fusion, arete array, "Aretes ayant été fusionnés"]
+      - [noeuds_fusion, int array, "Identifiants des noeuds ayant été fusionnés"]
+      - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnés"]
 
 
 function:

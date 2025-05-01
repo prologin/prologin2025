@@ -109,12 +109,12 @@ void GameState::dump_debug(std::ostream& dumposs) const {
 
 void GameState::dump_contraction(std::ostream& dumposs) const {
     dumposs << "Historique_contraction={";
-    if (contraction.noeuds.size() > 0) {
-        dumposs << "representant=" << contraction.representant;
+    if (contraction.noeuds_fusion.size() > 0 && tour == contraction.tour) {
+        dumposs << "representant=" << contraction.repr;
         dumposs << ", noeuds=[";
-        dumposs << contraction.noeuds[0];
-        for (size_t i = 1; i < contraction.noeuds.size(); i++) {
-            dumposs <<", " << contraction.noeuds[i];
+        dumposs << contraction.noeuds_fusion[0];
+        for (size_t i = 1; i < contraction.noeuds_fusion.size(); i++) {
+            dumposs <<", " << contraction.noeuds_fusion[i];
         }
         dumposs << "]";
     }
@@ -209,9 +209,6 @@ void GameState::debute_tour(int joueur) {
         couleurs_a_jouer = {-1, -1};
     }
     arete_prise = -1;
-
-    contraction.noeuds.clear();
-    contraction.representant = -1;
     // TODO
 }
 
@@ -234,8 +231,4 @@ bool GameState::annuler() {
 void GameState::sync_score() {
     players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
     players_[get_joueur_actuel() ^ 1]->score = scores[get_joueur_actuel() ^ 1];
-}
-
-bool GameState::post_fusion() const {
-    return contraction.noeuds.size() > 0;
 }
