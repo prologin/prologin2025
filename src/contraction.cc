@@ -76,7 +76,6 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon)
 
 bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygon)
 {
-    std::cout << px << " " << py << std::endl;
     int crossings = 0;
     ssize_t n = polygon.size();
 
@@ -97,8 +96,6 @@ bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygo
 
             if (intersectionX >= px)
             {
-                std::cout << "c" << intersectionX << std::endl;
-                std::cout << a->get_id() << " " << b->get_id() << std::endl;
                 crossings++;
             }
         }
@@ -325,9 +322,6 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
 int contract_cycle(const std::vector<unsigned int> cycle,
                    GameState* st,
                    unsigned char couleur) {
-    std::cout << "C" << std::endl;
-    for (auto n : cycle)
-        std::cout << "CYCLE" << n << std::endl;
     int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
 
@@ -393,7 +387,6 @@ int contract_cycle(const std::vector<unsigned int> cycle,
             noeuds_concernes.find(noeud_b.get_id()) != noeuds_concernes.end() &&
             is_noeud_in_polygon(x, y, polygon))
         {
-            std::cout << "Valid " << arete.get_id() << std::endl;
             st->carte.get_arete(arete.get_id()).set_proprietaire(INEXISTANT);  // get_arete in order to get a
                                                                                // reference and edit it
         }
