@@ -85,7 +85,7 @@ int Api::score(int joueur) {
 
 fusion info_fusion()
 {
-    //TODO
+    return game_state_->contraction;
 }
 
 std::vector<action_hist> Api::historique() {
