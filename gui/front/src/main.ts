@@ -1,4 +1,5 @@
 import "./style.css";
+import "./dom/init.ts";
 
 import { app, initApp } from "./globals";
 

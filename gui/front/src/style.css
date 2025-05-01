@@ -1,5 +1,12 @@
 html, body {
-    margin: 0; overflow: hidden;
+    margin: 0;
+    overflow: hidden;
+
+    font-family: "Fredoka", serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
 }
 
 .main-menu {
@@ -49,4 +56,41 @@ html, body {
   top: -105%;
   display: table;
   margin: auto;
+}
+
+/* Hover info panel */
+
+#node-info-hover {
+    position: absolute;
+
+    background: white;
+    border-radius: 5px;
+    padding: 10px 0 5px 0;
+
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+#node-info-hover .info-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding: 0 10px;
+}
+
+#node-info-hover .node-stats--info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.5em 0.8em;
+}
+
+#node-stats--color {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 5px;
+}
+
+#child-stats {
+    display: none;
 }

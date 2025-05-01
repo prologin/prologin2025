@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Front Finale 2025</title>
+
+    <link href="/fonts/fredoka.css" rel="stylesheet">
+    <link href="/fonts/jakarta.css" rel="stylesheet">
   </head>
   <body>
     <script type="module" src="/src/main.ts"></script>
@@ -32,6 +35,19 @@
     <div class="main-menu">
       <input id="editorButton" class="editor-button" type="button" value="Editor"/>
       <input id="visualizerButton" class="visualizer-button" type="button" value="Visualizer"/>
+    </div>
+    <div id="node-info-hover">
+      <div id="node-stats">
+        <div class="info-title">Noeud</div>
+        <div class="node-stats--info">ID :<span id="node-stats--id"></span></div>
+        <div class="node-stats--info">Gain :<span id="node-stats--gain"></span></div>
+        <div class="node-stats--info">Couleur :<img id="node-stats--color"></img> (ID :&nbsp;<span id="node-stats--color-id"></span>)</div>
+      </div>
+      <div id="child-stats">
+        <div class="info-title">Noeud fusionné</div>
+        <div class="node-stats--info">ID :<span id="child-stats--id"></span></div>
+        <div class="node-stats--info">Gain :<span id="child-stats--gain"></span></div>
+      </div>
     </div>
   </body>
 </html>

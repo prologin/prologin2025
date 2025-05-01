@@ -1,4 +1,5 @@
-import { Assets, Container, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
+import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
+import { onHoverChildEnter, onHoverChildExit, onHoverEnter, onHoverExit } from "../../dom/hover-panel.js";
 import { COLOR_MAP } from "../../resources";
 import { MapData } from "../mapData";
 import { Noeud } from "./noeud";
@@ -35,6 +36,34 @@ export class NodeMap {
     });
   }
 
+  buildNodeHover(node: Noeud, parent: Noeud | null, x: number, y: number, container: Container)
+  {
+    const divFactor = 1.8;
+    const gr = new Graphics()
+    .circle(x, y + this.spriteSize / (divFactor * 4), this.spriteSize / divFactor)
+    .fill({
+      alpha: 0,
+      color: 0x000000,
+    });
+
+    gr.interactive = true;
+    gr.zIndex = 1;
+
+    gr.on("pointermove", (event: FederatedPointerEvent) => {
+      if (parent)
+        onHoverChildEnter(node, parent, event.clientX, event.clientY);
+      else
+        onHoverEnter(node, event.clientX, event.clientY);
+    });
+    gr.on("pointerleave", () => {
+      if (parent)
+        onHoverChildExit();
+      else
+        onHoverExit();
+    });
+    container.addChild(gr);
+  }
+
   /**
    * Ajoute un sprite pour un noeud donné
    * @param node: Noeud à process
@@ -58,8 +87,11 @@ export class NodeMap {
       iceberg.y = y;
       iceberg.scale.set(this.spriteSize / texture.width, this.spriteSize / texture.height);
       iceberg.interactive = true;
-      iceberg.on("pointerover", () => {
-        console.log(`Hovering iceberg ${node.id}`);
+      iceberg.on("pointermove", (event: FederatedPointerEvent) => {
+        onHoverEnter(node, event.clientX, event.clientY);
+      });
+      iceberg.on("pointerleave", () => {
+        onHoverExit();
       });
 
 
@@ -82,8 +114,12 @@ export class NodeMap {
 
     let currentNode = node.noeudsAmas.splice(0, 1)[0];
     let pos = currentNode.position.subtract(min);
-    path = path.moveTo(pos.x * this.spacing + this.spacing / 2,
-                       (height - pos.y) * this.spacing + this.spacing / 2);
+
+    const x = pos.x * this.spacing + this.spriteSize / 2;
+    const y = (height - pos.y) * this.spacing + this.spriteSize / 2;
+    path = path.moveTo(x, y);
+
+    this.buildNodeHover(currentNode, node, x, y, container);
 
     while (node.noeudsAmas.length !== 0) {
       for (const edge of currentNode.aretesLiees) {
@@ -96,6 +132,8 @@ export class NodeMap {
 
           const x = pos.x * this.spacing + this.spacing / 2;
           const y = (height - pos.y) * this.spacing + this.spacing / 2;
+
+          this.buildNodeHover(currentNode, node, x, y, container);
 
           path = path.lineTo(x, y);
           break;
@@ -111,8 +149,11 @@ export class NodeMap {
     });
 
     mesh.interactive = true;
-    mesh.on("pointerover", () => {
-      console.log(`Hovering iceberg ${node.id}`);
+    mesh.on("pointermove", (event: FederatedPointerEvent) => {
+      onHoverEnter(node, event.clientX, event.clientY);
+    });
+    mesh.on("pointerleave", () => {
+      onHoverExit();
     });
 
     container.addChild(mesh);
