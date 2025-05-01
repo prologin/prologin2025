@@ -144,6 +144,16 @@ struct:
     str_field:
       - [joueur, int, "Joueur ayant effectué le coup"]
       - [arete_id, int, "Identifiant de l'arête ayant été capturée"]
+  -
+    str_name: fusion
+    str_summary: "Description d'une fusion"
+    str_tuple: no
+    str_field:
+      - [tour, int, "Tour de la fusion"]
+      - [joueur_fusion, int, "Joueur ayant provoqué la fusion"]
+      - [repr, int, "Reprentant de l'iceberg"]
+      - [noeuds_fusion, noeud array, "Noeuds ayant été fusionnés"]
+      - [aretes_fusion, arete array, "Aretes ayant été fusionnés"]
 
 
 function:
@@ -189,6 +199,11 @@ function:
     fct_ret_type: int
     fct_arg:
       - [joueur, int, "Identifiant du joueur"]
+  -
+    fct_name: info_fusion
+    fct_summary: "Renvoie la précédente fusion"
+    fct_ret_type: fusion
+    fct_arg: []
 
 # Debug
   -
@@ -253,7 +268,8 @@ function:
     fct_ret_type: arete array
     fct_arg:
       - [couleurs, paire_couleurs, "couleurs cherchées"]
-  - fct_name: aretes_du_noeud
+  -
+    fct_name: aretes_du_noeud
     fct_summary: "Renvoie la liste des aretes autour d'un noeud"
     fct_ret_type: arete array
     fct_arg:
@@ -298,14 +314,6 @@ user_function:
     fct_summary: Fonction appelée à chaque tour.
     fct_ret_type: void
     fct_arg: []
-  -
-    fct_name: post_fusion
-    fct_summary: Fonction appelée après chaque fusion.
-    fct_ret_type: void
-    fct_arg:
-      - [joueur, int, "Joueur ayant causé la fusion"]
-      - [noeuds, int array, "Liste des identifiants des noeuds ayant fusionnés"]
-      - [arete_capturee, int, "Identifiant de l'arête capturée qui a terminé le cycle"]
   -
     fct_name: partie_fin
     fct_summary: Fonction appelée à la fin de la partie.

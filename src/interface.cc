@@ -301,3 +301,24 @@ std::ostream& operator<<(std::ostream& os, action_hist v) {
     os << " }";
     return os;
 }
+
+std::ostream& operator<<(std::ostream& os, fusion v)
+{
+    os << "{ ";
+    os << "tour"
+       << "=" << v.tour;
+    os << ", ";
+    os << "joueur_fusion"
+       << "=" << v.joueur_fusion;
+    os << ", ";
+    os << "repr"
+       << "=" << v.repr;
+    os << ", ";
+    os << "noeuds_fusion"
+       << "=" << v.noeuds_fusion;
+    os << ", ";
+    os << "aretes_fusion"
+       << "=" << v.aretes_fusion;
+    os << " }";
+    return os;
+}

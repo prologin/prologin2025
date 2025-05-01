@@ -18,8 +18,9 @@
  * The methods of this class are exported through 'interface.cc'
  * to be called by the clients
  */
-class Api final : public rules::Api<GameState, erreur> {
-   public:
+class Api final : public rules::Api<GameState, erreur>
+{
+public:
     Api(std::unique_ptr<GameState> game_state,
         std::shared_ptr<rules::Player> player);
     ~Api() override = default;
@@ -41,6 +42,9 @@ class Api final : public rules::Api<GameState, erreur> {
 
     /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
     int score(int joueur);
+
+    /// Renvoie la précédente fusion
+    fusion info_fusion();
 
     /// Pose un caillou de debug sur la position indiquée
     ApiActionFunc<ActionDebugPosition> debug_position{this};
@@ -87,6 +91,7 @@ class Api final : public rules::Api<GameState, erreur> {
     /// Retourne le numéro du tour actuel.
     int tour_actuel();
 
+    /// Retourne le dump du tour actuel.
     std::string dump_tour_actuel();
 
     /// Affiche le contenu d'une valeur de type erreur
@@ -118,4 +123,8 @@ class Api final : public rules::Api<GameState, erreur> {
 
     /// Affiche le contenu d'une valeur de type action_hist
     void afficher_action_hist(action_hist v);
+
+    /// Affiche le contenu d'une valeur de type fusion
+    void afficher_fusion(fusion v);
+
 };

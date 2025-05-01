@@ -83,6 +83,11 @@ int Api::score(int joueur) {
     return game_state_->scores[joueur - 1];
 }
 
+fusion info_fusion()
+{
+    //TODO
+}
+
 std::vector<action_hist> Api::historique() {
     return game_state_->historique_actions[game_state_->get_joueur_actuel()];
 }
@@ -287,6 +292,12 @@ void Api::afficher_tour_adverse(tour_adverse v) {
 }
 
 void Api::afficher_action_hist(action_hist v) {
+    // TODO
+    abort();
+}
+
+void afficher_fusion(fusion v)
+{
     // TODO
     abort();
 }

@@ -17,8 +17,6 @@ Rules::Rules(const rules::Options opt)
             champion_dll_->get<f_champion_partie_init>("partie_init");
         champion_jouer_tour_ =
             champion_dll_->get<f_champion_jouer_tour>("jouer_tour");
-        champion_post_fusion_ =
-            champion_dll_->get<f_champion_post_fusion>("post_fusion");
         champion_partie_fin_ =
             champion_dll_->get<f_champion_partie_fin>("partie_fin");
     }
@@ -89,19 +87,6 @@ void Rules::at_spectator_end(rules::ClientMessenger_sptr) {
 }
 
 void Rules::player_turn() {
-    if (api_->game_state().post_fusion())
-    {
-        try {
-            std::function<void(int, std::vector<int>, int)> f = champion_post_fusion_;
-            sandbox_.execute<int, std::vector<int>, int>(f,
-                api_->game_state().get_joueur_actuel() + 1,
-                api_->game_state().contraction.noeuds,
-                api_->game_state().arete_prise);
-
-        } catch (utils::SandboxTimeout&) {
-            FATAL("player_turn: timeout");
-        }
-    }
     try {
         sandbox_.execute(champion_jouer_tour_);
     } catch (utils::SandboxTimeout&) {
@@ -123,7 +108,6 @@ void Rules::end_of_player_turn(unsigned int player_key) {
     api_->game_state().sync_score();
     api_->game_state().tour_suivant();
     api_->clear_old_game_states();
-    // TODO Appeler post fusion si nécessaire.
 }
 
 void Rules::start_of_round() {}

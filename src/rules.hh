@@ -18,13 +18,11 @@
 
 using f_champion_partie_init = void (*)();
 using f_champion_jouer_tour = void (*)();
-using f_champion_post_fusion = void (*)(int joueur,
-                                        std::vector<int> noeuds,
-                                        int arete_capturee);
 using f_champion_partie_fin = void (*)();
 
-class Rules : public rules::TurnBasedRules {
-   public:
+class Rules : public rules::TurnBasedRules
+{
+public:
     explicit Rules(const rules::Options opt);
     virtual ~Rules() {}
 
@@ -47,10 +45,10 @@ class Rules : public rules::TurnBasedRules {
     void start_of_round() override;
     void end_of_round() override;
 
-   protected:
+protected:
     // FIXME: Override turnbased methods here
 
-   private:
+private:
     void register_actions();
 
     std::unique_ptr<utils::DLL> champion_dll_;
@@ -59,6 +57,5 @@ class Rules : public rules::TurnBasedRules {
 
     f_champion_partie_init champion_partie_init_;
     f_champion_jouer_tour champion_jouer_tour_;
-    f_champion_post_fusion champion_post_fusion_;
     f_champion_partie_fin champion_partie_fin_;
 };
