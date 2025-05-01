@@ -74,6 +74,38 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon)
     return (crossings % 2) != 0;
 }
 
+bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygon)
+{
+    std::cout << px << " " << py << std::endl;
+    int crossings = 0;
+    ssize_t n = polygon.size();
+
+    for (ssize_t i = 0; i < n; ++i)
+    {
+        const Noeud* a = polygon[i];
+
+        const Noeud* b = polygon[(i + 1) % n];
+
+        double ax = a->get_coord().first;
+        double ay = a->get_coord().second;
+        double bx = b->get_coord().first;
+        double by = b->get_coord().second;
+
+        if ((ay > py) != (by > py))
+        {
+            double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
+
+            if (intersectionX >= px)
+            {
+                std::cout << "c" << intersectionX << std::endl;
+                std::cout << a->get_id() << " " << b->get_id() << std::endl;
+                crossings++;
+            }
+        }
+    }
+    return (crossings % 2) != 0;
+}
+
 // return cycle with at most one node per amas!
 // oui ca fonctionne, 8 avril 2025
 std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
@@ -349,15 +381,15 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     for (Arete& arete : st->carte.get_aretes())
     {
         const auto [noeud_a, noeud_b] = arete.get_noeuds();
-        int x = (noeud_a.get_coord().first + noeud_b.get_coord().first) / 2;
-        int y = (noeud_a.get_coord().second + noeud_b.get_coord().second) / 2;
+        double x = ((double) noeud_a.get_coord().first + (double) noeud_b.get_coord().first) / 2.;
+        double y = ((double) noeud_a.get_coord().second + (double) noeud_b.get_coord().second) / 2.;
         if (noeuds_concernes.find(noeud_a.get_id()) != noeuds_concernes.end() &&
             noeuds_concernes.find(noeud_b.get_id()) != noeuds_concernes.end() &&
-            is_noeud_in_polygon(Noeud(-1, -1, std::make_pair(x, y), -1), polygon))
+            is_noeud_in_polygon(x, y, polygon))
         {
+            std::cout << "Valid " << arete.get_id() << std::endl;
             st->carte.get_arete(arete.get_id()).set_proprietaire(INEXISTANT);  // get_arete in order to get a
                                                                                // reference and edit it
-            std::cout << "arete" << arete.get_id() << std::endl;
         }
     }
 
