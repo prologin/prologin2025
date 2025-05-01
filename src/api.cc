@@ -83,7 +83,7 @@ int Api::score(int joueur) {
     return game_state_->scores[joueur - 1];
 }
 
-fusion info_fusion()
+fusion Api::info_fusion()
 {
     return game_state_->contraction;
 }

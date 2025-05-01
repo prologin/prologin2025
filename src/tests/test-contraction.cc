@@ -68,14 +68,14 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_arete(9).get_proprietaire(), PERSONNE);
     EXPECT_EQ(carte.get_arete(10).get_proprietaire(), PERSONNE);
 
-    EXPECT_EQ(st.contraction.representant, 0);
-    ASSERT_EQ(st.contraction.noeuds.size(), 5);
+    EXPECT_EQ(st.contraction.repr, 0);
+    ASSERT_EQ(st.contraction.noeuds_fusion.size(), 5);
 
     std::set<int> cycle1{0, 1, 2, 4, 5};
-    for (int i = 0; i < st.contraction.noeuds.size(); i++)
+    for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
     {
-        EXPECT_EQ(cycle1.count(st.contraction.noeuds[i]), 1);
-        cycle1.erase(st.contraction.noeuds[i]);
+        EXPECT_EQ(cycle1.count(st.contraction.noeuds_fusion[i]), 1);
+        cycle1.erase(st.contraction.noeuds_fusion[i]);
     }
     EXPECT_EQ(cycle1.size(), 0);
 
@@ -117,17 +117,18 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_arete(13).get_proprietaire(), PERSONNE);
     EXPECT_EQ(carte.get_arete(14).get_proprietaire(), PERSONNE);
 
-    EXPECT_EQ(st.contraction.representant, 0);
-    ASSERT_EQ(st.contraction.noeuds.size(), 4);
+    EXPECT_EQ(st.contraction.repr, 0);
+    ASSERT_EQ(st.contraction.noeuds_fusion.size(), 4);
     
-    EXPECT_EQ(st.contraction.noeuds[0], 0);
+    EXPECT_EQ(st.contraction.noeuds_fusion[0], 0);
 
     std::set<int> cycle2{0, 3, 6, 7};
-    for (int i = 0; i < st.contraction.noeuds.size(); i++)
+    for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
     {
-        EXPECT_EQ(cycle2.count(st.contraction.noeuds[i]), 1);
-        cycle2.erase(st.contraction.noeuds[i]);
+        EXPECT_EQ(cycle2.count(st.contraction.noeuds_fusion[i]), 1);
+        cycle2.erase(st.contraction.noeuds_fusion[i]);
     }
     EXPECT_EQ(cycle2.size(), 0);
 
+    //TODO add tests for all the fusion struct
 }

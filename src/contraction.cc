@@ -339,9 +339,9 @@ int contract_cycle(const std::vector<unsigned int> cycle,
 
 
     // Modifie les valeurs des arêtes (au bord) qui sont contractées
-    st->contraction.noeuds.push_back(cycle[0]);
+    st->contraction.noeuds_fusion.push_back(cycle[0]);
     for (unsigned int i = 1; i < cycle.size(); i++) {
-        st->contraction.noeuds.push_back(cycle[i]);
+        st->contraction.noeuds_fusion.push_back(cycle[i]);
         auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
         arete.set_proprietaire(INEXISTANT);
     }
