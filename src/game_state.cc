@@ -129,8 +129,16 @@ void GameState::dump(std::ostream& dumposs) const {
     dumposs << "Score_J1=" << scores[0] << "\n";
     dumposs << "Score_J2=" << scores[1] << "\n";
     dumposs << "Arete_prise=" << arete_prise << "\n";
-    dumposs << "Couleur_1=" << (int)couleurs_a_jouer.first << "\n";
-    dumposs << "Couleur_2=" << (int)couleurs_a_jouer.second << "\n";
+    char c1 = -1;
+    char c2 = -1;
+    if (arete_prise != -1)
+    {
+        Arete prec = carte.get_arete(arete_prise);
+        c1 = prec.get_noeuds().first.get_couleur();
+        c2 = prec.get_noeuds().second.get_couleur();
+    }
+    dumposs << "Couleur_1=" << (int)c1 << "\n";
+    dumposs << "Couleur_2=" << (int)c2 << "\n";
     dump_debug(dumposs);
     dump_contraction(dumposs);
     dumposs << "\n";

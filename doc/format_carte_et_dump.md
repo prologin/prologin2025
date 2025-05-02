@@ -24,7 +24,7 @@ Couleur ID_1 ID_2
 - ``Propriétaire`` est 1 ou 2 (ou 0 si le l'arête n'appartient à personne et -1 si elle n'existe plus).
 - ``Historique_contraction`` peut être vide.
 - ``Caillou`` est un entier entre 0 et 3 inclus.
-- ``Couleur_1`` et ``Couleur_2`` peuvent être égaux.
+- ``Couleur_1`` et ``Couleur_2`` peuvent être égaux. Ces couleurs sont les couleurs à jouer pour le tour suivant.
 - ``Bord`` est à ``1`` si l'arête est au bord d'un amas, sinon ``0``.
 - ``Arete_prise`` peut être égal à ``-1`` si aucune arête n'a été prise.
 ```toml
