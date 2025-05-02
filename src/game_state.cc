@@ -79,7 +79,7 @@ void GameState::dump_aretes(std::ostream& os) const {
             os << -1 << " ";
         else
             os << arete.get_proprietaire() - JOUEUR_1 + 1 << " ";
-        os << arete.is_part_of_cluster() << "\n";
+        os << carte.is_bord(arete.get_id()) << "\n";
     }
 }
 
