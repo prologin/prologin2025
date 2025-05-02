@@ -244,3 +244,37 @@ bool Carte::is_in_cycle(int n, std::vector<int> cycle) {
 
     return is_noeud_in_polygon(p, polygon);
 }
+
+bool Carte::is_bord(int id_arete) const
+{
+    Arete arete = aretes[id_arete];
+    if (arete.get_proprietaire() != INEXISTANT)
+        return false;
+    
+    Noeud n1 = arete.get_noeuds().first;
+    Noeud n2 = arete.get_noeuds().second;
+
+    if (n1.get_representant_id() != n2.get_representant_id())
+        return false;
+    
+    Noeud repr = noeuds[n1.get_representant_id()];
+
+    for (int i = 0; i < repr.get_polygon_amas().size() - 1; i++)
+    {
+        Noeud* p1 = repr.get_polygon_amas()[i];
+        Noeud* p2 = repr.get_polygon_amas()[i + 1];
+        if (p1->get_id() == n1.get_id() && p2->get_id() == n2.get_id())
+            return true;
+        if (p2->get_id() == n1.get_id() && p1->get_id() == n2.get_id())
+            return true;
+    }
+    
+    Noeud* p1 = repr.get_polygon_amas()[repr.get_polygon_amas().size() - 1];
+    Noeud* p2 = repr.get_polygon_amas()[0];
+    if (p1->get_id() == n1.get_id() && p2->get_id() == n2.get_id())
+        return true;
+    if (p2->get_id() == n1.get_id() && p1->get_id() == n2.get_id())
+        return true;
+    
+    return false;
+}

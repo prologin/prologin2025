@@ -44,4 +44,6 @@ class Carte {
 
     bool is_cycle(std::vector<int> cycle);
     bool is_in_cycle(int n, std::vector<int> cycle);
+
+    [[nodiscard]] bool is_bord(int id_arete) const;
 };
