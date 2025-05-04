@@ -96,6 +96,8 @@ void ActionCapturerArete::apply_on(GameState* st) const {
         return;
     }
 
+    arete.set_proprietaire(INEXISTANT);
+
     // Sinon, on fait la contraction
     st->scores[st->joueur_actuel - 2] +=
         contract_cycle(cycle, st, st->carte.get_arete(id_).get_couleur());
