@@ -72,12 +72,12 @@ export async function loadResources() {
     const img = document.createElement("img");
     img.className = "colorImg";
     img.src = COLOR_MAP_SRC[val];
-    img.alt = "toto";
+    img.alt = "color-" + val;
     div.appendChild(img);
 
     const span = document.createElement("span");
     span.className = "colorIndex";
-    span.innerText = (val + 1) + "";
+    span.innerText = val + "";
     div.appendChild(span);
     colors.appendChild(div);
   }

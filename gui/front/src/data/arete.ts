@@ -1,6 +1,8 @@
+import { IArete } from "./iArete";
+import { INoeud } from "./iNoeud";
 import { Noeud } from "./noeud/noeud";
 
-export class Arete
+export class Arete implements IArete
 {
   id: number;
   debut: Noeud;
@@ -12,5 +14,17 @@ export class Arete
     this.debut = debut;
     this.fin = fin;
     this.couleur = couleur;
+  }
+  getId(): number {
+    return this.id;
+  }
+  getDebut(): INoeud {
+    return this.debut;
+  }
+  getFin(): INoeud {
+    return this.fin;
+  }
+  getCouleur(): number {
+    return this.couleur;
   }
 }

@@ -1,7 +1,8 @@
 import { Arete } from "../arete";
+import { INoeud } from "../iNoeud";
 import { Vector2 } from "../../utils/vector2";
 
-export class Noeud {
+export class Noeud implements INoeud {
 
   id: number;
   position: Vector2;
@@ -27,5 +28,33 @@ export class Noeud {
 
     this.noeudsAmas.push(enfant);
     enfant.parent = this;
+  }
+
+  getId(): number {
+    return this.id;
+  }
+
+  getPosition(): Vector2 {
+    return this.position;
+  }
+
+  getParent(): Noeud | null {
+    return this.parent;
+  }
+
+  getGain(): number {
+    return this.gain;
+  }
+
+  getCouleur(): number {
+    return this.couleur;
+  }
+
+  getNoeudsAmas(): Noeud[] {
+    return this.noeudsAmas;
+  }
+
+  getAretesLiees(): Arete[] {
+    return this.aretesLiees;
   }
 }

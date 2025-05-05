@@ -1,14 +1,15 @@
 import { DestroyOptions, FederatedPointerEvent, Graphics, Matrix, StrokeInput, Texture } from "pixi.js";
 import { EditionMode, MasterType, WAITING_ERR_SEC } from "./editor";
 import { COLOR_MAP } from "../resources";
-import { EditorNode } from "./editorNode";
+import { EditorNoeud } from "./editorNoeud";
+import { IArete } from "../data/iArete";
 import { Visualizer } from "../visualizer/visualizer";
 
-export class EditorArete extends Graphics {
+export class EditorArete extends Graphics implements IArete {
 
-  startingPoint: EditorNode | undefined;
+  startingPoint: EditorNoeud | undefined;
 
-  endPoint: EditorNode | undefined;
+  endPoint: EditorNoeud | undefined;
 
   prevColor: Texture | undefined;
 
@@ -25,7 +26,7 @@ export class EditorArete extends Graphics {
     };
   }
 
-  constructor(master: MasterType, start?: EditorNode, prevColor?: Texture) {
+  constructor(master: MasterType, start?: EditorNoeud, prevColor?: Texture) {
     super();
     this.startingPoint = start;
     this.prevColor = prevColor;
@@ -40,6 +41,22 @@ export class EditorArete extends Graphics {
       .on("pointerdown", areteDown)
       .on("pointerover", areteOver)
       .on("pointerout", areteOut);
+  }
+
+  getId(): number {
+    return this.master.allAretes.getChildIndex(this);
+  }
+
+  getDebut(): EditorNoeud {
+    return this.startingPoint!;
+  }
+
+  getFin(): EditorNoeud {
+    return this.endPoint!;
+  }
+
+  getCouleur(): number {
+    return COLOR_MAP.indexOf(this.strokeStyle.texture!);
   }
 
   /**

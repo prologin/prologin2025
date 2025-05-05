@@ -1,10 +1,12 @@
+import { DestroyOptions, FederatedPointerEvent, FederatedWheelEvent, FillInput, Graphics, Matrix, StrokeInput, Text, TextStyle, Texture } from "pixi.js";
 import { EditionMode, MasterType, WAITING_ERR_SEC, isCollide } from "./editor";
-import { FederatedPointerEvent, FillInput, Graphics, Matrix, StrokeInput, Texture } from "pixi.js";
 import { COLOR_MAP } from "../resources";
 import { EditorArete } from "./editorArete";
+import { INoeud } from "../data/iNoeud";
+import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 
-export class EditorNode extends Graphics {
+export class EditorNoeud extends Graphics implements INoeud {
 
   isSet: boolean;
 
@@ -15,6 +17,22 @@ export class EditorNode extends Graphics {
   master: MasterType;
 
   errorStroke: { nb: number, val: StrokeInput };
+
+  gain: number = 0;
+
+  gainText: Text = new Text({
+    eventMode: "none",
+    style: new TextStyle({
+      align: "center",
+      fill: "#FFFFFF",
+      fontSize: 32,
+      stroke: {
+        color: "#000000",
+        width: 3,
+      },
+    }),
+    text: this.gain,
+  });
 
   nodeDesign(tex: Texture): FillInput {
     return {
@@ -28,6 +46,8 @@ export class EditorNode extends Graphics {
   constructor(master: MasterType, tex: Texture) {
     super();
     this.master = master;
+    this.master.gainTexts.addChild(this.gainText);
+    this.gainText.anchor.set(0.5, 0.5);
     this.isSet = false;
     this.connectedAretes = [];
     this.prevColor = tex;
@@ -38,15 +58,46 @@ export class EditorNode extends Graphics {
     this.on("pointerover", onNodeOver, this)
       .on("pointerout", onNodeOut, this)
       .on("pointerdown", onNodeDown, this)
-      .on("mouseup", onNodeUp, this);
+      .on("mouseup", onNodeUp, this)
+      .on("wheel", onWheel, this);
 
     this
       .on("pointerupoutside", e => {
-        if (e.target instanceof EditorNode) return;
+        if (e.target instanceof EditorNoeud) return;
         this.master.edgeDragCreation = this.master.edgeDragCreation ? false : undefined;
       });
 
     this.errorStroke = { nb: 0, val: { alpha: 1, color: 0xff0000, width: 10 } };
+  }
+
+  getId(): number {
+    return this.master.allSettedNodes.getChildIndex(this);
+  }
+
+  getGain(): number {
+    return this.gain;
+  }
+
+  getParent(): EditorNoeud | null {
+    return null;
+  }
+
+  getCouleur(): number {
+    return COLOR_MAP.indexOf(this.fillStyle.texture!);
+  }
+
+  getNoeudsAmas(): EditorNoeud[] {
+    return [];
+  }
+
+  getPosition(): Vector2 {
+    const x = this.x;
+    const y = this.y;
+    return new Vector2(x, y);
+  }
+
+  getAretesLiees(): EditorArete[] {
+    return this.connectedAretes;
   }
 
   /**
@@ -62,8 +113,8 @@ export class EditorNode extends Graphics {
     const { alpha: alpha, rollBack: rollBack } = params ?? { alpha: 1, rollBack: false };
     const pos = this.position;
     this.clear();
+    this.setPosition(pos.x, pos.y);
     this.circle(0, 0, Visualizer.nodeSpriteSize / 2);
-    this.position.set(pos.x, pos.y);
     if (this.errorStroke.nb > 0)
       this.stroke(this.errorStroke.val);
     if (!rollBack) {
@@ -72,6 +123,16 @@ export class EditorNode extends Graphics {
       this.fill(this.nodeDesign(this.prevColor));
     }
     this.alpha = alpha ?? 1;
+    this.gainText.alpha = alpha === 0 ? 0 : 1;
+  }
+
+  refreshGain() {
+    this.gainText.text = this.gain;
+  }
+
+  setPosition(x: number, y: number) {
+    this.position.set(x, y);
+    this.gainText.position.set(x, y);
   }
 
   async showError() {
@@ -83,16 +144,17 @@ export class EditorNode extends Graphics {
       this.redraw({ rollBack: true });
     }
   }
+
+  override destroy(options?: DestroyOptions | undefined): void {
+    this.master.gainTexts.removeChild(this.gainText);
+    this.gainText.destroy();
+    super.destroy(options);
+  }
 }
 
 function onNodeOver(event: FederatedPointerEvent) {
-  if (!(event.target instanceof EditorNode)) return;
-  const target: EditorNode = event.target;
-
-  if (target.master.nodeOver !== undefined && target.master.nodeOver !== target) {
-    target.master.nodeOver.redraw({ alpha: 0 });
-  }
-  target.master.nodeOver = target;
+  if (!(event.target instanceof EditorNoeud)) return;
+  const target: EditorNoeud = event.target;
 
   const oldMode = target.master.mode;
   if (target.master.shiftKey) {
@@ -134,10 +196,9 @@ function onNodeOver(event: FederatedPointerEvent) {
 
 
 function onNodeOut(event: FederatedPointerEvent) {
-  if (!(event.target instanceof EditorNode)) return;
-  const target: EditorNode = event.target;
+  if (!(event.target instanceof EditorNoeud)) return;
+  const target: EditorNoeud = event.target;
 
-  target.master.nodeOver = undefined;
   const oldMode = target.master.mode;
   if (target.master.mode === EditionMode.Node) {
     target.redraw({ alpha: 1, rollBack: true });
@@ -145,32 +206,31 @@ function onNodeOut(event: FederatedPointerEvent) {
     target.connectedAretes.forEach((e: Graphics) => e.alpha = 1);
   }
   if (target.isSet) {
-    target.alpha = 1;
-  } else {
-    target.alpha = 0;
+    target.prevColor = target.fillStyle.texture!;
+    target.redraw({ alpha: 1, rollBack: true });
   }
   target.master.mode = oldMode;
 }
 
 function onNodeDown(event: FederatedPointerEvent) {
-  if (!(event.target instanceof EditorNode) || event.button === 1) return;
-  const target: EditorNode = event.target;
+  if (!(event.target instanceof EditorNoeud) || event.button === 1) return;
+  const target: EditorNoeud = event.target;
 
   const oldMode = target.master.mode;
-  if (event.button === 2) {
+  if (event.button === 2 && target.master.mode === EditionMode.Node) {
     target.master.mode = EditionMode.Delete;
   } else if (target.master.shiftKey) {
     target.master.mode = EditionMode.Arete;
   }
 
   if (target.isSet) {
-    if (target.master.edgeDragCreation === undefined) {
-      target.master.edgeDragCreation = true;
-    }
     if (target.master.mode === EditionMode.Node) {
       target.prevColor = target.fillStyle.texture!;
       target.alpha = 1;
     } else if (target.master.mode === EditionMode.Arete) {
+      if (target.master.edgeDragCreation === undefined) {
+        target.master.edgeDragCreation = true;
+      }
       if (target.master.startingPoint === undefined) {
         target.master.startingPoint = target;
         target.master.arete = new EditorArete(target.master);
@@ -201,9 +261,13 @@ function onNodeDown(event: FederatedPointerEvent) {
       }
     } else if (target.master.mode === EditionMode.Delete) {
       target.isSet = false;
-      target.redraw({ alpha: 0.5 });
-      target.master.allNodes.addChild(target);
-      target.master.allSettedNodes.removeChild(target);
+      target.master.mapData.removeNode(target);
+      if (oldMode !== EditionMode.Delete) {
+        target.redraw({ alpha: 0.5 });
+      } else {
+        target.redraw({ alpha: 0 });
+      }
+      //target.master.allSettedNodes.removeChild(target);
       target.connectedAretes.forEach((e: EditorArete) => {
         if (e.startingPoint !== target) {
           const indexStart = e.startingPoint?.connectedAretes.indexOf(e);
@@ -225,22 +289,25 @@ function onNodeDown(event: FederatedPointerEvent) {
       }
       target.connectedAretes = [];
     }
-  } else {
+  } else if (target.master.mapData.nodes.length !== Visualizer.MAX_NODES) {
     if ((target.master.mode === EditionMode.Node) &&
       !isCollide(target.master.allObjectByCollisionBox, { endPoint: target, startingPoint: target }, target)) {
       target.prevColor = COLOR_MAP[target.master.choosenColor];
       target.redraw();
       target.isSet = true;
-      target.master.allSettedNodes.addChild(target);
-      target.master.allNodes.removeChild(target);
+      target.master.mapData.addNode(target);
     }
+  } else {
+    target.showError();
+    console.error("La limite maximum de noeud a été atteinte (MAX " +
+                  Visualizer.MAX_NODES + ")");
   }
   target.master.mode = oldMode;
 }
 
 function onNodeUp(event: FederatedPointerEvent) {
-  if (!(event.target instanceof EditorNode)) return;
-  const target: EditorNode = event.target;
+  if (!(event.target instanceof EditorNoeud)) return;
+  const target: EditorNoeud = event.target;
 
   if (!target.master.edgeDragCreation) return;
 
@@ -249,14 +316,27 @@ function onNodeUp(event: FederatedPointerEvent) {
     return;
   }
 
-  if (!(target.isSet || !isCollide(target.master.allObjectByCollisionBox, { endPoint: target, startingPoint: target }, target))) {
+  // Verifie que le noeud n'existe pas
+  if (!target.isSet &&
+    // Verifie que le nombre de noeud max est atteint ou qu'il y est collision
+    // pour cancel la création
+        (target.master.mapData.nodes.length === Visualizer.MAX_NODES ||
+          isCollide(target.master.allObjectByCollisionBox, {
+            endPoint: target,
+            startingPoint: target,
+          }, target))) {
+    if (target.master.mapData.nodes.length === Visualizer.MAX_NODES) {
+      target.showError();
+      console.error("La limite maximum de noeud a été atteinte (MAX " +
+                    Visualizer.MAX_NODES + ")");
+    }
     cancelEdgeCreation(target.master);
     return;
   }
 
+  if (
   // Verifie que le noeud appuyé n'est pas le noeud de départ
-  if (!(target.master.startingPoint !== target
-    &&
+    !(target.master.startingPoint !== target &&
 
     // Et vérifie que aucune des aretes qui partent du noeud arrive au même endroit (ca verifie que on met pas 2 fois la meme arete)
     target.connectedAretes.every(
@@ -267,8 +347,8 @@ function onNodeUp(event: FederatedPointerEvent) {
 
     // Et vérifie que il n'y a pas de collision
     !isCollide(target.master.allObjectByCollisionBox,
-    { endPoint: target, startingPoint: target.master.startingPoint },
-    target.master.arete!))) {
+      { endPoint: target, startingPoint: target.master.startingPoint },
+      target.master.arete!))) {
 
     // Si on est ici ca veut dire qu'il y a eu l'insertion de la boite de collision
     // dans la liste des boites de collision du noeud insérer à cause du if au dessus
@@ -287,8 +367,7 @@ function onNodeUp(event: FederatedPointerEvent) {
     target.prevColor = COLOR_MAP[target.master.choosenColor];
     target.redraw();
     target.isSet = true;
-    target.master.allSettedNodes.addChild(target);
-    target.master.allNodes.removeChild(target);
+    target.master.mapData.addNode(target);
   }
 
   const temp = target.master.arete!;
@@ -314,4 +393,21 @@ function cancelEdgeCreation(masterRef: MasterType) {
   masterRef.allAretes.removeChild(temp!);
   temp!.destroy();
   masterRef.edgeDragCreation = undefined;
+}
+
+function onWheel(event: FederatedWheelEvent) {
+  if (!(event.target instanceof EditorNoeud)) return;
+  const target: EditorNoeud = event.target;
+
+  if (target.master.mode !== EditionMode.Node) return;
+
+  if (!target.master.ctrlKey || !target.isSet) return;
+
+  if (event.deltaY > 0) {
+    target.gain = Math.max(target.gain - 1, -100);
+  } else if (event.deltaY < 0) {
+    target.gain = Math.min(target.gain + 1, 100);
+  }
+
+  target.gainText.text = target.gain;
 }

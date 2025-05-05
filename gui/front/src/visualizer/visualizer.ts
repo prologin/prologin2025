@@ -22,6 +22,9 @@ export class Visualizer {
   static nodeSpriteSize: number = 100;
   static nodeSpacing: number = Visualizer.nodeSpriteSize * 1.4;
   static ARETE_WIDTH: number = 15;
+  static MAX_NODES: number = 150;
+  static DIM_MIN: number = -100;
+  static DIM_MAX: number = 100;
 
 
   constructor(mapContent: MapData) {
@@ -45,10 +48,10 @@ export class Visualizer {
 
     const edges = this.mapData.edges.concat(this.mapData.invalidEdges);
     for (const arete of edges) {
-      const start = arete.debut.position.subtract(min).multiply(Visualizer.nodeSpacing).add(strokeOffset);
-      const end = arete.fin.position.subtract(min).multiply(Visualizer.nodeSpacing).add(strokeOffset);
+      const start = arete.getDebut().getPosition().subtract(min).multiply(Visualizer.nodeSpacing).add(strokeOffset);
+      const end = arete.getFin().getPosition().subtract(min).multiply(Visualizer.nodeSpacing).add(strokeOffset);
 
-      const texture = COLOR_MAP[arete.couleur];
+      const texture = COLOR_MAP[arete.getCouleur()];
       graphics
         .moveTo(start.x, height - start.y)
         .lineTo(end.x, height - end.y)

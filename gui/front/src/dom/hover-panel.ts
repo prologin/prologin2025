@@ -1,5 +1,5 @@
 import { COLOR_MAP_SRC } from "../resources.ts";
-import { Noeud } from "../data/noeud/noeud.ts";
+import { INoeud } from "../data/iNoeud.ts";
 
 let hoverPanel: HTMLElement;
 let childPanel: HTMLElement;
@@ -25,11 +25,11 @@ export default function init() {
  childGain = document.getElementById("child-stats--gain") as HTMLElement;
 }
 
-export function onHoverEnter(node: Noeud, x: number, y: number) {
-  infoID.innerText = node.id.toString();
-  infoColor.src = COLOR_MAP_SRC[node.couleur];
-  infoColorID.innerText = node.couleur.toString();
-  infoGain.innerText = node.gain.toString();
+export function onHoverEnter(node: INoeud, x: number, y: number) {
+  infoID.innerText = node.getId().toString();
+  infoColor.src = COLOR_MAP_SRC[node.getCouleur()];
+  infoColorID.innerText = node.getCouleur().toString();
+  infoGain.innerText = node.getGain().toString();
 
   const width = hoverPanel.offsetWidth;
   const height = hoverPanel.offsetHeight;
@@ -44,9 +44,9 @@ export function onHoverExit() {
   hoverPanel.style.opacity = "0";
 }
 
-export function onHoverChildEnter(node: Noeud, parent: Noeud, x: number, y: number) {
-  childID.innerText = node.id.toString();
-  childGain.innerText = node.gain.toString();
+export function onHoverChildEnter(node: INoeud, parent: INoeud, x: number, y: number) {
+  childID.innerText = node.getId().toString();
+  childGain.innerText = node.getGain().toString();
   childPanel.style.display = "block";
   onHoverEnter(parent, x, y);
 }

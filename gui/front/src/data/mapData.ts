@@ -1,20 +1,22 @@
 import { Arete } from "./arete";
+import { IArete } from "./iArete.ts";
+import { INoeud } from "./iNoeud.ts";
 import { MapTOMLData } from "./types.ts";
 import { Noeud } from "./noeud/noeud";
 
 export class MapData {
-  nodes: Array<Noeud>;
-  edges: Array<Arete>;
-  invalidEdges: Array<Arete>; // Aretes qui forment le contour des noeuds fusionnés
+  nodes: Array<INoeud>;
+  edges: Array<IArete>;
+  invalidEdges: Array<IArete>; // Aretes qui forment le contour des noeuds fusionnés
   width: number; // Diff entre les coordonnées min et max
   height: number;
   minX: number; // Coordonnee noeud minimum
   minY: number;
-  
+
   constructor(
-      nodes: Array<Noeud>,
-      edges: Array<Arete>,
-      invalidEdges: Array<Arete>,
+      nodes: Array<INoeud>,
+      edges: Array<IArete>,
+      invalidEdges: Array<IArete>,
       width: number,
       height: number,
       minX: number,
@@ -27,6 +29,33 @@ export class MapData {
     this.height = height;
     this.minX = minX;
     this.minY = minY;
+  }
+
+  getNode(x: number, y: number): INoeud | undefined {
+    return this.nodes
+      .find(node => node.getPosition().x === x && node.getPosition().y === y);
+  }
+
+  addNode(noeud: INoeud) {
+    this.nodes.push(noeud);
+  }
+
+  removeNode(noeud: INoeud) {
+    const index = this.nodes.indexOf(noeud);
+    if (index !== -1) {
+      this.nodes.splice(index, 1);
+    }
+  }
+
+  addEdge(edge: IArete) {
+    this.edges.push(edge);
+  }
+
+  removeEdge(edge: IArete) {
+    const index = this.edges.indexOf(edge);
+    if (index !== -1) {
+      this.edges.splice(index, 1);
+    }
   }
 
   /**
@@ -88,15 +117,7 @@ export class MapData {
         invalideListe.push(arete);
     }
 
-    return {
-      edges: areteListe,
-      height: maxY! - minY!,
-      invalidEdges: invalideListe,
-      minX: minX!,
-      minY: minY!,
-      nodes: noeuds,
-      width: maxX! - minX!,
-    };
+    return new MapData(noeuds, areteListe, invalideListe, maxX! - minX!, maxY! - minY!, minX!, minY!);
   }
 }
 

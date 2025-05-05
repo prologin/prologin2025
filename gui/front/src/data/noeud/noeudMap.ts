@@ -1,8 +1,8 @@
 import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
 import { onHoverChildEnter, onHoverChildExit, onHoverEnter, onHoverExit } from "../../dom/hover-panel.js";
 import { COLOR_MAP } from "../../resources";
+import { INoeud } from "../iNoeud";
 import { MapData } from "../mapData";
-import { Noeud } from "./noeud";
 import { Vector2 } from "../../utils/vector2";
 import { app } from "../../globals";
 
@@ -36,7 +36,7 @@ export class NodeMap {
     });
   }
 
-  buildNodeHover(node: Noeud, parent: Noeud | null, x: number, y: number, container: Container)
+  buildNodeHover(node: INoeud, parent: INoeud | null, x: number, y: number, container: Container)
   {
     const divFactor = 1.8;
     const gr = new Graphics()
@@ -68,18 +68,18 @@ export class NodeMap {
    * Ajoute un sprite pour un noeud donné
    * @param node: Noeud à process
    */
-  private drawOneNode(node: Noeud, container : Container) {
-    if (node.parent) return;
+  private drawOneNode(node: INoeud, container : Container) {
+    if (node.getParent()) return;
 
     const height = this.mapData.height;
     const min = new Vector2(this.mapData.minX, this.mapData.minY);
 
-    if (node.noeudsAmas.length === 0) {
+    if (node.getNoeudsAmas().length === 0) {
       const texture: Texture = Assets.get("iceberg_simple");
       const iceberg = new Sprite(texture);
       iceberg.anchor.set(0.5);
 
-      const pos = node.position.subtract(min);
+      const pos = node.getPosition().subtract(min);
       const x = pos.x * this.spacing + this.spacing / 2;
       const y = (height - pos.y) * this.spacing + this.spacing / 2;
 
@@ -96,7 +96,7 @@ export class NodeMap {
 
 
       const divFactor = 1.8;
-      const tex = COLOR_MAP[node.couleur];
+      const tex = COLOR_MAP[node.getCouleur()];
       const gr = new Graphics()
         .circle(x, y + this.spriteSize / (divFactor * 4), this.spriteSize / divFactor)
         .fill({
@@ -112,8 +112,8 @@ export class NodeMap {
 
     let path = new GraphicsPath();
 
-    let currentNode = node.noeudsAmas.splice(0, 1)[0];
-    let pos = currentNode.position.subtract(min);
+    let currentNode = node.getNoeudsAmas().splice(0, 1)[0];
+    let pos = currentNode.getPosition().subtract(min);
 
     const x = pos.x * this.spacing + this.spriteSize / 2;
     const y = (height - pos.y) * this.spacing + this.spriteSize / 2;
@@ -121,14 +121,14 @@ export class NodeMap {
 
     this.buildNodeHover(currentNode, node, x, y, container);
 
-    while (node.noeudsAmas.length !== 0) {
-      for (const edge of currentNode.aretesLiees) {
-        const fin: Noeud = edge.fin.id === currentNode.id ? edge.debut : edge.fin;
+    while (node.getNoeudsAmas().length !== 0) {
+      for (const edge of currentNode.getAretesLiees()) {
+        const fin: INoeud = edge.getFin().getId() === currentNode.getId() ? edge.getDebut() : edge.getFin();
 
-        const index = node.noeudsAmas.findIndex((elt: Noeud) => elt.id === fin.id);
+        const index = node.getNoeudsAmas().findIndex((elt: INoeud) => elt.getId() === fin.getId());
         if (index !== -1) {
-          currentNode = node.noeudsAmas.splice(index, 1)[0];
-          pos = currentNode.position.subtract(min);
+          currentNode = node.getNoeudsAmas().splice(index, 1)[0];
+          pos = currentNode.getPosition().subtract(min);
 
           const x = pos.x * this.spacing + this.spacing / 2;
           const y = (height - pos.y) * this.spacing + this.spacing / 2;
@@ -170,12 +170,12 @@ export class NodeMap {
       return;
 
     for (const node of this.mapData.nodes) {
-      if (node.parent)
+      if (node.getParent())
         continue;
 
-      const text = new Text({ text: node.id.toString() });
+      const text = new Text({ text: node.getId().toString() });
       const min = new Vector2(this.mapData.minX, this.mapData.minY);
-      const pos = node.position.subtract(min);
+      const pos = node.getPosition().subtract(min);
 
       const height = this.mapData.height - this.mapData.minY - 2;
       text.x = pos.x * this.spacing;
