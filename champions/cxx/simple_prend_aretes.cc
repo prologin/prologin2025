@@ -27,13 +27,6 @@ void jouer_tour()
     // TODO
 }
 
-/// Fonction appelée après chaque fusion.
-void post_fusion(int joueur, std::vector<int> noeuds, int arete_capturee)
-{
-    std::cout << "FUSION" << std::endl;
-    // TODO
-}
-
 /// Fonction appelée à la fin de la partie.
 void partie_fin()
 {

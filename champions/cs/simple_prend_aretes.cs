@@ -21,13 +21,6 @@ namespace Champion {
             // TODO
         }
 
-        // Fonction appelée après chaque fusion.
-        void PostFusion(int joueur, int[] noeuds, int arete_capturee)
-        {
-            Console.WriteLine("FUSION");
-            // TODO
-        }
-
         // Fonction appelée à la fin de la partie.
         void PartieFin()
         {

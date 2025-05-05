@@ -18,13 +18,6 @@ def jouer_tour():
         return
     erreur = capturer_arete(aretes[0].id_arete)
     print(erreur)
-    
-
-# Fonction appelée après chaque fusion.
-def post_fusion(joueur, noeuds, arete_capturee):
-    print("FUSION")
-    # TODO
-    pass
 
 
 # Fonction appelée à la fin de la partie.

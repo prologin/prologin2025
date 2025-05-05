@@ -21,13 +21,6 @@ void jouer_tour(void)
     // TODO
 }
 
-// Fonction appelée après chaque fusion.
-void post_fusion(int joueur, noeud_array noeuds, arete_array aretes_capturees)
-{
-    printf("FUSION\n");
-    // TODO
-}
-
 // Fonction appelée à la fin de la partie.
 void partie_fin(void)
 {

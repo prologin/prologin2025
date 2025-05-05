@@ -32,12 +32,6 @@ jouer_tour = do
             printf "Valeur (int) retour de la capture d'arete %s\n" (show r)
             afficher_erreur r
 
--- Fonction appelée après chaque fusion.
-post_fusion :: IO ()
-post_fusion = do
-    putStrLn "FUSION"
-    return () -- TODO
-
 -- Fonction appelée à la fin de la partie.
 partie_fin :: IO ()
 partie_fin = do
@@ -50,9 +44,6 @@ foreign export ccall hs_partie_init :: IO ()
 
 hs_jouer_tour = jouer_tour
 foreign export ccall hs_jouer_tour :: IO ()
-
-hs_post_fusion = post_fusion
-foreign export ccall hs_post_fusion :: IO ()
 
 hs_partie_fin = partie_fin
 foreign export ccall hs_partie_fin :: IO ()

@@ -26,15 +26,6 @@ let jouer_tour () : unit =
     flush stderr;
     flush stdout
 
-let post_fusion (joueur:int) (noeuds:int array) (arete_capturee:int) : unit =
-(** Fonction appelée après chaque fusion. *)
-    Printf.printf "FUSION\n";
-    (* TODO *)
-
-    (* Pour s'assurer que les sorties s'affichent *)
-    flush stderr;
-    flush stdout
-
 let partie_fin () : unit =
 (** Fonction appelée à la fin de la partie. *)
     Printf.printf "FIN\n";

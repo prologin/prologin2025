@@ -30,12 +30,6 @@ function jouer_tour()
     // TODO
 }
 
-// Fonction appelée après chaque fusion.
-function post_fusion(joueur, noeuds, arete_capturee)
-{
-    echo "FUSION\n";
-}
-
 // Fonction appelée à la fin de la partie.
 function partie_fin()
 {
