@@ -118,15 +118,18 @@ TEST_F(ApiTestSanteny, TestContractionWeirdTest) {
     EXPECT_EQ(carte.get_arete(14).get_proprietaire(), PERSONNE);
 
     EXPECT_EQ(st.contraction.repr, 0);
-    ASSERT_EQ(st.contraction.noeuds_fusion.size(), 4);
-    
-    EXPECT_EQ(st.contraction.noeuds_fusion[0], 0);
+    ASSERT_EQ(st.contraction.noeuds_fusion.size(), 9);
 
-    std::set<int> cycle2{0, 3, 6, 7};
+    std::multiset<int> cycle2{4, 2, 0, 1, 5, 4, 6, 7, 3};
     for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
     {
-        EXPECT_EQ(cycle2.count(st.contraction.noeuds_fusion[i]), 1);
-        cycle2.erase(st.contraction.noeuds_fusion[i]);
+        std::cout << "i = " << i << " noeuds_fusion[i] = " << st.contraction.noeuds_fusion[i] << std::endl;
+        EXPECT_NE(cycle2.count(st.contraction.noeuds_fusion[i]), 0);
+        auto it = cycle2.find(st.contraction.noeuds_fusion[i]);
+        if (it != cycle2.end())
+        {
+            cycle2.erase(it);
+        }
     }
     EXPECT_EQ(cycle2.size(), 0);
 

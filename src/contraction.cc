@@ -417,9 +417,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
 
 
     // Modifie les valeurs des arêtes (au bord) qui sont contractées
-    st->contraction.noeuds_fusion.push_back(cycle[0]);
     for (unsigned int i = 1; i < cycle.size(); i++) {
-        st->contraction.noeuds_fusion.push_back(cycle[i]);
         auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
         arete.set_proprietaire(INEXISTANT);
     }
@@ -458,6 +456,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     // noeuds concernés
     for (const Noeud* noeud_p : polygon)
     {
+        st->contraction.noeuds_fusion.push_back(noeud_p->get_id());
         noeuds_concernes.emplace(noeud_p->get_id());
     }
 
