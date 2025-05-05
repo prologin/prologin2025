@@ -3,11 +3,11 @@ import "./dom/init.ts";
 
 import { app, initApp } from "./globals";
 
+import { DumpPlayer } from "./dump_player/dump_player.ts";
 import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
-import { Visualizer } from "./visualizer/visualizer";
 
 import { loadResources } from "./resources";
 
@@ -32,15 +32,30 @@ window.addEventListener("wheel", (event) => {
 document.oncontextmenu = () => false;
 
 let editor: Editor | undefined;
-let visualiseur: Visualizer | undefined;
 let map: MapData | undefined;
+let dumpPlayer: DumpPlayer | undefined = undefined;
 
 const editorButton = document.getElementById("editorButton");
 const visualizerButton = document.getElementById("visualizerButton");
 const backButton = document.getElementById("backButton");
 const colors = document.getElementById("colors");
 const editionMenu = document.getElementById("edition-menu");
-const hoverMenu = document.getElementById("node-info-hover");
+const dumpSelector = document.getElementById("dump-selector") as HTMLElement;
+const dumpSelectorInput = document.getElementById("dump-selector__input") as HTMLInputElement;
+const replayMenu = document.getElementById("replay-menu") as HTMLElement;
+
+
+dumpSelectorInput?.addEventListener("change", async (e) => {
+  const target = e.target! as HTMLInputElement;
+  const file: File = target.files![0];
+  const replay: IStrategy = new Replay(await file.text());
+  if (dumpPlayer == null)
+    dumpPlayer = new DumpPlayer(replay);
+  else
+    dumpPlayer.setStrategy(replay);
+  dumpSelector.style.display = "none";
+  replayMenu.style.display = "flex";
+});
 
 async function run(type: string) {
   app.canvas.style.display = "block";
@@ -61,21 +76,7 @@ async function run(type: string) {
     editor = new Editor();
     editor.draw();
   } else {
-    if (map === undefined) {
-      const filename = await fetch("/dump.toml");
-      const replay: IStrategy = new Replay(await filename.text());
-      for (let i = 0; i < replay.getNombreTour(); i++) {
-        if (visualiseur !== undefined)
-          visualiseur.hide();
-        map = replay.fetchTour(i - 1).map!;
-        visualiseur = new Visualizer(map);
-        visualiseur.draw();
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      }
-    } else {
-      visualiseur =  new Visualizer(map);
-      visualiseur.draw();
-    }
+    dumpSelector.style.display = "block";
   }
 }
 
@@ -89,9 +90,6 @@ async function showMenu() {
   }
   if (colors !== null) {
     colors.style.display = "none";
-  }
-  if (hoverMenu !== null) {
-    hoverMenu.style.opacity = "0";
   }
 
   editorButton?.addEventListener("click", () => {
@@ -115,7 +113,7 @@ async function showMenu() {
       map = editor?.exporter();
     }
     editor?.hide();
-    visualiseur?.hide();
+    dumpPlayer?.hide();
     if (visualizerButton != null)
       visualizerButton.style.display = "";
     if (editorButton != null)

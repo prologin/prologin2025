@@ -12,6 +12,8 @@ let infoGain: HTMLElement;
 let childID: HTMLElement;
 let childGain: HTMLElement;
 
+const logsPanel = document.getElementById("metadata-logs") as HTMLElement;
+
 export default function init() {
  hoverPanel = document.getElementById("node-info-hover") as HTMLElement;
  childPanel = document.getElementById("child-stats") as HTMLElement;
@@ -34,7 +36,12 @@ export function onHoverEnter(node: INoeud, x: number, y: number) {
   const width = hoverPanel.offsetWidth;
   const height = hoverPanel.offsetHeight;
 
-  hoverPanel.style.left = `${x + width < window.innerWidth ? x : x - width}px`;
+  const computedStyle = window.getComputedStyle(logsPanel);
+  const logsPanelSize = parseInt(computedStyle.getPropertyValue("margin-right")) +
+    parseInt(computedStyle.getPropertyValue("width"));
+  console.log(logsPanelSize);
+
+  hoverPanel.style.left = `${x + width < window.innerWidth - logsPanelSize ? x : x - width}px`;
   hoverPanel.style.top = `${y < height ? y : y - height}px`;
 
   hoverPanel.style.opacity = "100";

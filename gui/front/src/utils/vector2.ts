@@ -21,6 +21,10 @@ export class Vector2 {
     return new Vector2(this.x * factor, this.y * factor);
   }
 
+  divide(factor: number): Vector2 {
+    return new Vector2(this.x / factor, this.y / factor);
+  }
+
   // Calculate the distance between two points
   distance(other: Vector2): number {
     return Math.sqrt((this.x - other.x) ** 2 + (this.y - other.y) ** 2);

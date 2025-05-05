@@ -1,9 +1,11 @@
 import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
 import { onHoverChildEnter, onHoverChildExit, onHoverEnter, onHoverExit } from "../../dom/hover-panel.js";
 import { COLOR_MAP } from "../../resources";
+import { IArete } from "../iArete.js";
 import { INoeud } from "../iNoeud";
 import { MapData } from "../mapData";
 import { Vector2 } from "../../utils/vector2";
+import { Visualizer } from "../../visualizer/visualizer.js";
 import { app } from "../../globals";
 
 export class NodeMap {
@@ -68,7 +70,7 @@ export class NodeMap {
    * Ajoute un sprite pour un noeud donné
    * @param node: Noeud à process
    */
-  private drawOneNode(node: INoeud, container : Container) {
+  private drawOneNode(node: INoeud, bords : Array<IArete>, container : Container) {
     if (node.getParent()) return;
 
     const height = this.mapData.height;
@@ -112,26 +114,32 @@ export class NodeMap {
 
     let path = new GraphicsPath();
 
-    let currentNode = node.getNoeudsAmas().splice(0, 1)[0];
+    const amas = [...node.getNoeudsAmas()];
+    let currentNode = amas.splice(0, 1)[0];
     let pos = currentNode.getPosition().subtract(min);
 
-    const x = pos.x * this.spacing + this.spriteSize / 2;
-    const y = (height - pos.y) * this.spacing + this.spriteSize / 2;
+    const x = pos.x * this.spacing + this.spacing / 2;
+    const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
     path = path.moveTo(x, y);
 
     this.buildNodeHover(currentNode, node, x, y, container);
 
-    while (node.getNoeudsAmas().length !== 0) {
+    while (amas.length !== 0) {
+      const previousLength = amas.length;
+
       for (const edge of currentNode.getAretesLiees()) {
+        if (!bords.includes(edge))
+          continue;
+
         const fin: INoeud = edge.getFin().getId() === currentNode.getId() ? edge.getDebut() : edge.getFin();
 
-        const index = node.getNoeudsAmas().findIndex((elt: INoeud) => elt.getId() === fin.getId());
+        const index = amas.findIndex((elt: INoeud) => elt.getId() === fin.getId());
         if (index !== -1) {
-          currentNode = node.getNoeudsAmas().splice(index, 1)[0];
+          currentNode = amas.splice(index, 1)[0];
           pos = currentNode.getPosition().subtract(min);
 
           const x = pos.x * this.spacing + this.spacing / 2;
-          const y = (height - pos.y) * this.spacing + this.spacing / 2;
+          const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
 
           this.buildNodeHover(currentNode, node, x, y, container);
 
@@ -139,6 +147,9 @@ export class NodeMap {
           break;
         }
       }
+
+      if (amas.length === previousLength)
+        break;
     }
 
     const geometry = buildGeometryFromPath({ path });
@@ -162,9 +173,9 @@ export class NodeMap {
   /**
    * @brief Affiche les id si en mode debug
    */
-  drawNodes(container : Container) {
+  drawNodes(bords : Array<IArete>, container : Container) {
     for (const node of this.mapData.nodes)
-      this.drawOneNode(node, container);
+      this.drawOneNode(node, bords, container);
 
     if (window.location.hash !== "#debug")
       return;

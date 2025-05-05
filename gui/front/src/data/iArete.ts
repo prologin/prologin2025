@@ -5,4 +5,5 @@ export interface IArete {
   getDebut(): INoeud;
   getFin(): INoeud;
   getCouleur(): number;
+  getProprietaire(): number;
 }

@@ -1,3 +1,5 @@
+@import '/node_modules/@fortawesome/fontawesome-free/css/all.min.css';
+
 html, body {
     margin: 0;
     overflow: hidden;
@@ -81,7 +83,7 @@ button {
 
 /* Hover info panel */
 
-#node-info-hover {
+#node-info-hover, #edge-info-hover {
     position: absolute;
 
     background: white;
@@ -89,24 +91,25 @@ button {
     padding: 10px 0 5px 0;
 
     pointer-events: none;
+    opacity: 0;
     transition: opacity 0.1s ease;
 }
 
-#node-info-hover .info-title {
+#node-info-hover .info-title, #edge-info-hover .info-title {
     text-align: center;
     font-weight: bold;
     font-size: 1.3rem;
     padding: 0 10px;
 }
 
-#node-info-hover .node-stats--info {
+#node-info-hover .node-stats--info, #edge-info-hover .edge-stats--info {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin: 0.5em 0.8em;
 }
 
-#node-stats--color {
+#node-stats--color, #edge-stats--color {
     width: 3rem;
     height: 3rem;
     margin: 0 5px;
@@ -114,4 +117,241 @@ button {
 
 #child-stats {
     display: none;
+}
+
+/* Replay Menu */
+
+#replay-menu {
+    border: 0;
+
+    top: 0;
+    position: absolute;
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+#replay-menu #map-preview {
+    position: relative;
+    pointer-events: none;
+    flex: 1 1 0;
+}
+
+#replay-menu * {
+    pointer-events: auto;
+}
+
+/* Replay bar */
+
+#turn-selector {
+    display: none;
+    bottom: 2em;
+    margin: auto;
+    margin-top: 83vh;
+    left: 50%;
+    width: 80%;
+    max-width: 70em;
+}
+
+#turn-selector__controls {
+    display: flex;
+    justify-content: center;
+}
+
+#turn-selector__pause-btn {
+    display: none;
+}
+
+#turn-selector__range {
+    width: 100%;
+}
+
+#turn-selector__range::-moz-range-track, #turn-selector::-webkit-slider-runnable-track {
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+#turn-selector__range::-moz-range-thumb, #turn-selector::-webkit-slider-thumb {
+    width: 1em;
+    height: 1em;
+    border: none;
+    border-radius: 0;
+    background-color: blue;
+}
+
+#dump-selector {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background-color: white;
+    border-radius: 10px;
+    padding: 10px;
+    padding-bottom: 20px;
+}
+
+/* === Metadata logs menu === */
+
+#metadata-logs
+{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: white;
+
+    width: clamp(15em, 25%, 20em);
+    height: 100%;
+
+    margin-right: clamp(-20em, -25%, -15em);
+    transition: margin-right 0.4s ease;
+
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#metadata-logs h1 {
+    margin: 20px 30px;
+}
+
+#metadata-logs.open {
+    margin-right: 0;
+}
+
+#metadata-toggle {
+    background-color: white;
+    border: none;
+    border-radius: 0 0 0 10px;
+    position: absolute;
+
+    width: 3em;
+    height: 3em;
+    left: -3em;
+}
+
+#logs-content {
+    display: block;
+    height: 100%;
+    overflow: scroll;
+}
+
+.color-preview {
+    width: 3em;
+    height: 3em;
+    transform: translate(0, 35%);
+}
+
+.player-1 {
+    color: #056517;
+}
+
+.player-2 {
+    color: #DE1A24;
+}
+
+.logs-turn {
+    margin: 10px;
+    padding: 5px 10px 20px 20px;
+}
+
+.logs-turn:nth-child(odd) {
+    background-color: #eeeeee;
+}
+
+.logs-turn ul {
+    margin-top: -1em;
+    margin-bottom: 2em;
+}
+
+.logs-turn .edge-btn {
+    background-color: transparent;
+    border: none;
+    color: #2d4f8c;
+    text-decoration: underline;
+    font-family: "Plus Jakarta Sans";
+    font-size: 1em;
+}
+
+.logs-turn .edge-btn:hover {
+    font-weight: bold;
+}
+
+/* === Score bar === */
+
+#game-score-container {
+    position: relative;
+    width: fit-content;
+    margin: auto;
+}
+
+#game-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: inherit;
+
+    width: fit-content;
+    padding: 0px 20px;
+
+    background-color: white;
+    border-radius: 0 0 10px 10px;
+    z-index: 1;
+}
+
+#game-score span {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.score-bar {
+    width: 5em;
+    height: 2em;
+}
+
+#score-bar__player-1 {
+    background-color: #056517;
+}
+
+#score-bar__player-2 {
+    background-color: #DE1A24;
+}
+
+#score-recap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: white;
+    border-radius: 10px;
+    padding: 8px 12px;
+
+    text-align: center;
+    font-weight: bold;
+    z-index: 0;
+    opacity: 0;
+
+    transition: top 0.3s ease, opacity 0.3s ease;
+}
+
+#score-recap.visible {
+    top: 3.6em;
+    opacity: 100;
+}
+
+#score-recap__arrow {
+    position: absolute;
+    top: -0.5em;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 2em;
+    color: white;
 }

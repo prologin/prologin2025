@@ -8,12 +8,14 @@ export class Arete implements IArete
   debut: Noeud;
   fin: Noeud;
   couleur: number;
+  proprietaire: number; // 1, 2 pour joueurs 1 et 2, 0 si aucun joueur
 
-  constructor(id: number, debut: Noeud, fin: Noeud, couleur: number) {
+  constructor(id: number, debut: Noeud, fin: Noeud, couleur: number, proprietaire: number = 0) {
     this.id = id;
     this.debut = debut;
     this.fin = fin;
     this.couleur = couleur;
+    this.proprietaire = proprietaire;
   }
   getId(): number {
     return this.id;
@@ -26,5 +28,8 @@ export class Arete implements IArete
   }
   getCouleur(): number {
     return this.couleur;
+  }
+  getProprietaire(): number {
+    return this.proprietaire;
   }
 }

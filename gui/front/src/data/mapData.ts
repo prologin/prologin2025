@@ -1,13 +1,13 @@
-import { Arete } from "./arete";
+import { Arete } from "./arete.ts";
 import { IArete } from "./iArete.ts";
 import { INoeud } from "./iNoeud.ts";
 import { MapTOMLData } from "./types.ts";
-import { Noeud } from "./noeud/noeud";
+import { Noeud } from "./noeud/noeud.ts";
 
 export class MapData {
   nodes: Array<INoeud>;
   edges: Array<IArete>;
-  invalidEdges: Array<IArete>; // Aretes qui forment le contour des noeuds fusionnés
+  bords: Array<IArete>; // Aretes qui forment le contour des noeuds fusionnés
   width: number; // Diff entre les coordonnées min et max
   height: number;
   minX: number; // Coordonnee noeud minimum
@@ -16,7 +16,7 @@ export class MapData {
   constructor(
       nodes: Array<INoeud>,
       edges: Array<IArete>,
-      invalidEdges: Array<IArete>,
+      bords: Array<IArete>,
       width: number,
       height: number,
       minX: number,
@@ -24,7 +24,7 @@ export class MapData {
   ) {
     this.nodes = nodes;
     this.edges = edges;
-    this.invalidEdges = invalidEdges;
+    this.bords = bords;
     this.width = width;
     this.height = height;
     this.minX = minX;
@@ -79,13 +79,13 @@ export class MapData {
       const node = new Noeud(id, nodeData[1], nodeData[2], nodeData[3], nodeData[0]);
 
       // Width and Height calculations
-      minX = minX ? Math.min(node.position.x, minX) : node.position.x;
-      maxX = maxX ? Math.max(node.position.x, maxX) : node.position.x;
-      minY = minY ? Math.min(node.position.y, minY) : node.position.y;
-      maxY = maxY ? Math.max(node.position.y, maxY) : node.position.y;
+      minX = (minX != null) ? Math.min(node.position.x, minX) : node.position.x;
+      maxX = (maxX != null) ? Math.max(node.position.x, maxX) : node.position.x;
+      minY = (minY != null) ? Math.min(node.position.y, minY) : node.position.y;
+      maxY = (maxY != null) ? Math.max(node.position.y, maxY) : node.position.y;
 
       // Parent handling: the parent is always before its children
-      if (nodeData[4] && nodeData[4] !== id) {
+      if (nodeData[4] !== id) {
         noeuds[nodeData[4]].addChild(node);
       }
 
@@ -94,14 +94,13 @@ export class MapData {
 
     // Process edges
     const areteListe: Array<Arete> = [];
-    const invalideListe: Array<Arete> = [];
+    const bords: Array<Arete> = [];
     for (let id = 0; id < areteDataListe.length; id++) {
       const areteData = areteDataListe[id];
-      const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0]);
+      const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0], areteData[3]);
 
-      // Une arete ni valide, ni dans un amas, fait partie du contour d'un noeud fusionné
-      // Les autres ne sont donc pas utilisées
-      if (areteData[4] === 1)
+      // Si fait partie d'une fusion mais pas du bord, on retire
+      if (areteData[3] === -1 && areteData[4] === 0)
         continue;
 
       const noeud1 = areteData[1];
@@ -110,14 +109,14 @@ export class MapData {
       noeuds[noeud1].aretesLiees.push(arete);
       noeuds[noeud2].aretesLiees.push(arete);
 
-      // If not taken
-      if (areteData[3] === 0)
+      // Si ne fait pas partie d'une fusion
+      if (areteData[3] !== -1)
         areteListe.push(arete);
       else
-        invalideListe.push(arete);
+        bords.push(arete);
     }
 
-    return new MapData(noeuds, areteListe, invalideListe, maxX! - minX!, maxY! - minY!, minX!, minY!);
+    return new MapData(noeuds, areteListe, bords, maxX! - minX!, maxY! - minY!, minX!, minY!);
   }
 }
 

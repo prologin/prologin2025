@@ -26,7 +26,7 @@ export class Replay implements IStrategy {
     
     fetchTour(number: number): Tour {
         // If the map is not null, nothing is null
-        if (this.tours[number] !== undefined && this.tours[number].map !== null)
+        if (this.tours[number]?.map != null)
             return this.tours[number];
 
         if (this.tours[number] !== undefined)

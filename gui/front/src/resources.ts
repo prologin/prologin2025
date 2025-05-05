@@ -18,7 +18,7 @@ export async function loadResources() {
   if (COLOR_MAP.length !== 0) return;
   // Textures
   Assets.add({ alias: "iceberg_simple", src: "/textures/iceberg_simple.png" });
-  Assets.add({ alias: "iceberg_multiple_center", src: "/textures/iceberg_simple.png" });
+  Assets.add({ alias: "iceberg_multiple_center", src: "/textures/iceberg_multiple.png" });
   Assets.add({ alias: "color1", src: COLOR_MAP_SRC[0] });
   Assets.add({ alias: "color2", src: COLOR_MAP_SRC[1] });
   Assets.add({ alias: "color3", src: COLOR_MAP_SRC[2] });

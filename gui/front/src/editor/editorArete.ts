@@ -55,6 +55,10 @@ export class EditorArete extends Graphics implements IArete {
     return this.endPoint!;
   }
 
+  getProprietaire(): number {
+    return 0; // Pas de proprietaire puisque qu'il n'y a eu aucune partie
+  }
+
   getCouleur(): number {
     return COLOR_MAP.indexOf(this.strokeStyle.texture!);
   }
