@@ -490,12 +490,8 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     for (const int node_id : cycle)
     {
         const Noeud& noeud = st->carte.get_noeud(node_id);
-
-        if (noeud.get_representant_id() == noeud.get_id())
-        {
-            score_gagnee += noeud.get_gain();
-            gain_nouveau_noeud += noeud.get_gain();
-        }
+        score_gagnee += st->carte.get_noeud(noeud.get_representant_id()).get_gain();
+        gain_nouveau_noeud += st->carte.get_noeud(noeud.get_representant_id()).get_gain();
     }
 
     std::vector<Noeud*> polygon = get_polygon_from_cycle(st, cycle);

@@ -197,13 +197,19 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas) {
     st.carte.get_arete(2).set_proprietaire(JOUEUR_1);
     st.carte.get_arete(3).set_proprietaire(JOUEUR_1);
     ASSERT_EQ(api->capturer_arete(11), OK);
+    EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7);
+    EXPECT_EQ(st.carte.get_noeud(1).get_representant_id(), 1);
+    EXPECT_EQ(st.carte.get_noeud(5).get_representant_id(), 1);
+    EXPECT_EQ(st.carte.get_noeud(8).get_representant_id(), 1);
+
     st.carte.get_arete(12).set_proprietaire(JOUEUR_1);
     st.carte.get_arete(13).set_proprietaire(JOUEUR_1);
-
     st.debute_tour(JOUEUR_1);
     st.couleurs_a_jouer = {-1, -1};
     st.joueur_actuel = JOUEUR_1;
     ASSERT_EQ(api->capturer_arete(15), OK);
+    EXPECT_EQ(st.carte.get_noeud(6).get_gain(), -100);
+
     st.carte.get_arete(17).set_proprietaire(JOUEUR_1);
     st.carte.get_arete(16).set_proprietaire(JOUEUR_1);
 
@@ -214,12 +220,15 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas) {
 
     EXPECT_EQ(st.carte.get_noeud(1).get_representant_id(), 1);
     EXPECT_EQ(st.carte.get_noeud(5).get_representant_id(), 1);
-    EXPECT_EQ(st.carte.get_noeud(8).get_representant_id(), 1);
-    EXPECT_EQ(st.carte.get_noeud(10).get_representant_id(), 1);
-    EXPECT_EQ(st.carte.get_noeud(9).get_representant_id(), 1);
+    EXPECT_EQ(st.carte.get_noeud(6).get_representant_id(),1);  // noeud in polygon
     EXPECT_EQ(st.carte.get_noeud(7).get_representant_id(), 1);
-    EXPECT_EQ(st.carte.get_noeud(6).get_representant_id(),
-              1);  // noeud in polygon
+    EXPECT_EQ(st.carte.get_noeud(8).get_representant_id(), 1);
+    EXPECT_EQ(st.carte.get_noeud(9).get_representant_id(), 1);
+    EXPECT_EQ(st.carte.get_noeud(10).get_representant_id(), 1);
+
+    EXPECT_EQ(st.carte.get_noeud(2).get_representant_id(), 2);
+    EXPECT_EQ(st.carte.get_noeud(3).get_representant_id(), 3);
+    EXPECT_EQ(st.carte.get_noeud(4).get_representant_id(), 4);
 
     EXPECT_EQ(st.carte.get_arete(2).get_proprietaire(), INEXISTANT);
     EXPECT_EQ(st.carte.get_arete(3).get_proprietaire(), INEXISTANT);
@@ -237,7 +246,7 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas) {
     EXPECT_EQ(api->score(1), -86);
     EXPECT_EQ(api->score(2), 0);
 
-    EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7UL);
+    EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7);
 }
 
 // YAKA : prendre un cycle avec tous les noeuds dedans
