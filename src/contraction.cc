@@ -171,7 +171,7 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
     for (unsigned int arete_id :
          st->carte.get_aretes_around_noeud(arrivee.get_id())) {
         const Arete& arete = st->carte.get_arete(arete_id);
-        if (arete.get_proprietaire() != INEXISTANT) {
+        if (arete.get_proprietaire() == PERSONNE) { // Logiquement, l'arête ne sera pas INEXISTANT non plus
             continue;
         }
         const Noeud& other_bout =
@@ -185,6 +185,15 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
 
     std::cerr << "find_shortest_path: arrivee_to_amas = "
               << arrivee_to_amas << std::endl;
+    
+    if (arrivee_to_amas == depart.get_id()) {
+        std::cerr << "find_shortest_path: arrivee is the same as depart"
+                  << std::endl;
+        // std::vector<Noeud*> ret;
+        // ret.push_back(&depart);
+        // ret.push_back(&arrivee);
+        // return ret;
+    }
 
     const auto polygon =
         st->carte.get_noeud(depart.get_representant_id()).get_polygon_amas();
@@ -229,49 +238,94 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
  * outer border of the merging cycle : vector of id of noeud
  */
 std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
-                                           const std::vector<unsigned int> cycle)
+                                       const std::vector<unsigned int> raw_cycle)
 {
     // Find pseudo polygon (sections from amas might not be correct in that
     // polygon, that's fixed just after)...
 
     // Display cycle
+    // Copy cycle to avoid modifying the original
     std::cerr << "Cycle: ";
-    for (unsigned int i = 0; i < cycle.size(); i++)
+    std::vector<unsigned int> cycle;
+    for (unsigned int i = 0; i < raw_cycle.size(); i++)
     {
+        cycle.push_back(raw_cycle[i]);
         std::cerr << cycle[i] << " ";
     }
     std::cerr << std::endl;
 
     Noeud& noeud0 = st->carte.get_noeud(cycle[0]);
-
+    Noeud& repr = st->carte.get_noeud(noeud0.get_representant_id());
+    
     std::vector<Noeud*> pseudo_polygon;
-    pseudo_polygon.push_back(&noeud0);
-    std::cerr << "Adding (first) " << noeud0.get_id() << " to pseudo_polygon"
-              << std::endl;
+
+    if (repr.get_polygon_amas().size() > 1) {
+        std::cerr << "Putting" << noeud0.get_id() << " at the end of the cycle"
+                  << std::endl;
+
+        std::rotate(cycle.begin(), cycle.begin() + 1, cycle.end());
+
+        std::cerr << "Cycle: ";
+        for (unsigned int i = 0; i < cycle.size(); i++)
+        {
+            std::cerr << cycle[i] << " ";
+        }
+        std::cerr << std::endl;
+
+        Noeud& noeud_start = st->carte.get_noeud(cycle[0]);
+        pseudo_polygon.push_back(&noeud_start);
+        std::cerr << "Adding (first) " << noeud_start.get_id() << " to pseudo_polygon"
+                  << std::endl;
+    }
+
+    else {
+        pseudo_polygon.push_back(&noeud0);
+        std::cerr << "Adding (first) " << noeud0.get_id() << " to pseudo_polygon"
+                  << std::endl;
+    }
 
     for (unsigned int i = 1; i < cycle.size(); i++)
     {
+        std::cerr << "Looking at index " << i << " : " << cycle[i] << std::endl;
+
         Noeud* last = pseudo_polygon.back();
         Noeud& noeud = st->carte.get_noeud(cycle[i]);
+        Noeud& repr = st->carte.get_noeud(noeud.get_representant_id());
         Noeud& last_repr = st->carte.get_noeud(last->get_representant_id());
-        
-        if (last_repr.get_polygon_amas().size() == 1)
-        {  // Last one was a single node, so the path between it and the
+
+        if (repr.get_polygon_amas().size() == 1 && last_repr.get_polygon_amas().size() == 1)
+        {  // Current and last one was a single node, so the path between it and the
             // next one is simple
             pseudo_polygon.push_back(&noeud);
             std::cerr << "Adding " << noeud.get_id() << " to pseudo_polygon"
                       << std::endl;
+        } else if (last_repr.get_polygon_amas().size() == 1)
+        {  // Last one was a single node, current is in an amas, so we need to find
+            // a path between both
+            std::vector<Noeud*> middle = find_shortest_path(st, noeud, *last);
+            std::reverse(middle.begin(), middle.end());
+            pseudo_polygon.insert(pseudo_polygon.end(), middle.begin() + 1,
+                                  middle.end());
+            // Display each id of middle
+            std::cerr << "Adding path from " << noeud.get_id() << " to "
+                      << last->get_id() << " to pseudo_polygon: ";
+            for (size_t i = 1; i < middle.size(); ++i) {
+                const Noeud* n = middle[i];
+                std::cerr << n->get_id() << " ";
+            }
+            std::cerr << std::endl;
         }
         else
         {  // Last one was a bout of an amas, so we need to find a path
             // in the amas from the last one to the next one (amas + 1)
             std::vector<Noeud*> middle = find_shortest_path(st, *last, noeud);
+
             pseudo_polygon.insert(pseudo_polygon.end(), middle.begin() + 1,
                                   middle.end());
             // Display each id of middle
             std::cerr << "Adding path from " << last->get_id() << " to " << noeud.get_id() << " to pseudo_polygon: ";
-            for (const Noeud* n : middle)
-            {
+            for (size_t i = 1; i < middle.size(); ++i) {
+                const Noeud* n = middle[i];
                 std::cerr << n->get_id() << " ";
             }
             std::cerr << std::endl;
@@ -294,20 +348,26 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
         Noeud* n = pseudo_polygon[i];
         const Noeud& repr = st->carte.get_noeud(n->get_representant_id());
 
+
         std::cerr << "Looking at node " << n->get_id() << " with repr "
                   << repr.get_id() << std::endl;
         if (repr.get_polygon_amas().size() == 1)
         {
+            std::cerr << "Node " << n->get_id() << " is a single node, skipping"
+                      << std::endl;
             continue;
         }
-        else if (beginning == nullptr)
-        {
+        else if (beginning == nullptr) {
+            std::cerr << "Node " << n->get_id() << " is the first node of an amas"
+                      << std::endl;
             beginning_i = i;
             beginning = n;
         }
-        else if (i + 1 < pseudo_polygon.size() &&
+        else if (i + 1 >= pseudo_polygon.size() ||
                    pseudo_polygon[i + 1]->get_representant_id() != n->get_representant_id())
         {
+            std::cerr << "Node " << n->get_id() << " is the last node of an amas"
+                      << std::endl;
             // Choose path between beginning and n
             unsigned int bout_min = std::min(beginning->get_id(), n->get_id());
             unsigned int bout_max = std::max(beginning->get_id(), n->get_id());
@@ -391,6 +451,8 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
             beginning = nullptr;
         }
     }
+
+    // pseudo_polygon.pop_back();
 
     // Print the pseudo polygon
     std::cerr << "Resulting pseudo polygon: ";
