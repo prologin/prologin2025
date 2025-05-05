@@ -126,7 +126,7 @@ showMenu();
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("help-container")!;
 
-  const resp = await fetch("help.html");
+  const resp = await fetch("/pages/help.html");
   const html = await resp.text();
   container.innerHTML = html;
 
