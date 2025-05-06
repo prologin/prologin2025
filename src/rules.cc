@@ -87,10 +87,18 @@ void Rules::at_spectator_end(rules::ClientMessenger_sptr) {
 }
 
 void Rules::player_turn() {
-    try {
-        sandbox_.execute(champion_jouer_tour_);
-    } catch (utils::SandboxTimeout&) {
-        FATAL("player_turn: timeout");
+    if (api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.first)
+        || api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.second))
+    {
+        try {
+            sandbox_.execute(champion_jouer_tour_);
+        } catch (utils::SandboxTimeout&) {
+            FATAL("player_turn: timeout");
+        }
+    }
+    else
+    {
+        api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
     }
 }
 
