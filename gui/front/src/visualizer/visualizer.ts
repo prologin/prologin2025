@@ -1,4 +1,4 @@
-import { Container, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix } from "pixi.js";
+import { Container, FederatedMouseEvent, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix } from "pixi.js";
 import initHoverPanel, { onHoverEnter, onHoverExit } from "../dom/edge-hover-panel";
 import { COLOR_MAP } from "../resources";
 import { MapData } from "../data/mapData";
@@ -28,6 +28,9 @@ export class Visualizer {
   static MAX_NODES: number = 150;
   static DIM_MIN: number = -100;
   static DIM_MAX: number = 100;
+  static realMax = (Visualizer.DIM_MAX + 1) * Visualizer.nodeSpacing;
+  static realMin = Visualizer.DIM_MIN * Visualizer.nodeSpacing;
+
 
 
   constructor(mapContent: MapData) {
@@ -51,9 +54,49 @@ export class Visualizer {
     app.stage.on("pointerupoutside", onDragEnd);
     app.stage.on("pointerdown", onDragStart, this);
     app.stage.on("wheel", onScroll, this);
+    app.stage.on("mousemove", onMouseMove, this);
 
-    function onDragMove(event: FederatedPointerEvent) {
-      containerLocal.parent.toLocal(event.global, undefined, containerLocal.position);
+    const coordDiv: HTMLDivElement = document.getElementById("coordCursor") as
+                                      HTMLDivElement;
+    function onMouseMove(event: FederatedMouseEvent) {
+      const point = event.getLocalPosition(containerLocal);
+
+      point.x = Math.round(
+        ((point.x - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
+        / 100;
+      point.y = Math.round(
+        ((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
+        / 100;
+
+      coordDiv.innerHTML = "x: " + point.x + ", y: " + point.y;
+    }
+
+    function onDragMove(event: FederatedMouseEvent) {
+      const scaleFactorX = 1 / containerLocal.scale.x;
+      const scaleFactorY = 1 / containerLocal.scale.y;
+
+      const point = containerLocal.parent.toLocal(event.global);
+      const pivot = containerLocal.pivot;
+
+      const distLeft = event.globalX * scaleFactorX;
+      const distRight = (screen.width - event.globalX) * scaleFactorX;
+      const distTop = event.globalY * scaleFactorY;
+      const distBot = (screen.height - event.globalY) * scaleFactorY;
+
+      if (distLeft > pivot.x - Visualizer.realMin) {
+        point.x = (pivot.x - Visualizer.realMin) * containerLocal.scale.x;
+      }
+      if (distRight > Visualizer.realMax - pivot.x) {
+        point.x = screen.width - (Visualizer.realMax - pivot.x) * containerLocal.scale.x;
+      }
+      if (distTop > pivot.y - Visualizer.realMin) {
+        point.y = (pivot.y - Visualizer.realMin) * containerLocal.scale.y;
+      }
+      if (distBot > Visualizer.realMax - pivot.y) {
+        point.y = screen.height - (Visualizer.realMax - pivot.y) * containerLocal.scale.y;
+      }
+
+      containerLocal.position.set(point.x, point.y);
     }
 
     function onDragStart(event: FederatedPointerEvent) {
@@ -91,7 +134,9 @@ export class Visualizer {
       }
       containerLocal.scale.x = Math.max(0.4, Math.min(containerLocal.scale.x, 1.5));
       containerLocal.scale.y = Math.max(0.4, Math.min(containerLocal.scale.y, 1.5));
-      // deltaY can be 0 if a horizontal scroll is used
+
+      // call DragMove to avoid scrolling out of bound
+      onDragMove(event);
     }
   }
 
@@ -166,6 +211,9 @@ export class Visualizer {
     app.stage.off("pointerupoutside");
     app.stage.off("pointerdown");
     app.stage.off("wheel");
+    app.stage.off("mousemove");
+    const coordDiv: HTMLDivElement = document.getElementById("coordCursor") as HTMLDivElement;
+    coordDiv.innerHTML = "";
   }
 
   clearMap(): void {

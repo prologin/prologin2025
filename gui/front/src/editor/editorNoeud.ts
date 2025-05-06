@@ -115,13 +115,12 @@ export class EditorNoeud extends Graphics implements INoeud {
     this.clear();
     this.setPosition(pos.x, pos.y);
     this.circle(0, 0, Visualizer.nodeSpriteSize / 2);
-    if (this.errorStroke.nb > 0)
-      this.stroke(this.errorStroke.val);
     if (!rollBack) {
       this.fill(this.nodeDesign(COLOR_MAP[this.master.choosenColor]));
     } else {
       this.fill(this.nodeDesign(this.prevColor));
     }
+    this.errorStroke.nb = -1;
     this.alpha = alpha ?? 1;
     this.gainText.alpha = alpha === 0 ? 0 : 1;
   }
@@ -136,12 +135,12 @@ export class EditorNoeud extends Graphics implements INoeud {
   }
 
   async showError() {
-    this.errorStroke.nb += 1;
+    this.errorStroke.nb = this.errorStroke.nb <= 0 ? 1 : this.errorStroke.nb + 1;
     this.stroke(this.errorStroke.val);
     await new Promise(r => setTimeout(r, WAITING_ERR_SEC * 1000));
     this.errorStroke.nb -= 1;
     if (this.errorStroke.nb === 0 && this.isSet) {
-      this.redraw({ rollBack: true });
+      this.redraw({ alpha: this.alpha, rollBack: true });
     }
   }
 
@@ -155,6 +154,7 @@ export class EditorNoeud extends Graphics implements INoeud {
 function onNodeOver(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorNoeud)) return;
   const target: EditorNoeud = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   const oldMode = target.master.mode;
   if (target.master.shiftKey) {
@@ -198,6 +198,7 @@ function onNodeOver(event: FederatedPointerEvent) {
 function onNodeOut(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorNoeud)) return;
   const target: EditorNoeud = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   const oldMode = target.master.mode;
   if (target.master.mode === EditionMode.Node) {
@@ -215,6 +216,7 @@ function onNodeOut(event: FederatedPointerEvent) {
 function onNodeDown(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorNoeud) || event.button === 1) return;
   const target: EditorNoeud = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   const oldMode = target.master.mode;
   if (event.button === 2 && target.master.mode === EditionMode.Node) {
@@ -222,6 +224,11 @@ function onNodeDown(event: FederatedPointerEvent) {
   } else if (target.master.shiftKey) {
     target.master.mode = EditionMode.Arete;
   }
+
+  const showError = (a: EditorArete) => {
+    a.showError();
+    return false;
+  };
 
   if (target.isSet) {
     if (target.master.mode === EditionMode.Node) {
@@ -239,9 +246,10 @@ function onNodeDown(event: FederatedPointerEvent) {
       } else if (target.master.startingPoint !== target
         && target.connectedAretes.every(
           (a: EditorArete) => !(
-            (a.startingPoint === target.master.startingPoint && a.endPoint === target)
-            || (a.startingPoint === target && a.endPoint === target.master.startingPoint)),
-        ) && !isCollide(target.master.allObjectByCollisionBox,
+            (a.startingPoint === target.master.startingPoint && a.endPoint === target) ||
+            (a.startingPoint === target && a.endPoint === target.master.startingPoint)) ||
+            showError(a)) &&
+              !isCollide(target.master.allObjectByCollisionBox,
           { endPoint: target, startingPoint: target.master.startingPoint },
           target.master.arete!)
       ) {
@@ -308,6 +316,7 @@ function onNodeDown(event: FederatedPointerEvent) {
 function onNodeUp(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorNoeud)) return;
   const target: EditorNoeud = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   if (!target.master.edgeDragCreation) return;
 
@@ -330,9 +339,15 @@ function onNodeUp(event: FederatedPointerEvent) {
       console.error("La limite maximum de noeud a été atteinte (MAX " +
                     Visualizer.MAX_NODES + ")");
     }
+    target.redraw({ alpha: 0 });
     cancelEdgeCreation(target.master);
     return;
   }
+
+  const showError = (a: EditorArete) => {
+    a.showError();
+    return false;
+  };
 
   if (
   // Verifie que le noeud appuyé n'est pas le noeud de départ
@@ -342,8 +357,8 @@ function onNodeUp(event: FederatedPointerEvent) {
     target.connectedAretes.every(
       (a: EditorArete) => !(
         (a.startingPoint === target.master.startingPoint && a.endPoint === target)
-        || (a.startingPoint === target && a.endPoint === target.master.startingPoint)),
-    ) &&
+        || (a.startingPoint === target && a.endPoint === target.master.startingPoint)
+      ) || showError(a)) &&
 
     // Et vérifie que il n'y a pas de collision
     !isCollide(target.master.allObjectByCollisionBox,
@@ -357,6 +372,7 @@ function onNodeUp(event: FederatedPointerEvent) {
       if (ind !== -1) {
         target.master.allObjectByCollisionBox.splice(ind, 1);
       }
+      target.redraw({ alpha: 0 });
     }
     cancelEdgeCreation(target.master);
     return;
@@ -398,7 +414,6 @@ function cancelEdgeCreation(masterRef: MasterType) {
 function onWheel(event: FederatedWheelEvent) {
   if (!(event.target instanceof EditorNoeud)) return;
   const target: EditorNoeud = event.target;
-
   if (target.master.mode !== EditionMode.Node) return;
 
   if (!target.master.ctrlKey || !target.isSet) return;

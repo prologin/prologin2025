@@ -90,12 +90,12 @@ export class EditorArete extends Graphics implements IArete {
     this.#error.val.moveTo(this.startingPoint!.x, this.startingPoint!.y);
     this.#error.val.lineTo(this.endPoint!.x, this.endPoint!.y);
     this.#error.val.stroke({ alpha: 1, color: 0xff0000, width: Visualizer.ARETE_WIDTH + 4 });
-    this.master.allAretes.addChild(this.#error.val);
+    this.master.errorContainer.addChild(this.#error.val);
     await new Promise(r => setTimeout(r, WAITING_ERR_SEC * 1000));
     this.#error.nb -= 1;
     if (this.#error.nb === 0) {
       this.#error.val.clear();
-      this.master.allAretes.removeChild(this.#error.val);
+      this.master.errorContainer.removeChild(this.#error.val);
     }
   }
 
@@ -125,6 +125,7 @@ export class EditorArete extends Graphics implements IArete {
 function areteDown(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorArete)) return;
   const target: EditorArete = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   const oldMode = target.master.mode;
   if (event.button === 2) {
@@ -144,6 +145,7 @@ function areteDown(event: FederatedPointerEvent) {
 function areteOver(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorArete)) return;
   const target: EditorArete = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   target.master.areteOver = target;
   if (target.master.mode === EditionMode.Arete &&
@@ -158,6 +160,7 @@ function areteOver(event: FederatedPointerEvent) {
 function areteOut(event: FederatedPointerEvent) {
   if (!(event.target instanceof EditorArete)) return;
   const target: EditorArete = event.target;
+  if (target.master.mode === EditionMode.Move) return;
 
   target.master.areteOver = undefined;
   if (target.master.mode === EditionMode.Arete) {

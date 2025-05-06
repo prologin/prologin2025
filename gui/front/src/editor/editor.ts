@@ -26,6 +26,8 @@ export type MasterType = {
   shiftKey: boolean,
   /** Indique si ctrl est pressé. */
   ctrlKey: boolean,
+  /** Container avec toutes les affichages d'erreur */
+  errorContainer: Container,
   /** Indique si l'arête est créée par drag */
   edgeDragCreation: boolean | undefined,
   /** Indique le mode actuel */
@@ -62,7 +64,9 @@ export class Editor extends Visualizer {
 
   allAretesByRect: ObjectByCollision = [];
 
-  grid: Graphics = new Graphics({ zIndex: -1 });
+  grid: Graphics = new Graphics({ zIndex: -2 });
+
+  errorContainer: Container = new Container({ zIndex: -1 });
 
   allAretes: Container = new Container({ zIndex: 0 });
 
@@ -100,6 +104,7 @@ export class Editor extends Visualizer {
       choosenColor: 0,
       ctrlKey: false,
       edgeDragCreation: undefined,
+      errorContainer: this.errorContainer,
       gainTexts: this.gainTexts,
       mapData: this.mapData,
       mode: EditionMode.Node,
@@ -216,15 +221,12 @@ export class Editor extends Visualizer {
     super.draw();
 
     // Gestion du dessin de la grille.
-    const max = Visualizer.DIM_MAX * Visualizer.nodeSpacing + Visualizer.nodeSpriteSize;
-    const min = Visualizer.DIM_MIN * Visualizer.nodeSpacing + Visualizer.nodeSpriteSize / 2;
-
     for (let i = Visualizer.DIM_MIN; i <= Visualizer.DIM_MAX; i++) {
       this.grid
-        .moveTo(i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2, min)
-        .lineTo(i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2, max)
-        .moveTo(min, i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2)
-        .lineTo(max, i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2);
+        .moveTo(i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2, Visualizer.realMin)
+        .lineTo(i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2, Visualizer.realMax)
+        .moveTo(Visualizer.realMin, i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2)
+        .lineTo(Visualizer.realMax, i * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2);
     }
     this.grid.stroke({ alpha: this.opacity, color: 0xffffff });
 
@@ -232,7 +234,7 @@ export class Editor extends Visualizer {
     this.handleKey = (e, up) => {
       // Shift
       const lastShift = this.master.shiftKey;
-      if (e.shiftKey) {
+      if (e.shiftKey && !this.master.edgeDragCreation) {
         this.master.edgeDragCreation = undefined;
       }
       if (this.master.nodeOver && this.master.mode === EditionMode.Node) {
@@ -440,6 +442,7 @@ export class Editor extends Visualizer {
     // Ajout de elements sur l'app
     this.container.addChild(this.allAretes);
     this.container.addChild(this.allSettedNodes);
+    this.container.addChild(this.errorContainer);
     this.container.addChild(this.gainTexts);
     this.container.addChild(this.grid);
 
@@ -470,8 +473,8 @@ export class Editor extends Visualizer {
       if ((dx * dx + dy * dy) <= ((Visualizer.nodeSpriteSize / 2) * (Visualizer.nodeSpriteSize / 2))) {
         if (masterRef.mapData.getNode(cirX, cirY) !== undefined) {
           masterRef.nodeOver = masterRef.mapData.getNode(cirX, cirY) as EditorNoeud;
-        }
-        if (masterRef.mode === EditionMode.Node && (!masterRef.shiftKey || masterRef.edgeDragCreation) && !masterRef.ctrlKey) {
+        } else if (masterRef.mode === EditionMode.Node &&
+            (!masterRef.shiftKey || masterRef.edgeDragCreation) && !masterRef.ctrlKey) {
           if (masterRef.nodeOver === undefined) {
             var target = new EditorNoeud(masterRef, COLOR_MAP[masterRef.choosenColor]);
             target.setPosition(cirX, cirY);
@@ -479,15 +482,6 @@ export class Editor extends Visualizer {
             masterRef.allSettedNodes.addChild(target);
             target.prevColor = target.fillStyle.texture!;
             target.redraw({ alpha: 0.5 });
-          }
-        } else if (masterRef.edgeDragCreation) {
-          //target.prevColor = target.fillStyle.texture!;
-          //target.redraw({ alpha: 0.5 });
-          if (masterRef.startingPoint !== undefined) {
-            //target.master.arete!.clear();
-            //target.master.arete!.moveTo(target.master.startingPoint.x, target.master.startingPoint.y);
-            //target.master.arete!.lineTo(target.x, target.y);
-            //target.master.arete!.stroke(target.master.arete!.areteDesign(COLOR_MAP[target.master.choosenColor]));
           }
         }
       }
