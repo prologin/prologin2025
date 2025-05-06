@@ -3,7 +3,9 @@
   variables:
     DEST_ARTIFACT: "build-result"
   after_script:
-    - if [ -d result ]; then cp -r result/ $DEST_ARTIFACT; fi
+    - if [ -d result ]; then cp --no-preserve=mode -r result/ $DEST_ARTIFACT; fi
+  tags:
+    - nix
   artifacts:
     when: on_success
     untracked: true
