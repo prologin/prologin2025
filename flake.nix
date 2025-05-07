@@ -79,7 +79,7 @@
             rustc
             cargo
             nodejs
-            jdk8
+            jdk
             ghc
             spidermonkey_128
             gcc
