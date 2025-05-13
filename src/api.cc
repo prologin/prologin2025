@@ -89,7 +89,7 @@ fusion Api::info_fusion()
 }
 
 std::vector<action_hist> Api::historique() {
-    return game_state_->historique_actions[game_state_->get_joueur_actuel()];
+    return game_state_->historique_actions;
 }
 
 int Api::constante_k() {

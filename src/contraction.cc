@@ -540,7 +540,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     st->contraction.repr = rep_id;
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
-    noeud.set_couleur(st->carte.get_arete(st->historique_actions[st->get_joueur_actuel()].back().arete_id).get_couleur());
+    noeud.set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
     noeud.set_polygon_amas(polygon);
     for (unsigned int n : noeuds_concernes)
     {

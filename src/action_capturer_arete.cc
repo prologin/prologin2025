@@ -46,9 +46,8 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     arete.set_proprietaire(st->joueur_actuel);
 
     // Vérifie s'il y a besoin de faire une contraction
-    const std::vector<unsigned int> cycle =
-        get_cycle_from_arete(id_, st->carte);
-    st->historique_actions[player_id_].push_back({player_id_, id_});
+    const std::vector<unsigned int> cycle = get_cycle_from_arete(id_, st->carte);
+    st->historique_actions.push_back({player_id_, id_});
 
     // Si y'a pas de contraction à faire, on sort
     if (cycle.empty()) {

@@ -1,0 +1,79 @@
+// .----------------------------.
+// | Chapion de test            |
+// | Carte    : Santeny         |
+// | Opposant : même algorithme |
+// | Créateur : Oscar           |
+// '----------------------------'
+
+/*
+Captures d'arêtes
+Tour J1 J2
+0    0
+1       1
+2    2
+3       4
+4    7    FUSION
+*/
+
+#include "api.h"
+
+#include <stdio.h>
+
+// Fonction appelée au début de la partie.
+void partie_init(void)
+{
+    printf("INIT\n");
+    // TODO
+}
+
+// Fonction appelée à chaque tour.
+void jouer_tour(void)
+{
+    int captures[] = {0, 1, 2, 4, 7};
+    printf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
+    position pos = {tour_actuel(), moi()};
+    debug_position(pos, CAILLOU_BLEU);
+    arete_array aretes = aretes_a_jouer(info_couleur_a_jouer());
+    if (aretes.length == 0)
+    {
+        printf("0 arete\n");
+        return;
+    }
+    printf("CAPTURE arete = %d\narete = ", aretes.items[0].id_arete);
+    afficher_arete(aretes.items[0]);
+    int r = capturer_arete(aretes.items[0].id_arete);
+    afficher_erreur(r);
+
+    // Partie vérification de bon comportement
+    if (tour_actuel() > 4)
+        return;
+    
+    if (captures[tour_actuel()] != aretes.items[0].id_arete)
+    {
+        printf("ERROR: wrong arete taken. Taken = %d, Should_Be = %d\n", aretes.items[0].id_arete, captures[tour_actuel()]);
+        position pos = {0, 0};
+        debug_position(pos, CAILLOU_ROUGE);
+        return;
+    }
+    if (tour_actuel() <= 1)
+        return;
+
+    printf("derniere arete %d\n", historique().items[historique().length - 1].arete_id);
+    printf("avant derniere arete %d\n", historique().items[historique().length - 2].arete_id);
+    printf("taille = %ld\n", historique().length);
+
+    if (captures[tour_actuel() - 1] != historique().items[historique().length - 2].arete_id)
+    {
+        printf("ERROR: wrong arete taken by the other player. Taken = %d, Should_Be = %d\n", historique().items[historique().length - 2].arete_id, captures[tour_actuel() - 1]);
+        position pos = {1, 1};
+        debug_position(pos, CAILLOU_ROUGE);
+        return;
+    }
+}
+
+// Fonction appelée à la fin de la partie.
+void partie_fin(void)
+{
+    printf("FIN\n");
+    // TODO
+}

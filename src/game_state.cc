@@ -231,17 +231,15 @@ void GameState::debute_tour(int joueur) {
 
 bool GameState::annuler() {
     // Ne pas enlever les actions des tours précédents
-    if (historique_actions[get_joueur_actuel()].empty() || arete_prise == -1)
+    if (historique_actions.empty() || arete_prise == -1)
         return false;
 
-    // Prendre le dernier coup et l'annuler
-    action_hist dernier_coup =
-        historique_actions[get_joueur_actuel()]
-            .back();  // TODO c'est pas ce que fait cancel() ?
+    // Prendre le dernier coup et l'annuler (Probablement overkill)
+    action_hist dernier_coup = historique_actions.back();
     Arete a = carte.get_arete(dernier_coup.arete_id);
     a.set_proprietaire(PERSONNE);
     arete_prise = -1;
-    historique_actions[get_joueur_actuel()].pop_back();
+    historique_actions.pop_back();
     return true;
 }
 

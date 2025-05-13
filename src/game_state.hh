@@ -34,7 +34,7 @@ class GameState final : public rules::GameState {
     int arete_prise = -1;
     fusion contraction = {};
     std::vector<Debug> historique_debugs;
-    std::array<std::vector<action_hist>, 2> historique_actions;
+    std::vector<action_hist> historique_actions;
     std::vector<int> scores = {0, 0};
     std::array<int, 2> sauts = {0, 0};
 
