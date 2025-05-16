@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <string>
 
+#include "action_capturer_arete.hh"
 #include "contraction.hh"
 
 Carte::Carte(std::vector<Noeud>&& noeuds, std::vector<Arete>&& aretes)
@@ -121,28 +122,52 @@ bool Carte::free_noeud(unsigned int id) const {
     return true;
 }
 
-std::vector<int> Carte::free_aretes(char couleur) const {
+std::vector<int> Carte::free_aretes(char couleur) const
+{
     std::vector<int> ars;
     DEBUG("Carte::free_aretes(%d)", couleur);
-    for (Arete a : aretes) {
+    for (Arete a : aretes)
+    {
+        const Noeud& node_zero = a.get_noeuds().first;
+        const Noeud& node_one = a.get_noeuds().second;
+
+        const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
+        const Noeud& repr_one = get_noeud(node_one.get_representant_id());
+
         if (((a.get_couleur() == couleur &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id())) || couleur == -1) &&
-            a.get_proprietaire() == PERSONNE) {
+            a.get_proprietaire() == PERSONNE &&
+            !repr_zero.is_noeud_voisin(&repr_one) &&
+            !repr_one.is_noeud_voisin(&repr_zero))
+        {
+            std::cout << "SORTIE" << a.get_id() << std::endl;
             ars.push_back(a.get_id());
         }
     }
     return ars;
 }
 
-bool Carte::free_arete_exists(char couleur) const {
+bool Carte::free_arete_exists(char couleur) const
+{
     for (Arete a : aretes)
+    {
+        const Noeud& node_zero = a.get_noeuds().first;
+        const Noeud& node_one = a.get_noeuds().second;
+
+        const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
+        const Noeud& repr_one = get_noeud(node_one.get_representant_id());
         if ((a.get_couleur() == couleur || couleur == -1) &&
             free_noeud(a.get_noeuds().first.get_id()) &&
             free_noeud(a.get_noeuds().second.get_id()) &&
-            a.get_proprietaire() == PERSONNE) {
+            a.get_proprietaire() == PERSONNE &&
+            !repr_zero.is_noeud_voisin(&repr_one) &&
+            !repr_one.is_noeud_voisin(&repr_zero))
+        {
+            std::cout << "SORTIE" << a.get_id() << std::endl;
             return true;
         }
+    }
     return false;
 }
 
