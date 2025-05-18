@@ -57,8 +57,6 @@ void jouer_tour(void)
     afficher_erreur(r);
 
     // Partie vérification de bon comportement
-    if (tour_actuel() > 4)
-        return;
     
     if (captures[tour_actuel()] != aretes.items[0].id_arete)
     {
