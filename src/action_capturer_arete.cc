@@ -5,6 +5,7 @@
 
 #include <algorithm>
 
+#include "carte.hh"
 #include "constant.hh"
 #include "contraction.hh"
 
@@ -12,45 +13,12 @@
 int ActionCapturerArete::check(const GameState& st) const {
     if (st.arete_prise != -1)  // À déjà joué
         return A_DEJA_JOUE;
-    if (!st.carte.arete_exists(id_))
-        return ARETE_INVALIDE;
+    
+    erreur e = st.carte.free_arete(id_);
+    if (e != OK)
+            return e;
+
     const Arete& arete = st.carte.get_arete(id_);
-    if (arete.get_proprietaire() != PERSONNE)
-        return DEJA_CAPTURE;
-    if (arete.is_part_of_cluster())
-        return ARETE_INVALIDE;
-
-    const Noeud& node_zero = arete.get_noeuds().first;
-    const Noeud& node_one = arete.get_noeuds().second;
-
-    const Noeud& repr_zero = st.carte.get_noeud(node_zero.get_representant_id());
-    const Noeud& repr_one = st.carte.get_noeud(node_one.get_representant_id());
-
-    // Vérifie que les deux noeuds sont dans un amas différent
-    if (node_zero.get_representant_id() == node_one.get_representant_id()) {
-        return ARETE_INVALIDE;
-    }
-
-    // On vérifie que les deux noeuds n'ont pas déjà 2 voisins
-    if (repr_zero.get_voisins_amas()[0] != nullptr &&
-        repr_zero.get_voisins_amas()[1] != nullptr) {
-            std::cerr << repr_zero.get_voisins_amas()[0] << " "
-                      << repr_zero.get_voisins_amas()[1] << std::endl;
-        return ARETE_INVALIDE;
-    }
-
-    if (repr_one.get_voisins_amas()[0] != nullptr &&
-        repr_one.get_voisins_amas()[1] != nullptr) {
-        return ARETE_INVALIDE;
-    }
-
-    // Check if the two amas are already connected
-    if (repr_zero.is_noeud_voisin(&repr_one)) {
-        return ARETE_INVALIDE;
-    }
-    if (repr_one.is_noeud_voisin(&repr_zero)) {
-        return ARETE_INVALIDE;
-    }
 
     if (st.couleurs_a_jouer.first == -1 || st.couleurs_a_jouer.second == -1) {
         // On joue la couleur qu'on veut

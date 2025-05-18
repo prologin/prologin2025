@@ -32,6 +32,8 @@ class Carte {
     [[nodiscard]] const Noeud& get_noeud(unsigned int id) const;
     Noeud& get_noeud(unsigned int id);
 
+    erreur free_arete(int id) const;
+
     [[nodiscard]] std::vector<int> free_aretes(char couleur) const;
     [[nodiscard]] bool free_arete_exists(char couleur) const;
     [[nodiscard]] std::vector<int> free_aretes() const;

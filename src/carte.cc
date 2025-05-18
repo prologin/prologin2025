@@ -122,26 +122,73 @@ bool Carte::free_noeud(unsigned int id) const {
     return true;
 }
 
+erreur Carte::free_arete(int id) const
+{
+    DEBUG("Carte::free_arete(%d)", id);
+    if (!arete_exists(id))
+        return ARETE_INVALIDE;
+    const Arete& arete = get_arete(id);
+    if (arete.get_proprietaire() != PERSONNE)
+        return DEJA_CAPTURE;
+    if (arete.is_part_of_cluster())
+        return ARETE_INVALIDE;
+
+    const Noeud& node_zero = arete.get_noeuds().first;
+    const Noeud& node_one = arete.get_noeuds().second;
+
+    const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
+    const Noeud& repr_one = get_noeud(node_one.get_representant_id());
+    
+    // Vérifie que les deux noeuds sont dans un amas différent
+    if (node_zero.get_representant_id() == node_one.get_representant_id())
+    {
+        std::cout << "A" << std::endl;
+        return ARETE_INVALIDE;
+    }
+
+    // On vérifie que les deux noeuds n'ont pas déjà 2 voisins
+    if (repr_zero.get_voisins_amas()[0] != nullptr &&
+        repr_zero.get_voisins_amas()[1] != nullptr)
+    {
+        std::cout << "B" << std::endl;
+        std::cerr << repr_zero.get_voisins_amas()[0] << " " << repr_zero.get_voisins_amas()[1] << std::endl;
+        return ARETE_INVALIDE;
+    }
+
+    // TODO, Gurvan, ça va fé quoi ?
+    if (repr_one.get_voisins_amas()[0] != nullptr &&
+        repr_one.get_voisins_amas()[1] != nullptr)
+    {
+        std::cout << "C" << std::endl;
+        return ARETE_INVALIDE;
+    }
+
+    // Check if the two amas are already connected
+    if (repr_zero.is_noeud_voisin(&repr_one))
+    {
+        std::cout << "D" << std::endl;
+        return ARETE_INVALIDE;
+    }
+    if (repr_one.is_noeud_voisin(&repr_zero))
+    {
+        std::cout << "E" << std::endl;
+        return ARETE_INVALIDE;
+    }
+    return OK;
+}
+
 std::vector<int> Carte::free_aretes(char couleur) const
 {
     std::vector<int> ars;
     DEBUG("Carte::free_aretes(%d)", couleur);
     for (Arete a : aretes)
     {
-        const Noeud& node_zero = a.get_noeuds().first;
-        const Noeud& node_one = a.get_noeuds().second;
-
-        const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
-        const Noeud& repr_one = get_noeud(node_one.get_representant_id());
-
-        if (((a.get_couleur() == couleur &&
-            free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id())) || couleur == -1) &&
-            a.get_proprietaire() == PERSONNE &&
-            !repr_zero.is_noeud_voisin(&repr_one) &&
-            !repr_one.is_noeud_voisin(&repr_zero))
+        if (a.get_couleur() != couleur)
         {
-            std::cout << "SORTIE" << a.get_id() << std::endl;
+            continue;
+        }
+        if (couleur == -1 || free_arete(a.get_id()) == OK)
+        {
             ars.push_back(a.get_id());
         }
     }
@@ -152,19 +199,12 @@ bool Carte::free_arete_exists(char couleur) const
 {
     for (Arete a : aretes)
     {
-        const Noeud& node_zero = a.get_noeuds().first;
-        const Noeud& node_one = a.get_noeuds().second;
-
-        const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
-        const Noeud& repr_one = get_noeud(node_one.get_representant_id());
-        if ((a.get_couleur() == couleur || couleur == -1) &&
-            free_noeud(a.get_noeuds().first.get_id()) &&
-            free_noeud(a.get_noeuds().second.get_id()) &&
-            a.get_proprietaire() == PERSONNE &&
-            !repr_zero.is_noeud_voisin(&repr_one) &&
-            !repr_one.is_noeud_voisin(&repr_zero))
+        if (a.get_couleur() != couleur)
         {
-            std::cout << "SORTIE" << a.get_id() << std::endl;
+            continue;
+        }
+        if (couleur == -1 || free_arete(a.get_id()) == OK)
+        {
             return true;
         }
     }
