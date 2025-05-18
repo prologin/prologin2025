@@ -249,6 +249,90 @@ TEST_F(ApiTestSanteny, TestPriseDeuxCyclesPuisAmas) {
     EXPECT_EQ(st.carte.get_noeud(1).get_gain(), 7);
 }
 
+TEST_F(ApiTestSanteny, TestPapillion)
+{
+    auto& st = api->game_state();
+/*
+0    0
+1       1
+2    2
+3       4
+4    7     FUSION
+5       12
+6    6
+7       8
+8    9     FUSION
+9       14
+10   13
+11      17 FUSION
+12   .. 
+13      3
+*/
+    st.carte.get_arete(0).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(1).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(2).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(4).set_proprietaire(JOUEUR_2);
+    st.joueur_actuel = JOUEUR_1;
+    ASSERT_EQ(api->capturer_arete(7), OK);
+    st.couleurs_a_jouer = {-1, -1};
+    st.arete_prise = -1;
+
+    std::multiset<int> cycle{0, 1, 2, 4, 5};
+    for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
+    {
+        std::cout << "i = " << i << " noeuds_fusion[i] = " << st.contraction.noeuds_fusion[i] << std::endl;
+        EXPECT_NE(cycle.count(st.contraction.noeuds_fusion[i]), 0);
+        auto it = cycle.find(st.contraction.noeuds_fusion[i]);
+        if (it != cycle.end())
+        {
+            cycle.erase(it);
+        }
+    }
+    EXPECT_EQ(cycle.size(), 0);
+
+    st.carte.get_arete(12).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(6).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(8).set_proprietaire(JOUEUR_2);
+    st.joueur_actuel = JOUEUR_1;
+    ASSERT_EQ(api->capturer_arete(9), OK);
+    st.couleurs_a_jouer = {-1, -1};
+    st.arete_prise = -1;
+
+    std::multiset<int> cycle2{0, 1, 2, 3, 4, 4, 5, 6, 7};
+    for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
+    {
+        std::cout << "i = " << i << " noeuds_fusion[i] = " << st.contraction.noeuds_fusion[i] << std::endl;
+        EXPECT_NE(cycle2.count(st.contraction.noeuds_fusion[i]), 0);
+        auto it = cycle2.find(st.contraction.noeuds_fusion[i]);
+        if (it != cycle2.end())
+        {
+            cycle2.erase(it);
+        }
+    }
+    EXPECT_EQ(cycle2.size(), 0);
+
+    st.carte.get_arete(14).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(13).set_proprietaire(JOUEUR_1);
+    st.joueur_actuel = JOUEUR_2;
+    ASSERT_EQ(api->capturer_arete(17), OK);
+    st.couleurs_a_jouer = {-1, -1};
+    st.arete_prise = -1;
+
+    std::multiset<int> cycle3{0, 1, 2, 3, 4, 4, 5, 6, 6, 7, 9, 10};
+    for (int i = 0; i < st.contraction.noeuds_fusion.size(); i++)
+    {
+        std::cout << "i = " << i << " noeuds_fusion[i] = " << st.contraction.noeuds_fusion[i] << std::endl;
+        EXPECT_NE(cycle3.count(st.contraction.noeuds_fusion[i]), 0);
+        auto it = cycle3.find(st.contraction.noeuds_fusion[i]);
+        if (it != cycle3.end())
+        {
+            cycle3.erase(it);
+        }
+    }
+    EXPECT_EQ(cycle3.size(), 0);
+}
+
+
 // YAKA : prendre un cycle avec tous les noeuds dedans
 // YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
 // YAKA : vérifier prendre 1 arete puis 1 arete de couleurs incorectes
