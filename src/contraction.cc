@@ -429,19 +429,22 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
             polygon1.insert(polygon1.begin() + beginning_i, path1.begin(),
                             path1.end());
 
-            if (is_noeud_in_polygon(*path2.front(), polygon1)) {
-                std::cerr << "Choosing path1 :";
-                for (const Noeud* n : path1) {
-                    std::cerr << n->get_id() << " ";
-                }
-                std::cerr << std::endl;
+            // Display path1 and path2
+            std::cerr << "Path1: ";
+            for (const Noeud* n : path1) {
+                std::cerr << n->get_id() << " ";
+            }
+            std::cerr << std::endl;
+            std::cerr << "Path2: ";
+            for (const Noeud* n : path2) {
+                std::cerr << n->get_id() << " ";
+            }
+            std::cerr << std::endl;
+            if (is_noeud_in_polygon(*path2[1], polygon1)) {
+                std::cerr << "Choosing path1" << std::endl;
                 pseudo_polygon = polygon1;
             } else {
-                std::cerr << "Choosing path2 :";
-                for (const Noeud* n : path2) {
-                    std::cerr << n->get_id() << " ";
-                }
-                std::cerr << std::endl;
+                std::cerr << "Choosing path2" << std::endl;
                 pseudo_polygon.erase(pseudo_polygon.begin() + beginning_i,
                                      pseudo_polygon.begin() + i + 1);
                 pseudo_polygon.insert(pseudo_polygon.begin() + beginning_i,
