@@ -85,7 +85,7 @@ export class MapData {
       maxY = (maxY != null) ? Math.max(node.position.y, maxY) : node.position.y;
 
       // Parent handling: the parent is always before its children
-      if (nodeData[4] !== id) {
+      if (nodeData.length > 4 && nodeData[4] !== id) {
         noeuds[nodeData[4]].addChild(node);
       }
 
@@ -97,10 +97,10 @@ export class MapData {
     const bords: Array<Arete> = [];
     for (let id = 0; id < areteDataListe.length; id++) {
       const areteData = areteDataListe[id];
-      const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0], areteData[3]);
+      const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0], areteData.length > 3 ? areteData[3] : undefined);
 
       // Si fait partie d'une fusion mais pas du bord, on retire
-      if (areteData[3] === -1 && areteData[4] === 0)
+      if (areteData.length > 4 && areteData[3] === -1 && areteData[4] === 0)
         continue;
 
       const noeud1 = areteData[1];
@@ -110,13 +110,33 @@ export class MapData {
       noeuds[noeud2].aretesLiees.push(arete);
 
       // Si ne fait pas partie d'une fusion
-      if (areteData[3] !== -1)
+      if (areteData.length <= 3 || areteData[3] !== -1)
         areteListe.push(arete);
       else
         bords.push(arete);
     }
 
     return new MapData(noeuds, areteListe, bords, maxX! - minX!, maxY! - minY!, minX!, minY!);
+  }
+
+  toString(): string {
+    let s = "[Carte]\nNoeuds = \"\"\"\n";
+    for (var no of this.nodes) {
+      s += no.getCouleur() + " " +
+           no.getPosition().x + " " +
+           no.getPosition().y + " " +
+           no.getGain() + "\n";
+    }
+    s+= "\"\"\"\n";
+
+    s += "Aretes = \"\"\"\n";
+    for (var ed of this.edges) {
+      s += ed.getCouleur() + " " +
+           ed.getDebut().getId() + " " +
+           ed.getFin().getId() + "\n";
+    }
+    s+= "\"\"\"";
+    return s;
   }
 }
 

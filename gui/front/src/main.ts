@@ -8,6 +8,7 @@ import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
+import { Visualizer } from "./visualizer/visualizer.ts";
 
 import { loadResources } from "./resources";
 
@@ -19,6 +20,9 @@ document.onkeydown = (ev) => {
        ev.which === 109 ||
        ev.which === 187 ||
        ev.which === 189)) {
+    return false;
+  }
+  if (ev.shiftKey === true && ev.key === "Escape") {
     return false;
   }
   return true;
@@ -69,11 +73,7 @@ async function run(type: string) {
   }
 
   if (type === "editor") {
-    if (map === undefined) {
-      //const filename = await fetch("/montevideo.toml");
-      //const content = await filename.text();
-    }
-    editor = new Editor();
+    editor = new Editor(map);
     editor.draw();
   } else {
     dumpSelector.style.display = "block";
@@ -93,7 +93,6 @@ async function showMenu() {
   }
 
   editorButton?.addEventListener("click", () => {
-    map = undefined;
     editorButton.style.display = "none";
     if (visualizerButton != null)
       visualizerButton.style.display = "none";
@@ -109,11 +108,12 @@ async function showMenu() {
 
   backButton?.addEventListener("click", () => {
     app.canvas.style.display = "none";
-    if (map === undefined) {
+    if (editor) {
       map = editor?.exporter();
     }
     editor?.hide();
     dumpPlayer?.hide();
+    dumpSelector.style.display = "none";
     if (visualizerButton != null)
       visualizerButton.style.display = "";
     if (editorButton != null)
@@ -148,3 +148,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     event.stopPropagation();
   });
 });
+
+// Set the limit dynamically
+const randomGainSelectorBegin = document
+  .getElementById("random-gain-selector__begin") as HTMLInputElement;
+randomGainSelectorBegin.min = Visualizer.GAIN_MIN.toString();
+randomGainSelectorBegin.value = Visualizer.GAIN_MIN.toString();
+randomGainSelectorBegin.max = Visualizer.GAIN_MAX.toString();
+
+const randomGainSelectorEnd = document
+  .getElementById("random-gain-selector__end") as HTMLInputElement;
+randomGainSelectorEnd.min = Visualizer.GAIN_MIN.toString();
+randomGainSelectorEnd.value = Visualizer.GAIN_MAX.toString();
+randomGainSelectorEnd.max = Visualizer.GAIN_MAX.toString();
+
+const gainInput = document
+  .getElementById("gainInput") as HTMLInputElement;
+
+gainInput.min = Visualizer.GAIN_MIN.toString();
+gainInput.max = Visualizer.GAIN_MAX.toString();

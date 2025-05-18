@@ -1,11 +1,13 @@
 import { Container, ContainerChild, FederatedPointerEvent, Graphics } from "pixi.js";
+import { addListeners, removeListeners } from "./editorListeners";
 import { Arete } from "../data/arete";
 import { COLOR_MAP } from "../resources";
 import { EditorArete } from "./editorArete";
 import { EditorNoeud } from "./editorNoeud";
+import { IArete } from "../data/iArete";
+import { INoeud } from "../data/iNoeud";
 import { MapData } from "../data/mapData";
 import { Noeud } from "../data/noeud/noeud";
-import TOML from "toml";
 import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 import { app } from "../globals";
@@ -58,6 +60,9 @@ export type CollisionBox = { startingPoint: Graphics, endPoint: Graphics };
 
 type ObjectByCollision = Array<{ src: Vector2, dst: Vector2, obj: EditorArete | EditorNoeud }>;
 
+const nodeStats = document.getElementById("nodeStats")!;
+const edgeStats = document.getElementById("edgeStats")!;
+
 export class Editor extends Visualizer {
 
   opacity: number = 0.5;
@@ -74,26 +79,18 @@ export class Editor extends Visualizer {
 
   gainTexts: Container = new Container({ alpha: 0.4, zIndex: 2 });
 
-  editionMenu: HTMLElement | null;
+  editionMenu: HTMLElement = document.getElementById("edition-menu")!;
 
-  colorMenu: HTMLElement | null;
-
-  handleKey: ((_arg0: KeyboardEvent, _arg1: boolean) => void) | undefined;
+  colorMenu: HTMLElement = document.getElementById("colors")!;
 
   callHandleKeyUp: ((_arg0: KeyboardEvent) => void) | undefined;
   callHandleKeyDown: ((_arg0: KeyboardEvent) => void) | undefined;
 
   master: MasterType;
 
-  constructor(file?: string) {
+  constructor(map?: MapData, mode?: EditionMode) {
 
-    let content;
-    if (file !== undefined) {
-      content = TOML.parse(file);
-    } else {
-      content = undefined;
-    }
-    super(content ?? new MapData([], [], [], 0, 0, 0, 0)); // TODO: Use the map
+    super(map ?? new MapData([], [], [], 0, 0, 0, 0));
 
     this.master = {
       allAretes: this.allAretes,
@@ -107,97 +104,46 @@ export class Editor extends Visualizer {
       errorContainer: this.errorContainer,
       gainTexts: this.gainTexts,
       mapData: this.mapData,
-      mode: EditionMode.Node,
+      mode: mode ?? EditionMode.Node,
       nodeOver: undefined,
       shiftKey: false,
       startingPoint: undefined,
     };
-    this.editionMenu = document.getElementById("edition-menu");
-    if (this.editionMenu !== null) {
-      this.editionMenu.style.display = "";
+
+    const newNodes: Array<INoeud> = [];
+    this.mapData.nodes.sort((a, b) => a.getId() < b.getId() ? -1 : 1);
+    for (const node of this.mapData.nodes) {
+      newNodes.push(EditorNoeud.ofINoeud(this.master, node, this.mapData.height));
     }
-    this.colorMenu = document.getElementById("colors");
-    if (this.colorMenu !== null) {
-      this.colorMenu.style.display = "";
-      for (let i: number = 0; i < this.colorMenu.children.length; i++) {
-        const a = i;
-        this.colorMenu.children[i].addEventListener("click", () => {
-          this.colorMenu?.children[this.master.choosenColor].classList
-            .toggle("colorSelected");
-          this.master.choosenColor = a;
-          this.colorMenu?.children[this.master.choosenColor].classList
-            .toggle("colorSelected");
-        });
-      }
-      this.colorMenu?.children[0].classList.toggle("colorSelected");
+    this.mapData.nodes = newNodes;
+
+    const newEdges: Array<IArete> = [];
+    this.mapData.edges.sort((a, b) => a.getId() < b.getId() ? -1 : 1);
+    for (const edge of this.mapData.edges) {
+      newEdges.push(EditorArete.ofIArete(this.master, edge));
     }
+    this.mapData.edges = newEdges;
+  }
 
-
-    this.toggleButton();
-    document.getElementById("nodeButton")
-      ?.addEventListener("click", () => {
-        this.toggleButton();
-        this.master.mode = EditionMode.Node;
-        this.toggleButton();
-      });
-
-    document.getElementById("trashButton")
-      ?.addEventListener("click", () => {
-        this.toggleButton();
-        this.master.mode = EditionMode.Delete;
-        this.toggleButton();
-      });
-    document.getElementById("areteButton")
-      ?.addEventListener("click", () => {
-        this.toggleButton();
-        this.master.mode = EditionMode.Arete;
-        this.toggleButton();
-      });
-    document.getElementById("moveButton")
-      ?.addEventListener("click", () => {
-        this.toggleButton();
-        this.master.mode = EditionMode.Move;
-        this.toggleButton();
-      });
-
-    document.getElementById("exportButton")
-      ?.addEventListener("click", () => {
-        const map = this.exporter();
-        if (map === undefined) return;
-        let s = "[Carte]\nNoeuds = \"\"\"\n";
-        const nodes = map.nodes;
-        for (var no of nodes) {
-          s += no.getCouleur() + " " +
-               no.getPosition().x + " " +
-               no.getPosition().y + " " +
-               no.getGain() + "\n";
-        }
-        s+= "\"\"\"\n";
-
-        const edges = map.edges;
-        s += "Aretes = \"\"\"\n";
-        for (var ed of edges) {
-          s += ed.getCouleur() + " " +
-               ed.getDebut().getId() + " " +
-               ed.getFin().getId() + "\n";
-        }
-        s+= "\"\"\"";
-        console.log(s);
-      });
-
-    this.allowMove = () => {
-      return this.master.mode === EditionMode.Move ||
-      (this.master.nodeOver === undefined &&
-        this.master.areteOver === undefined &&
-        (!this.master.shiftKey || this.master.mode !== EditionMode.Node) &&
-        (this.master.mode !== EditionMode.Arete || this.master.startingPoint === undefined));
-    };
-
-    this.allowScroll = () => {
-      return this.master.mode === EditionMode.Move ||
-        (!this.master.shiftKey &&
-         !this.master.ctrlKey);
-    };
+  copy(copy: Editor) {
+    this.mapData = copy.mapData;
+    this.nodeTilemap = copy.nodeTilemap;
+    this.container = copy.container;
+    this.scale = copy.scale;
+    this.allowMove = copy.allowMove;
+    this.allowScroll = copy.allowScroll;
+    this.opacity = copy.opacity;
+    this.allAretesByRect = copy.allAretesByRect;
+    this.grid = copy.grid;
+    this.errorContainer = copy.errorContainer;
+    this.allAretes = copy.allAretes;
+    this.allSettedNodes = copy.allSettedNodes;
+    this.gainTexts = copy.gainTexts;
+    this.editionMenu = copy.editionMenu;
+    this.colorMenu = copy.colorMenu;
+    this.callHandleKeyUp = copy.callHandleKeyUp;
+    this.callHandleKeyDown = copy.callHandleKeyDown;
+    this.master = copy.master;
   }
 
   toggleButton() {
@@ -217,8 +163,321 @@ export class Editor extends Visualizer {
     }
   }
 
+  updateStats() {
+    nodeStats.innerText =
+      "Nœuds : "+ this.mapData.nodes.length + " ("+
+      (Visualizer.MAX_NODES - this.mapData.nodes.length) +" dispo.)";
+    edgeStats.innerText = "Cordes : " + this.master.allAretes.children.length;
+  }
+
+
+  handleKey(e: KeyboardEvent, up: boolean) {
+    // Shift
+    const lastShift = this.master.shiftKey;
+    if (e.shiftKey && !this.master.edgeDragCreation) {
+      this.master.edgeDragCreation = undefined;
+    }
+    if (this.master.nodeOver && this.master.mode === EditionMode.Node) {
+      if (this.master.nodeOver.isSet) {
+        if (lastShift !== e.shiftKey) {
+          // Shift was held -> dynamic edge
+          if (lastShift) {
+            if (this.master.nodeOver.prevColor !== COLOR_MAP[this.master.choosenColor]) {
+              this.master.nodeOver.redraw({ alpha: 0.5 });
+            } else {
+              this.master.nodeOver.redraw({ alpha: 1 });
+            }
+          } else {
+            this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
+          }
+        }
+      } else {
+        if (lastShift !== e.shiftKey) {
+          if (lastShift) {
+            this.master.nodeOver.redraw({ alpha: 0.5 });
+          } else {
+            this.master.nodeOver.redraw({ alpha: 0 });
+          }
+        }
+      }
+    }
+    this.master.shiftKey = e.shiftKey;
+
+    // Ctrl
+    const lastCtrl = this.master.ctrlKey;
+    if (lastCtrl !== e.ctrlKey) {
+      // L'alpha juste pour le texte
+      if (this.master.gainTexts.alpha === 1) {
+        this.master.gainTexts.alpha = 0.4;
+      } else {
+        this.master.gainTexts.alpha = 1;
+      }
+
+
+      if (this.master.nodeOver !== undefined) {
+        if (this.master.nodeOver.isSet) {
+          if (this.master.mode === EditionMode.Node) {
+            if (lastCtrl) {
+              if (this.master.nodeOver.fillStyle.texture !==
+                  COLOR_MAP[this.master.choosenColor]) {
+                this.master.nodeOver.redraw({ alpha: 0.5 });
+              } else {
+                this.master.nodeOver.redraw({ alpha: 1, rollBack: true });
+              }
+            } else {
+              this.master.nodeOver.redraw({ alpha: 1, rollBack: true });
+            }
+          }
+        } else {
+          if (lastCtrl) {
+            this.master.nodeOver.redraw({ alpha: 0.5 });
+          } else {
+            this.master.nodeOver.redraw({ alpha: 0 });
+          }
+        }
+      }
+    }
+
+    this.master.ctrlKey = e.ctrlKey;
+
+    //Escape
+    if (!up && e.key === "Escape" && this.master.startingPoint !== undefined) {
+      const ind = this.master.startingPoint!.connectedAretes.indexOf(this.master.arete!);
+      if (ind !== -1) {
+        this.master.startingPoint!.connectedAretes.splice(ind, 1);
+      }
+      this.master.startingPoint = undefined;
+      const temp = this.master.arete;
+      this.master.arete = new EditorArete(this.master);
+      this.master.allAretes.removeChild(temp!);
+      temp!.destroy();
+    }
+
+    // Les lettres
+    const lastMode  = this.master.mode;
+    if (lastMode === EditionMode.Delete && e.key !== "s" && this.master.nodeOver) {
+      this.master.nodeOver.connectedAretes.forEach(a => a.alpha = 1);
+    }
+    this.toggleButton();
+    switch (e.key) {
+      case "e":
+        this.master.mode = EditionMode.Node;
+        if (lastMode !== EditionMode.Node) {
+          if (this.master.nodeOver !== undefined) {
+            if (!this.master.ctrlKey && (
+                  !this.master.nodeOver.isSet ||
+                  this.master.nodeOver.fillStyle.texture !==
+                  COLOR_MAP[this.master.choosenColor]
+              )
+            ) {
+              this.master.nodeOver.prevColor = this.master.nodeOver.fillStyle.texture!;
+              this.master.nodeOver.redraw({ alpha: 0.5 });
+            } else {
+              this.master.nodeOver.redraw({ alpha: 1, rollBack: true });
+            }
+          }
+          if (this.master.areteOver !== undefined) {
+            this.master.areteOver.redraw({ alpha: 1, rollBack: true });
+          }
+        }
+        break;
+      case "c":
+        this.master.mode = EditionMode.Arete;
+        if (lastMode !== EditionMode.Arete) {
+          if (this.master.areteOver !== undefined) {
+            if (this.master.areteOver.strokeStyle.texture! !== COLOR_MAP[this.master.choosenColor]) {
+              this.master.areteOver.prevColor = this.master.areteOver.strokeStyle.texture!;
+              this.master.areteOver.redraw({ alpha: 0.5 });
+            } else {
+              this.master.areteOver.redraw({ alpha: 1 });
+            }
+          }
+          if (this.master.nodeOver !== undefined) {
+            if (this.master.nodeOver.isSet) {
+              this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
+            } else {
+              this.master.nodeOver.redraw({ alpha: 0 });
+            }
+          }
+        }
+        break;
+      case "s":
+        this.master.mode = EditionMode.Delete;
+        if (this.master.nodeOver !== undefined) {
+          this.master.nodeOver.connectedAretes.forEach(a => a.alpha = 0.5);
+          if (this.master.nodeOver.isSet) {
+            this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
+          } else {
+            this.master.nodeOver.redraw({ alpha: 0 });
+          }
+        }
+        if (this.master.areteOver !== undefined) {
+          this.master.areteOver.redraw({ alpha: 0.5, rollBack: true });
+        }
+        break;
+      case "d":
+        this.master.mode = EditionMode.Move;
+        if (this.master.nodeOver !== undefined) {
+          if (this.master.nodeOver.isSet) {
+            this.master.nodeOver.redraw({ alpha: 1, rollBack: true });
+          } else {
+            this.master.nodeOver.redraw({ alpha: 0 });
+          }
+        }
+        if (this.master.areteOver !== undefined) {
+          this.master.areteOver.redraw({ alpha: 1, rollBack: true });
+        }
+    }
+    this.toggleButton();
+
+    // Les chiffres de manière général
+
+    // Les chiffres sont désactivés si jamais on est entrain de rentré un gain
+    // dans gainInput.
+    if (document.activeElement &&
+        document.activeElement.id === "gainInput") {
+      return;
+    }
+
+    // Les chiffres pour changer le gain
+    if (this.master.ctrlKey) {
+      if (up || this.master.nodeOver === undefined) return;
+      if (e.key === "Backspace") {
+        if (this.master.nodeOver.gain > 0) {
+          this.master.nodeOver.gain =
+            Math.floor(this.master.nodeOver.gain / 10);
+        } else if (this.master.nodeOver.gain < 0) {
+          this.master.nodeOver.gain =
+            Math.ceil(this.master.nodeOver.gain / 10);
+        }
+        this.master.nodeOver.redrawGain();
+        return;
+      }
+
+      const num = parseInt(e.key);
+      if (0 <= num && num <= 9) {
+        if (Math.abs(this.master.nodeOver.gain) === Visualizer.GAIN_MAX) {
+          this.master.nodeOver.gain = 0;
+        }
+        if (this.master.nodeOver.gain >= 0) {
+          this.master.nodeOver.gain =
+            Math.min(this.master.nodeOver.gain * 10 + num, Visualizer.GAIN_MAX);
+        } else {
+          this.master.nodeOver.gain =
+            Math.max(this.master.nodeOver.gain * 10 - num, Visualizer.GAIN_MIN);
+        }
+      }
+      if (e.key === "-") {
+        this.master.nodeOver.gain *= -1;
+      }
+      this.master.nodeOver.redrawGain();
+      return;
+    }
+
+    // Les chiffres pour les changements de couleur
+    let a: number;
+    if (48 <= e.keyCode && e.keyCode < 58) {
+      a = e.keyCode - 48;
+    } else {
+      a = parseInt(e.key);
+    }
+    if (0 <= a && a < COLOR_MAP.length) {
+        this.colorMenu?.children[this.master.choosenColor].classList
+          .toggle("colorSelected");
+        this.master.choosenColor = a;
+        this.colorMenu?.children[this.master.choosenColor].classList
+          .toggle("colorSelected");
+      // Gestion du changement de couleur pour le noeud survolé
+      if (this.master.nodeOver && this.master.mode === EditionMode.Node && !this.master.shiftKey) {
+        const actualTex = this.master.nodeOver.prevColor;
+        if (this.master.nodeOver.isSet) {
+          if (actualTex !== COLOR_MAP[a]) {
+            this.master.nodeOver.redraw({ alpha: 0.5 });
+          } else {
+            this.master.nodeOver.redraw({ alpha: 1 });
+          }
+        } else {
+          this.master.nodeOver.redraw({ alpha: 0.5 });
+        }
+      }
+
+      // Gestion du changement de couleur pour l'arete survolé
+      if (this.master.areteOver && this.master.mode === EditionMode.Arete) {
+        const actualTex = this.master.areteOver.prevColor;
+        if (actualTex !== COLOR_MAP[a]) {
+          this.master.areteOver.redraw({ alpha: 0.5 });
+        } else {
+          this.master.areteOver.redraw({ alpha: 1 });
+        }
+      }
+
+      // Gestion du changement de couleur pour l'arete en cours de création
+      if (this.master.startingPoint !== undefined && this.master.arete?.strokeStyle.texture !== COLOR_MAP[this.master.choosenColor]) {
+        const end = this.master.arete?.getPosFin()!;
+        this.master.arete!.clear()
+          .moveTo(this.master.startingPoint?.x, this.master.startingPoint?.y)
+          .lineTo(end.x, end.y)
+          .stroke(this.master.arete?.areteDesign(COLOR_MAP[this.master.choosenColor]));
+      }
+
+      // Gestion du changement de couleur pour le noeud qui est créé quand on
+      // reste appuyer sur clic gauche
+      if (this.master.edgeDragCreation &&
+          this.master.nodeOver !== undefined &&
+          !this.master.nodeOver.isSet) {
+        this.master.nodeOver.redraw({ alpha: 0.5 });
+      }
+    }
+  };
+
+  override getTechnicalPosition(node: INoeud): Vector2 {
+    return node.getPosition();
+  }
+
   override draw(): void {
-    super.draw();
+    if (this.editionMenu !== null) {
+      this.editionMenu.style.display = "";
+    }
+
+    addListeners(this);
+
+    this.allowMove = () => {
+      return this.master.mode === EditionMode.Move ||
+      (this.master.nodeOver === undefined &&
+        this.master.areteOver === undefined &&
+        (!this.master.shiftKey || this.master.mode !== EditionMode.Node) &&
+        (this.master.mode !== EditionMode.Arete || this.master.startingPoint === undefined));
+    };
+
+    this.allowScroll = () => {
+      return this.master.mode === EditionMode.Move ||
+        (!this.master.shiftKey &&
+         !this.master.ctrlKey);
+    };
+
+    this.activeMovingAndScrolling();
+    this.center();
+
+    // Ajoute sur la grille les noeuds provenant de la map
+    for (const node of this.master.mapData.nodes) {
+      const ediNode = node as EditorNoeud;
+      this.master.allSettedNodes.addChild(ediNode);
+      ediNode.redraw({ alpha: 1, rollBack: true });
+      isCollide(this.master.allObjectByCollisionBox,
+                { endPoint: ediNode, startingPoint: ediNode },
+                ediNode);
+    }
+
+    // Ajoute sur la grille les aretes provenant de la map
+    for (const edge of this.master.mapData.edges) {
+      const ediArete = edge as EditorArete;
+      this.master.allAretes.addChild(ediArete);
+      ediArete.redraw({ alpha: 1, rollBack: true });
+      isCollide(this.master.allObjectByCollisionBox,
+                { endPoint: ediArete.endPoint!, startingPoint: ediArete.startingPoint! },
+                ediArete);
+      ediArete.addEvents();
+    }
 
     // Gestion du dessin de la grille.
     for (let i = Visualizer.DIM_MIN; i <= Visualizer.DIM_MAX; i++) {
@@ -230,202 +489,6 @@ export class Editor extends Visualizer {
     }
     this.grid.stroke({ alpha: this.opacity, color: 0xffffff });
 
-    // Gestion des raccourcis clavier
-    this.handleKey = (e, up) => {
-      // Shift
-      const lastShift = this.master.shiftKey;
-      if (e.shiftKey && !this.master.edgeDragCreation) {
-        this.master.edgeDragCreation = undefined;
-      }
-      if (this.master.nodeOver && this.master.mode === EditionMode.Node) {
-        if (this.master.nodeOver.isSet) {
-          if (lastShift !== e.shiftKey) {
-            // Shift was held -> dynamic edge
-            if (lastShift) {
-              if (this.master.nodeOver.prevColor !== COLOR_MAP[this.master.choosenColor]) {
-                this.master.nodeOver.redraw({ alpha: 0.5 });
-              } else {
-                this.master.nodeOver.redraw({ alpha: 1 });
-              }
-            } else {
-              this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
-            }
-          }
-        } else {
-          if (lastShift !== e.shiftKey) {
-            if (lastShift) {
-              this.master.nodeOver.redraw({ alpha: 0.5 });
-            } else {
-              this.master.nodeOver.redraw({ alpha: 0 });
-            }
-          }
-        }
-      }
-      this.master.shiftKey = e.shiftKey;
-
-      // Ctrl
-      const lastCtrl = this.master.ctrlKey;
-      if (lastCtrl !== e.ctrlKey) {
-        if (this.master.gainTexts.alpha === 1) {
-          this.master.gainTexts.alpha = 0.4;
-        } else {
-          this.master.gainTexts.alpha = 1;
-        }
-        if (this.master.nodeOver !== undefined && !this.master.nodeOver.isSet) {
-          if (lastCtrl) {
-            this.master.nodeOver.redraw({ alpha: 0.5 });
-          } else {
-            this.master.nodeOver.redraw({ alpha: 0 });
-          }
-        }
-      }
-
-      this.master.ctrlKey = e.ctrlKey;
-
-      // Les lettres
-      const lastMode  = this.master.mode;
-      if (lastMode === EditionMode.Delete && e.key !== "s" && this.master.nodeOver) {
-        this.master.nodeOver.connectedAretes.forEach(a => a.alpha = 1);
-      }
-      this.toggleButton();
-      switch (e.key) {
-        case "e":
-          this.master.mode = EditionMode.Node;
-          if (lastMode !== EditionMode.Node) {
-            if (this.master.nodeOver !== undefined) {
-              if (!this.master.nodeOver.isSet || this.master.nodeOver.fillStyle.texture !== COLOR_MAP[this.master.choosenColor]) {
-                this.master.nodeOver.prevColor = this.master.nodeOver.fillStyle.texture!;
-                this.master.nodeOver.redraw({ alpha: 0.5 });
-              } else {
-                this.master.nodeOver.redraw({ alpha: 1 });
-              }
-            }
-            if (this.master.areteOver !== undefined) {
-              this.master.areteOver.redraw({ alpha: 1, rollBack: true });
-            }
-          }
-          break;
-        case "c":
-          this.master.mode = EditionMode.Arete;
-          if (lastMode !== EditionMode.Arete) {
-            if (this.master.areteOver !== undefined) {
-              if (this.master.areteOver.strokeStyle.texture! !== COLOR_MAP[this.master.choosenColor]) {
-                this.master.areteOver.prevColor = this.master.areteOver.strokeStyle.texture!;
-                this.master.areteOver.redraw({ alpha: 0.5 });
-              } else {
-                this.master.areteOver.redraw({ alpha: 1 });
-              }
-            }
-            if (this.master.nodeOver !== undefined) {
-              if (this.master.nodeOver.isSet) {
-                this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
-              } else {
-                this.master.nodeOver.redraw({ alpha: 0 });
-              }
-            }
-          }
-          break;
-        case "s":
-          this.master.mode = EditionMode.Delete;
-          if (this.master.nodeOver !== undefined) {
-            this.master.nodeOver.connectedAretes.forEach(a => a.alpha = 0.5);
-            if (this.master.nodeOver.isSet) {
-              this.master.nodeOver.redraw({ alpha: 0.5, rollBack: true });
-            } else {
-              this.master.nodeOver.redraw({ alpha: 0 });
-            }
-          }
-          if (this.master.areteOver !== undefined) {
-            this.master.areteOver.redraw({ alpha: 0.5, rollBack: true });
-          }
-          break;
-        case "d":
-          this.master.mode = EditionMode.Move;
-          if (this.master.nodeOver !== undefined) {
-            if (this.master.nodeOver.isSet) {
-              this.master.nodeOver.redraw({ alpha: 1, rollBack: true });
-            } else {
-              this.master.nodeOver.redraw({ alpha: 0 });
-            }
-          }
-          if (this.master.areteOver !== undefined) {
-            this.master.areteOver.redraw({ alpha: 1, rollBack: true });
-          }
-      }
-      this.toggleButton();
-
-      if (this.master.ctrlKey && this.master.nodeOver !== undefined) {
-        if (up) return;
-        if (e.key === "Backspace") {
-          if (this.master.nodeOver.gain > 0) {
-            this.master.nodeOver.gain =
-              Math.floor(this.master.nodeOver.gain / 10);
-          } else if (this.master.nodeOver.gain < 0) {
-            this.master.nodeOver.gain =
-              Math.ceil(this.master.nodeOver.gain / 10);
-          }
-          this.master.nodeOver.refreshGain();
-          return;
-        }
-
-        const num = parseInt(e.key);
-        if (0 <= num && num <= 9) {
-          if (Math.abs(this.master.nodeOver.gain) === 100) {
-            this.master.nodeOver.gain = 0;
-          }
-          if (this.master.nodeOver.gain >= 0) {
-            this.master.nodeOver.gain =
-              Math.min(this.master.nodeOver.gain * 10 + num, 100);
-          } else {
-            this.master.nodeOver.gain =
-              Math.max(this.master.nodeOver.gain * 10 - num, -100);
-          }
-        }
-        if (e.key === "-") {
-          this.master.nodeOver.gain *= -1;
-        }
-        this.master.nodeOver.refreshGain();
-        return;
-      }
-
-      // Les chiffres pour les changements de couleur
-      let a: number;
-      if (48 <= e.keyCode && e.keyCode < 58) {
-        a = e.keyCode - 48;
-      } else {
-        a = parseInt(e.key);
-      }
-      if (0 <= a && a < COLOR_MAP.length) {
-          this.colorMenu?.children[this.master.choosenColor].classList
-            .toggle("colorSelected");
-          this.master.choosenColor = a;
-          this.colorMenu?.children[this.master.choosenColor].classList
-            .toggle("colorSelected");
-        // Gestion du changement de couleur pour le noeud survolé
-        if (this.master.nodeOver && this.master.mode === EditionMode.Node) {
-          const actualTex = this.master.nodeOver.prevColor;
-          if (this.master.nodeOver.isSet) {
-            if (actualTex !== COLOR_MAP[a]) {
-              this.master.nodeOver.redraw({ alpha: 0.5 });
-            } else {
-              this.master.nodeOver.redraw({ alpha: 1 });
-            }
-          } else {
-            this.master.nodeOver.redraw({ alpha: 0.5 });
-          }
-        }
-
-        // Gestion du changement de couleur pour l'arete survolé
-        if (this.master.areteOver && this.master.mode === EditionMode.Arete) {
-          const actualTex = this.master.areteOver.prevColor;
-          if (actualTex !== COLOR_MAP[a]) {
-            this.master.areteOver.redraw({ alpha: 0.5 });
-          } else {
-            this.master.areteOver.redraw({ alpha: 1 });
-          }
-        }
-      }
-    };
 
     this.callHandleKeyDown = (e) => this.handleKey!(e, false);
     this.callHandleKeyUp = (e) => this.handleKey!(e, true);
@@ -433,8 +496,8 @@ export class Editor extends Visualizer {
     // Ajout des events sur l'app
     app.stage.hitArea = app.screen;
     app.stage.eventMode = "dynamic";
-    app.stage.addEventListener("mousemove", mouseMove);
-    app.stage.addEventListener("rightclick", mouseClick);
+    app.stage.on("mousemove", mouseMove, this);
+    app.stage.on("rightclick", mouseClick, this);
     document.addEventListener("keydown", this.callHandleKeyDown);
     document.addEventListener("keyup", this.callHandleKeyUp);
 
@@ -447,19 +510,18 @@ export class Editor extends Visualizer {
     this.container.addChild(this.grid);
 
 
-    const container = this.container;
-    const masterRef = this.master;
-
-    function mouseMove(event: FederatedPointerEvent) {
-      var pt = event.getLocalPosition(container);
-      var nOver = masterRef.nodeOver;
+    // eslint-disable-next-line no-unused-vars
+    function mouseMove(this: Editor, event: FederatedPointerEvent) {
+      this.updateStats();
+      var pt = event.getLocalPosition(this.container);
+      var nOver = this.master.nodeOver;
       if (nOver) {
         var dx = pt.x - nOver.x;
         var dy = pt.y - nOver.y;
         if ((dx * dx + dy * dy) > ((Visualizer.nodeSpriteSize / 2) * (Visualizer.nodeSpriteSize / 2))) {
-          masterRef.nodeOver = undefined;
+          this.master.nodeOver = undefined;
           if (!nOver.isSet) {
-            masterRef.allSettedNodes.removeChild(nOver);
+            this.master.allSettedNodes.removeChild(nOver);
             nOver.redraw({ alpha: 0 });
             nOver.destroy();
           }
@@ -471,15 +533,15 @@ export class Editor extends Visualizer {
       var dx = pt.x - cirX;
       var dy = pt.y - cirY;
       if ((dx * dx + dy * dy) <= ((Visualizer.nodeSpriteSize / 2) * (Visualizer.nodeSpriteSize / 2))) {
-        if (masterRef.mapData.getNode(cirX, cirY) !== undefined) {
-          masterRef.nodeOver = masterRef.mapData.getNode(cirX, cirY) as EditorNoeud;
-        } else if (masterRef.mode === EditionMode.Node &&
-            (!masterRef.shiftKey || masterRef.edgeDragCreation) && !masterRef.ctrlKey) {
-          if (masterRef.nodeOver === undefined) {
-            var target = new EditorNoeud(masterRef, COLOR_MAP[masterRef.choosenColor]);
+        if (this.master.mapData.getNode(cirX, cirY) !== undefined) {
+          this.master.nodeOver = this.master.mapData.getNode(cirX, cirY) as EditorNoeud;
+        } else if (this.master.mode === EditionMode.Node &&
+            (!this.master.shiftKey || this.master.edgeDragCreation) && !this.master.ctrlKey) {
+          if (this.master.nodeOver === undefined) {
+            var target = new EditorNoeud(this.master, COLOR_MAP[this.master.choosenColor]);
             target.setPosition(cirX, cirY);
-            masterRef.nodeOver = target;
-            masterRef.allSettedNodes.addChild(target);
+            this.master.nodeOver = target;
+            this.master.allSettedNodes.addChild(target);
             target.prevColor = target.fillStyle.texture!;
             target.redraw({ alpha: 0.5 });
           }
@@ -487,39 +549,41 @@ export class Editor extends Visualizer {
       }
 
       // Est ce que une arete est entrain d'être créée ?
-      if (masterRef.startingPoint !== undefined) {
-        if (masterRef.mode === EditionMode.Arete || masterRef.shiftKey) {
-          if (!masterRef.nodeOver || !masterRef.nodeOver.isSet && !masterRef.edgeDragCreation) {
-            masterRef.arete!.clear();
-            masterRef.arete!.moveTo(masterRef.startingPoint?.x, masterRef.startingPoint?.y);
-            const t = event.getLocalPosition(container);
-            masterRef.arete!.lineTo(t.x, t.y);
-            masterRef.arete!.stroke(masterRef.arete?.areteDesign(COLOR_MAP[masterRef.choosenColor]));
+      if (this.master.startingPoint !== undefined) {
+        if (this.master.mode === EditionMode.Arete || this.master.shiftKey) {
+          if (!this.master.nodeOver || !this.master.nodeOver.isSet && !this.master.edgeDragCreation) {
+            const t = event.getLocalPosition(this.container);
+            this.master.arete!.clear()
+              .moveTo(this.master.startingPoint?.x, this.master.startingPoint?.y)
+              .lineTo(t.x, t.y)
+              .stroke(this.master.arete?.areteDesign(COLOR_MAP[this.master.choosenColor]));
+            this.master.arete!.endPos = new Vector2(t.x, t.y);
           }
         } else {
-          const ind = masterRef.startingPoint!.connectedAretes.indexOf(masterRef.arete!);
+          const ind = this.master.startingPoint!.connectedAretes.indexOf(this.master.arete!);
           if (ind !== -1) {
-            masterRef.startingPoint!.connectedAretes.splice(ind, 1);
+            this.master.startingPoint!.connectedAretes.splice(ind, 1);
           }
-          masterRef.startingPoint = undefined;
-          const temp = masterRef.arete;
-          masterRef.arete = new EditorArete(masterRef);
-          masterRef.allAretes.removeChild(temp!);
+          this.master.startingPoint = undefined;
+          const temp = this.master.arete;
+          this.master.arete = new EditorArete(this.master);
+          this.master.allAretes.removeChild(temp!);
           temp!.destroy();
         }
       }
     }
 
-    function mouseClick() {
-      if (masterRef.startingPoint !== undefined && masterRef.mode === EditionMode.Arete) {
-        const ind = masterRef.startingPoint!.connectedAretes.indexOf(masterRef.arete!);
+    // eslint-disable-next-line no-unused-vars
+    function mouseClick(this: Editor) {
+      if (this.master.startingPoint !== undefined && this.master.mode === EditionMode.Arete) {
+        const ind = this.master.startingPoint!.connectedAretes.indexOf(this.master.arete!);
         if (ind !== -1) {
-          masterRef.startingPoint!.connectedAretes.splice(ind, 1);
+          this.master.startingPoint!.connectedAretes.splice(ind, 1);
         }
-        masterRef.startingPoint = undefined;
-        const temp = masterRef.arete;
-        masterRef.arete = new EditorArete(masterRef);
-        masterRef.allAretes.removeChild(temp!);
+        this.master.startingPoint = undefined;
+        const temp = this.master.arete;
+        this.master.arete = new EditorArete(this.master);
+        this.master.allAretes.removeChild(temp!);
         temp!.destroy();
       }
     }
@@ -527,22 +591,29 @@ export class Editor extends Visualizer {
 
   override hide(): void {
     super.hide();
-    app.stage.removeListener("mousemove");
-    app.stage.removeListener("rightclick");
-    document.removeEventListener("keyup", this.callHandleKeyUp!);
-    document.removeEventListener("keydown", this.callHandleKeyDown!);
-    if (this.grid !== undefined) {
-      this.grid.destroy();
-    }
-    if (this.allAretes !== undefined) {
-      this.allAretes.destroy();
-    }
     if (this.editionMenu !== null) {
       this.editionMenu.style.display = "none";
     }
     if (this.colorMenu !== null) {
       this.colorMenu.style.display = "none";
     }
+
+    removeListeners(this);
+
+    app.stage.off("mousemove");
+    app.stage.off("rightclick");
+    document.removeEventListener("keydown", this.callHandleKeyDown!);
+    document.removeEventListener("keyup", this.callHandleKeyUp!);
+
+
+    // Reset class
+    document.getElementById("nodeButton")?.classList.remove("buttonSelected");
+    document.getElementById("moveButton")?.classList.remove("buttonSelected");
+    document.getElementById("areteButton")?.classList.remove("buttonSelected");
+    document.getElementById("trashButton")?.classList.remove("buttonSelected");
+
+    nodeStats.innerText = "";
+    edgeStats.innerText = "";
   }
 
   exporter(): MapData | undefined {
@@ -592,12 +663,15 @@ export class Editor extends Visualizer {
       this.allAretes.children.forEach((child: ContainerChild) => {
         if (child instanceof EditorArete) {
           const graphChild: EditorArete = child;
-          edges.push(new Arete(
+          const arete = new Arete(
             id++, //id
             nodes[this.allSettedNodes.children.indexOf(graphChild.startingPoint!)], // debut
             nodes[this.allSettedNodes.children.indexOf(graphChild.endPoint!)], // fin
             COLOR_MAP.indexOf(graphChild?.strokeStyle.texture ?? COLOR_MAP[0]), // couleur
-          ));
+          );
+          if (arete.debut === undefined || arete.fin === undefined) return;
+
+          edges.push(arete);
         }
       });
       return new MapData(nodes, edges, [], width, height, minX!, minY!);

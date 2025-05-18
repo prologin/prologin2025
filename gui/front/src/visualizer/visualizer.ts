@@ -1,6 +1,7 @@
 import { Container, FederatedMouseEvent, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix } from "pixi.js";
 import initHoverPanel, { onHoverEnter, onHoverExit } from "../dom/edge-hover-panel";
 import { COLOR_MAP } from "../resources";
+import { INoeud } from "../data/iNoeud";
 import { MapData } from "../data/mapData";
 import { NodeMap } from "../data/noeud/noeudMap";
 import { Vector2 } from "../utils/vector2";
@@ -14,13 +15,13 @@ export class Visualizer {
 
   mapData: MapData;
 
-  container: Container;
+  container: Container = new Container();
 
   scale: number = 0.8;
 
-  allowMove: (() => boolean);
+  allowMove: (() => boolean) = () => true;
 
-  allowScroll: (() => boolean);
+  allowScroll: (() => boolean) = () => true;
 
   static nodeSpriteSize: number = 100;
   static nodeSpacing: number = Visualizer.nodeSpriteSize * 1.4;
@@ -28,125 +29,163 @@ export class Visualizer {
   static MAX_NODES: number = 150;
   static DIM_MIN: number = -100;
   static DIM_MAX: number = 100;
+  static GAIN_MIN: number = -100;
+  static GAIN_MAX: number = 100;
   static realMax = (Visualizer.DIM_MAX + 1) * Visualizer.nodeSpacing;
   static realMin = Visualizer.DIM_MIN * Visualizer.nodeSpacing;
 
 
 
   constructor(mapContent: MapData) {
-    this.container = new Container();
     this.mapData = mapContent;
     this.nodeTilemap = new NodeMap(this.mapData, Visualizer.nodeSpacing, Visualizer.nodeSpriteSize);
-    this.allowMove = () => true;
-    this.allowScroll = () => true;
     initHoverPanel();
 
     app.stage.addChild(this.container);
-    const containerLocal = this.container;
-    const allowMoveLocal = this.allowMove;
-    const allowScrollLocal = this.allowScroll;
+    this.activeMovingAndScrolling();
+  }
 
+  activeMovingAndScrolling() {
     // pointer drag and zoom
     app.stage.eventMode = "static";
     app.stage.hitArea = app.screen;
 
-    app.stage.on("pointerup", onDragEnd);
-    app.stage.on("pointerupoutside", onDragEnd);
+    app.stage.on("pointerup", onDragEnd, this);
+    app.stage.on("pointerupoutside", onDragEnd, this);
     app.stage.on("pointerdown", onDragStart, this);
     app.stage.on("wheel", onScroll, this);
     app.stage.on("mousemove", onMouseMove, this);
 
-    const coordDiv: HTMLDivElement = document.getElementById("coordCursor") as
+    const coordDiv: HTMLDivElement = document.getElementById("coordCursorInt") as
                                       HTMLDivElement;
-    function onMouseMove(event: FederatedMouseEvent) {
-      const point = event.getLocalPosition(containerLocal);
+
+    // eslint-disable-next-line no-unused-vars
+    function onMouseMove(this: Visualizer, event: FederatedMouseEvent) {
+      const point = event.getLocalPosition(this.container);
 
       point.x = Math.round(
         ((point.x - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
         / 100;
-      point.y = Math.round(
+      point.y = -Math.round(
         ((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
         / 100;
 
-      coordDiv.innerHTML = "x: " + point.x + ", y: " + point.y;
+      coordDiv.innerText = "x : " + point.x + ", y : " + point.y;
     }
 
-    function onDragMove(event: FederatedMouseEvent) {
-      const scaleFactorX = 1 / containerLocal.scale.x;
-      const scaleFactorY = 1 / containerLocal.scale.y;
-
-      const point = containerLocal.parent.toLocal(event.global);
-      const pivot = containerLocal.pivot;
-
-      const distLeft = event.globalX * scaleFactorX;
-      const distRight = (screen.width - event.globalX) * scaleFactorX;
-      const distTop = event.globalY * scaleFactorY;
-      const distBot = (screen.height - event.globalY) * scaleFactorY;
-
-      if (distLeft > pivot.x - Visualizer.realMin) {
-        point.x = (pivot.x - Visualizer.realMin) * containerLocal.scale.x;
-      }
-      if (distRight > Visualizer.realMax - pivot.x) {
-        point.x = screen.width - (Visualizer.realMax - pivot.x) * containerLocal.scale.x;
-      }
-      if (distTop > pivot.y - Visualizer.realMin) {
-        point.y = (pivot.y - Visualizer.realMin) * containerLocal.scale.y;
-      }
-      if (distBot > Visualizer.realMax - pivot.y) {
-        point.y = screen.height - (Visualizer.realMax - pivot.y) * containerLocal.scale.y;
-      }
-
-      containerLocal.position.set(point.x, point.y);
-    }
-
-    function onDragStart(event: FederatedPointerEvent) {
-      if (!allowMoveLocal()) return;
+    // eslint-disable-next-line no-unused-vars
+    function onDragStart(this: Visualizer, event: FederatedPointerEvent) {
+      if (!this.allowMove()) return;
 
       // update pivot to preserve the old position
-      const position = event.getLocalPosition(containerLocal);
-      containerLocal.pivot.set(position.x, position.y);
+      const position = event.getLocalPosition(this.container);
+      this.container.pivot.set(position.x, position.y);
 
       // this avoids a sudden jump on the first drag
-      containerLocal.position.set(event.global.x, event.global.y);
+      this.container.position.set(event.global.x, event.global.y);
 
-      app.stage.on("pointermove", onDragMove);
+      app.stage.on("pointermove", this.onDragMove, this);
     }
 
-    function onDragEnd() {
-      app.stage.off("pointermove", onDragMove);
+    // eslint-disable-next-line no-unused-vars
+    function onDragEnd(this: Visualizer) {
+      app.stage.off("pointermove", this.onDragMove);
     }
 
-    function onScroll(event: FederatedWheelEvent) {
-      if (!allowScrollLocal()) return;
+    // eslint-disable-next-line no-unused-vars
+    function onScroll(this: Visualizer, event: FederatedWheelEvent) {
+      if (!this.allowScroll()) return;
       // set pivot such that the zoom is centered on the mouse position
-      const position = event.getLocalPosition(containerLocal);
-      containerLocal.pivot.set(position.x, position.y);
+      const position = event.getLocalPosition(this.container);
+      this.container.pivot.set(position.x, position.y);
 
-      containerLocal.position.set(event.global.x, event.global.y);
+      this.container.position.set(event.global.x, event.global.y);
 
       const delta = event.deltaY;
       if (delta < 0) {
-        containerLocal.scale.x *= 1.1;
-        containerLocal.scale.y *= 1.1;
+        this.container.scale.x *= 1.1;
+        this.container.scale.y *= 1.1;
       } else if (delta > 0) {
-        containerLocal.scale.x *= 0.9;
-        containerLocal.scale.y *= 0.9;
+        this.container.scale.x *= 0.9;
+        this.container.scale.y *= 0.9;
       }
-      containerLocal.scale.x = Math.max(0.4, Math.min(containerLocal.scale.x, 1.5));
-      containerLocal.scale.y = Math.max(0.4, Math.min(containerLocal.scale.y, 1.5));
+      this.container.scale.x = Math.max(0.4, Math.min(this.container.scale.x, 1.5));
+      this.container.scale.y = Math.max(0.4, Math.min(this.container.scale.y, 1.5));
 
       // call DragMove to avoid scrolling out of bound
-      onDragMove(event);
+      this.onDragMove.call(this, event);
     }
   }
+  // eslint-disable-next-line no-unused-vars
+  onDragMove(this: Visualizer, event: FederatedMouseEvent) {
+    const scaleFactorX = 1 / this.container.scale.x;
+    const scaleFactorY = 1 / this.container.scale.y;
+
+    const point = this.container.parent.toLocal(event.global);
+    const pivot = this.container.pivot;
+
+    const distLeft = event.globalX * scaleFactorX;
+    const distRight = (screen.width - event.globalX) * scaleFactorX;
+    const distTop = event.globalY * scaleFactorY;
+    const distBot = (screen.height - event.globalY) * scaleFactorY;
+
+    if (distLeft > pivot.x - Visualizer.realMin) {
+      point.x = (pivot.x - Visualizer.realMin) * this.container.scale.x;
+    }
+    if (distRight > Visualizer.realMax - pivot.x) {
+      point.x = screen.width - (Visualizer.realMax - pivot.x) * this.container.scale.x;
+    }
+    if (distTop > pivot.y - Visualizer.realMin) {
+      point.y = (pivot.y - Visualizer.realMin) * this.container.scale.y;
+    }
+    if (distBot > Visualizer.realMax - pivot.y) {
+      point.y = screen.height - (Visualizer.realMax - pivot.y) * this.container.scale.y;
+    }
+
+    this.container.position.set(point.x, point.y);
+  }
+
 
   loadMap(map: MapData) {
     this.mapData = map;
     this.nodeTilemap = new NodeMap(this.mapData, Visualizer.nodeSpacing, Visualizer.nodeSpriteSize);
   }
 
+  getTechnicalPosition(node: INoeud): Vector2 {
+    const height = this.mapData.height;
+    const min = new Vector2(this.mapData.minX, this.mapData.minY);
+    const pos = node.getPosition().subtract(min);
+    const x = pos.x * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2;
+    const y = (height - pos.y) * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2;
+    return new Vector2(x, y);
+  }
+
+  center(): void {
+    let perfectPivotX = -(app.renderer.width / this.container.scale.x) / 2;
+    let perfectPivotY = -(app.renderer.height / this.container.scale.y) / 2;
+    if (this.mapData.nodes.length !== 0) {
+      const allX = this.mapData.nodes
+        .map(e => this.getTechnicalPosition(e).x);
+      perfectPivotX = Math.min(...allX) +
+        (Math.max(...allX) - Math.min(...allX)) / 2
+        - (app.renderer.width / this.container.scale.x) / 2;
+
+      const allY = this.mapData.nodes
+        .map(e => this.getTechnicalPosition(e).y);
+      perfectPivotY = Math.min(...allY) +
+        (Math.max(...allY) - Math.min(...allY)) / 2
+        - (app.renderer.height / this.container.scale.y) / 2;
+    }
+
+    app.stage.off("pointermove", this.onDragMove);
+    this.container.pivot.set(perfectPivotX, perfectPivotY);
+    this.container.position.set(0, 0);
+  }
+
+
   draw() {
-    while (this.container.children[0]) { 
+    this.center();
+    while (this.container.children[0]) {
         this.container.removeChild(this.container.children[0]);
     }
     const outline = new Graphics();
@@ -205,15 +244,15 @@ export class Visualizer {
   }
 
   hide(): void {
-    this.container.destroy();
-    app.stage.off("pointerup");
+    app.stage.removeChild(this.container);
+    this.container.destroy({ children: true });
     app.stage.off("pointerup");
     app.stage.off("pointerupoutside");
     app.stage.off("pointerdown");
     app.stage.off("wheel");
     app.stage.off("mousemove");
-    const coordDiv: HTMLDivElement = document.getElementById("coordCursor") as HTMLDivElement;
-    coordDiv.innerHTML = "";
+    const coordDiv: HTMLDivElement = document.getElementById("coordCursorInt") as HTMLDivElement;
+    coordDiv.innerText = "";
   }
 
   clearMap(): void {

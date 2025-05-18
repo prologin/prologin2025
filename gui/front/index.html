@@ -59,6 +59,11 @@
         ?
       </button>
       <div id="coordCursor">
+        <p id="coordCursorInt"></p>
+      </div>
+      <div id="stats">
+        <p id="nodeStats"></p>
+        <p id="edgeStats"></p>
       </div>
     </div>
     <div id="help-container">
@@ -66,6 +71,8 @@
     <div class="colors" id="colors">
     </div>
     <div class="edition-menu" id="edition-menu">
+      <label for="gainInput">Gain :</label>
+      <input id="gainInput" type="number" value="0"></input>
       <button id="nodeButton">
         Édition
       </button>
@@ -80,13 +87,55 @@
       <button id="moveButton">
         Déplacement
       </button>
+      <button id="centerButton">
+        Centrer
+      </button>
       <button id="exportButton">
         Exporter
       </button>
+      <button id="loadButton">
+        Charger
+      </button>
+      <button id="randomColorButton">
+        Couleur aléatoire
+      </button>
+      <button id="randomGainButton">
+        Gain aléatoire
+      </button>
+    </div>
+    <div id="map-selector" class="selector">
+      <p>Choisis un fichier de carte</p>
+      <input type="file" id="map-selector__input" accept=".toml"></input>
+    </div>
+    <div id="random-gain-selector" class="selector">
+      <p>Choisis un interval de gain</p>
+      <div id="random-gain-selector__error" class="error"></div>
+      <p>
+        <label for="random-gain-selector__begin">Minimum :</label>
+        <input type="number" id="random-gain-selector__begin" min="0"></input>
+        <label for="random-gain-selector__end">Maximum :</label>
+        <input type="number" id="random-gain-selector__end" min="0"></input>
+      </p>
+      <p>
+        <button id="random-gain-selector__input">Go !</button>
+      </p>
+    </div>
+    <div id="random-color-selector" class="selector">
+      <p>Choisis un interval de couleur (ID)</p>
+      <div id="random-color-selector__error" class="error"></div>
+      <p>
+        <label for="random-color-selector__begin">Minimum :</label>
+        <input type="number" id="random-color-selector__begin" min="0"></input>
+        <label for="random-color-selector__end">Maximum :</label>
+        <input type="number" id="random-color-selector__end" min="0"></input>
+      </p>
+      <p>
+        <button id="random-color-selector__input">Go !</button>
+      </p>
     </div>
     <div class="main-menu">
-      <input id="editorButton" class="editor-button" type="button" value="Editor"/>
-      <input id="visualizerButton" class="visualizer-button" type="button" value="Visualizer"/>
+      <input id="editorButton" class="editor-button" type="button" value="Editeur"/>
+      <input id="visualizerButton" class="visualizer-button" type="button" value="Visualiseur"/>
     </div>
     <div id="node-info-hover">
       <div id="node-stats">

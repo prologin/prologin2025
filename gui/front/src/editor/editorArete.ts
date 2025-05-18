@@ -3,9 +3,12 @@ import { EditionMode, MasterType, WAITING_ERR_SEC } from "./editor";
 import { COLOR_MAP } from "../resources";
 import { EditorNoeud } from "./editorNoeud";
 import { IArete } from "../data/iArete";
+import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 
 export class EditorArete extends Graphics implements IArete {
+
+  endPos: Vector2 | undefined;
 
   startingPoint: EditorNoeud | undefined;
 
@@ -34,6 +37,20 @@ export class EditorArete extends Graphics implements IArete {
     this.#error = { nb: 0, val: new Graphics() };
   }
 
+  static ofIArete(master: MasterType, edge: IArete): EditorArete {
+    const start = master.mapData.nodes[edge.getDebut().getId()] as EditorNoeud;
+    const end = master.mapData.nodes[edge.getFin().getId()] as EditorNoeud;
+    var target = new EditorArete(
+      master,
+      start,
+      COLOR_MAP[edge.getCouleur()],
+    );
+    target.endPoint = end;
+    start.connectedAretes.push(target);
+    end.connectedAretes.push(target);
+    return target;
+  }
+
   addEvents() {
     this.eventMode = "static";
     this.cursor = "pointer";
@@ -53,6 +70,10 @@ export class EditorArete extends Graphics implements IArete {
 
   getFin(): EditorNoeud {
     return this.endPoint!;
+  }
+
+  getPosFin(): Vector2 | undefined {
+    return this.endPos;
   }
 
   getProprietaire(): number {
@@ -136,6 +157,7 @@ function areteDown(event: FederatedPointerEvent) {
     target.redraw();
   } else if (target.master.mode === EditionMode.Delete) {
     target.destroy();
+    target.master.areteOver = undefined;
   }
   if (event.button === 2) {
     target.master.mode = oldMode;

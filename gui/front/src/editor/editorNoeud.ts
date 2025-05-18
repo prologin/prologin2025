@@ -6,6 +6,7 @@ import { INoeud } from "../data/iNoeud";
 import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 
+
 export class EditorNoeud extends Graphics implements INoeud {
 
   isSet: boolean;
@@ -26,12 +27,8 @@ export class EditorNoeud extends Graphics implements INoeud {
       align: "center",
       fill: "#FFFFFF",
       fontSize: 32,
-      stroke: {
-        color: "#000000",
-        width: 3,
-      },
+      stroke: { color: "#000000", join: "round", width: 3 },
     }),
-    text: this.gain,
   });
 
   nodeDesign(tex: Texture): FillInput {
@@ -45,6 +42,16 @@ export class EditorNoeud extends Graphics implements INoeud {
 
   constructor(master: MasterType, tex: Texture) {
     super();
+
+    const gainInput = document
+      .getElementById("gainInput") as HTMLInputElement;
+
+    const g1 = parseInt(gainInput.value);
+    if (Visualizer.GAIN_MIN <= g1 && g1 <= Visualizer.GAIN_MAX) {
+      this.gain = g1;
+    }
+    this.gainText.text = this.gain;
+
     this.master = master;
     this.master.gainTexts.addChild(this.gainText);
     this.gainText.anchor.set(0.5, 0.5);
@@ -68,6 +75,16 @@ export class EditorNoeud extends Graphics implements INoeud {
       });
 
     this.errorStroke = { nb: 0, val: { alpha: 1, color: 0xff0000, width: 10 } };
+  }
+
+  static ofINoeud(master: MasterType, node: INoeud, height: number): EditorNoeud {
+    var target = new EditorNoeud(master, COLOR_MAP[node.getCouleur()]);
+    target.setPosition(
+      node.getPosition().x * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2,
+      (height - node.getPosition().y) * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2);
+    target.gain = node.getGain();
+    target.isSet = true;
+    return target;
   }
 
   getId(): number {
@@ -123,9 +140,10 @@ export class EditorNoeud extends Graphics implements INoeud {
     this.errorStroke.nb = -1;
     this.alpha = alpha ?? 1;
     this.gainText.alpha = alpha === 0 ? 0 : 1;
+    this.redrawGain();
   }
 
-  refreshGain() {
+  redrawGain() {
     this.gainText.text = this.gain;
   }
 
@@ -161,7 +179,9 @@ function onNodeOver(event: FederatedPointerEvent) {
     target.master.mode = EditionMode.Arete;
   }
   if (target.isSet) {
-    if (target.master.mode === EditionMode.Node && target.fillStyle.texture !== COLOR_MAP[target.master.choosenColor]) {
+    if (target.master.mode === EditionMode.Node &&
+        !target.master.ctrlKey &&
+        target.fillStyle.texture !== COLOR_MAP[target.master.choosenColor]) {
       target.prevColor = target.fillStyle.texture!;
       target.redraw({ alpha: 0.5 });
     } else if (target.master.mode === EditionMode.Arete) {
@@ -171,6 +191,7 @@ function onNodeOver(event: FederatedPointerEvent) {
         target.master.arete!.moveTo(target.master.startingPoint.x, target.master.startingPoint.y);
         target.master.arete!.lineTo(target.x, target.y);
         target.master.arete!.stroke(target.master.arete!.areteDesign(COLOR_MAP[target.master.choosenColor]));
+        target.master.arete!.endPos = new Vector2(target.x, target.y);
       }
     } else if (target.master.mode === EditionMode.Delete) {
       target.alpha = 0.5;
@@ -188,6 +209,7 @@ function onNodeOver(event: FederatedPointerEvent) {
         target.master.arete!.moveTo(target.master.startingPoint.x, target.master.startingPoint.y);
         target.master.arete!.lineTo(target.x, target.y);
         target.master.arete!.stroke(target.master.arete!.areteDesign(COLOR_MAP[target.master.choosenColor]));
+        target.master.arete!.endPos = new Vector2(target.x, target.y);
       }
     }
   }
@@ -209,6 +231,8 @@ function onNodeOut(event: FederatedPointerEvent) {
   if (target.isSet) {
     target.prevColor = target.fillStyle.texture!;
     target.redraw({ alpha: 1, rollBack: true });
+  } else {
+    target.redraw({ alpha: 0 });
   }
   target.master.mode = oldMode;
 }
@@ -232,8 +256,15 @@ function onNodeDown(event: FederatedPointerEvent) {
 
   if (target.isSet) {
     if (target.master.mode === EditionMode.Node) {
-      target.prevColor = target.fillStyle.texture!;
-      target.alpha = 1;
+      if (target.master.ctrlKey) {
+        const gainInput = document.getElementById("gainInput") as HTMLInputElement;
+        const gain = parseInt(gainInput.value);
+        target.gain = -100 <= gain && gain <= 100 ? gain : 0;
+        target.redrawGain();
+      } else {
+        target.prevColor = target.fillStyle.texture!;
+        target.alpha = 1;
+      }
     } else if (target.master.mode === EditionMode.Arete) {
       if (target.master.edgeDragCreation === undefined) {
         target.master.edgeDragCreation = true;
@@ -243,6 +274,7 @@ function onNodeDown(event: FederatedPointerEvent) {
         target.master.arete = new EditorArete(target.master);
         target.connectedAretes.push(target.master.arete);
         target.master.allAretes.addChild(target.master.arete);
+        target.master.arete.startingPoint = target;
       } else if (target.master.startingPoint !== target
         && target.connectedAretes.every(
           (a: EditorArete) => !(
@@ -419,9 +451,9 @@ function onWheel(event: FederatedWheelEvent) {
   if (!target.master.ctrlKey || !target.isSet) return;
 
   if (event.deltaY > 0) {
-    target.gain = Math.max(target.gain - 1, -100);
+    target.gain = Math.max(target.gain - 1, Visualizer.GAIN_MIN);
   } else if (event.deltaY < 0) {
-    target.gain = Math.min(target.gain + 1, 100);
+    target.gain = Math.min(target.gain + 1, Visualizer.GAIN_MAX);
   }
 
   target.gainText.text = target.gain;
