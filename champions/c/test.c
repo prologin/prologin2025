@@ -1,4 +1,4 @@
-// .----------------------------.
+ // .----------------------------.
 // | Chapion de test            |
 // | Carte    : Santeny         |
 // | Opposant : même algorithme |
@@ -12,7 +12,16 @@ Tour J1 J2
 1       1
 2    2
 3       4
-4    7    FUSION
+4    7     FUSION
+5       12
+6    6
+7       8
+8    9     FUSION
+9       14
+10   13
+11      17 FUSION
+12   .. 
+13      3
 */
 
 #include "api.h"
@@ -29,7 +38,7 @@ void partie_init(void)
 // Fonction appelée à chaque tour.
 void jouer_tour(void)
 {
-    int captures[] = {0, 1, 2, 4, 7};
+    int captures[] = {0, 1, 2, 4, 7, 12, 6, 8, 14, 13, 17, -1, 3};
     printf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
     position pos = {tour_actuel(), moi()};
     debug_position(pos, CAILLOU_BLEU);
