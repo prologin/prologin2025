@@ -24,9 +24,12 @@ Tour J1 J2
 13      3
 */
 
+
 #include "api.h"
 
 #include <stdio.h>
+
+char errors = false;
 
 // Fonction appelée au début de la partie.
 void partie_init(void)
@@ -62,6 +65,7 @@ void jouer_tour(void)
         printf("ERROR: wrong arete taken. Taken = %d, Should_Be = %d\n", aretes.items[0].id_arete, captures[tour_actuel()]);
         position pos = {0, 0};
         debug_position(pos, CAILLOU_ROUGE);
+        errors = true;
         return;
     }
     if (tour_actuel() <= 1)
@@ -76,13 +80,27 @@ void jouer_tour(void)
         printf("ERROR: wrong arete taken by the other player. Taken = %d, Should_Be = %d\n", historique().items[historique().length - 2].arete_id, captures[tour_actuel() - 1]);
         position pos = {1, 1};
         debug_position(pos, CAILLOU_ROUGE);
+        errors = true;
         return;
     }
+
+    printf("OK: no issue\n");
 }
 
 // Fonction appelée à la fin de la partie.
 void partie_fin(void)
 {
     printf("FIN\n");
+    printf("tour = %d\n", tour_actuel());
+    if (tour_actuel() != 13)
+    {
+        printf("ERROR: too many turns\n");
+        errors = true;
+    }
+
+    if (errors == true)
+    {
+        printf("ERROR: There was an error.\n");
+    }
     // TODO
 }
