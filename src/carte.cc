@@ -142,7 +142,6 @@ erreur Carte::free_arete(int id) const
     // Vérifie que les deux noeuds sont dans un amas différent
     if (node_zero.get_representant_id() == node_one.get_representant_id())
     {
-        std::cout << "A" << std::endl;
         return ARETE_INVALIDE;
     }
 
@@ -150,7 +149,6 @@ erreur Carte::free_arete(int id) const
     if (repr_zero.get_voisins_amas()[0] != nullptr &&
         repr_zero.get_voisins_amas()[1] != nullptr)
     {
-        std::cout << "B" << std::endl;
         std::cerr << repr_zero.get_voisins_amas()[0] << " " << repr_zero.get_voisins_amas()[1] << std::endl;
         return ARETE_INVALIDE;
     }
@@ -159,19 +157,16 @@ erreur Carte::free_arete(int id) const
     if (repr_one.get_voisins_amas()[0] != nullptr &&
         repr_one.get_voisins_amas()[1] != nullptr)
     {
-        std::cout << "C" << std::endl;
         return ARETE_INVALIDE;
     }
 
     // Check if the two amas are already connected
     if (repr_zero.is_noeud_voisin(&repr_one))
     {
-        std::cout << "D" << std::endl;
         return ARETE_INVALIDE;
     }
     if (repr_one.is_noeud_voisin(&repr_zero))
     {
-        std::cout << "E" << std::endl;
         return ARETE_INVALIDE;
     }
     return OK;
@@ -185,12 +180,10 @@ std::vector<int> Carte::free_aretes(char couleur) const
     {
         if (a.get_couleur() != couleur && couleur != -1)
         {
-            std::cout << "PASS" << std::endl;
             continue;
         }
-        if (couleur == -1 || free_arete(a.get_id()) == OK)
+        if (free_arete(a.get_id()) == OK)
         {
-            std::cout << "YESS " << a.get_id() << std::endl;
             ars.push_back(a.get_id());
         }
     }
@@ -205,7 +198,7 @@ bool Carte::free_arete_exists(char couleur) const
         {
             continue;
         }
-        if (couleur == -1 || free_arete(a.get_id()) == OK)
+        if (free_arete(a.get_id()) == OK)
         {
             return true;
         }
