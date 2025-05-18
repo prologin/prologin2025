@@ -213,7 +213,8 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
         const Noeud* n = polygon[i];
         if (n->get_id() == depart.get_id()) {
             pos_depart = i;
-        } else if (n->get_id() == arrivee_to_amas) {
+        }
+        if (n->get_id() == arrivee_to_amas) {
             pos_fin = i;
         }
     }
