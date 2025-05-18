@@ -97,3 +97,11 @@ Une arête fait parti d'un amas si :
 - Elle est inexistante.
 
 On remarque donc qu'il peut avoir des arêtes ayant ses 2 bouts dans un amas sans être inexistante (donc elle appartient à personne), ainsi elle est imprenable.
+
+### Fin de partie
+- Si aucune arête prise, quelque soit les couleurs.
+- Si le tour du joueur ayant le plus petit score (strictement) est sauté, alors l'autre joueur gagne. C'est à dire :
+  - s'il n'a pas pu jouer,
+  - ou s'il n'a juste pas jouer.
+- Si un joueur atteint le nombre maximal de sauts, il perd.
+- Si la partie arrive au maximum de tours.
