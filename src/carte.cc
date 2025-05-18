@@ -183,12 +183,14 @@ std::vector<int> Carte::free_aretes(char couleur) const
     DEBUG("Carte::free_aretes(%d)", couleur);
     for (Arete a : aretes)
     {
-        if (a.get_couleur() != couleur)
+        if (a.get_couleur() != couleur && couleur != -1)
         {
+            std::cout << "PASS" << std::endl;
             continue;
         }
         if (couleur == -1 || free_arete(a.get_id()) == OK)
         {
+            std::cout << "YESS " << a.get_id() << std::endl;
             ars.push_back(a.get_id());
         }
     }
@@ -199,7 +201,7 @@ bool Carte::free_arete_exists(char couleur) const
 {
     for (Arete a : aretes)
     {
-        if (a.get_couleur() != couleur)
+        if (a.get_couleur() != couleur && couleur != -1)
         {
             continue;
         }
