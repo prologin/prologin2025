@@ -1,7 +1,7 @@
 #include "noeud.hh"
 
 Noeud::Noeud(unsigned int id,
-             char gain,
+             int gain,
              std::pair<int, int> coord,
              unsigned char couleur)
     : id(id),

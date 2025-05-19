@@ -332,6 +332,25 @@ TEST_F(ApiTestSanteny, TestPapillion)
     EXPECT_EQ(cycle3.size(), 0);
 }
 
+TEST_F(ApiTestSanteny, TestScore)
+{
+    auto& st = api->game_state();
+
+    st.carte.get_arete(0).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(1).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(3).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(4).set_proprietaire(JOUEUR_2);
+    st.carte.get_arete(9).set_proprietaire(JOUEUR_1);
+    st.carte.get_arete(14).set_proprietaire(JOUEUR_2);
+
+    // Bord : 5 - 5 + 0 + 2 + 10 + 9 + 100 = 121
+    // Inte : 3                            = 3
+
+    ASSERT_EQ(api->capturer_arete(16), OK);
+
+    ASSERT_EQ(st.carte.get_noeud(0).get_gain(), 124);
+    ASSERT_EQ(st.scores[0], 121);
+}
 
 // YAKA : prendre un cycle avec tous les noeuds dedans
 // YAKA : vérifier prendre 1 arete puis 1 arete de couleurs correctes
