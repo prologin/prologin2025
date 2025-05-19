@@ -1,4 +1,4 @@
-import { COLOR_MAP_SRC } from "../resources.ts";
+import { COLOR_MAP } from "../resources.ts";
 import { INoeud } from "../data/iNoeud.ts";
 
 let hoverPanel: HTMLElement;
@@ -12,7 +12,7 @@ let infoGain: HTMLElement;
 let childID: HTMLElement;
 let childGain: HTMLElement;
 
-const logsPanel = document.getElementById("metadata-logs") as HTMLElement;
+let logsPanel: HTMLElement;
 
 export default function init() {
  hoverPanel = document.getElementById("node-info-hover") as HTMLElement;
@@ -25,11 +25,13 @@ export default function init() {
 
  childID = document.getElementById("child-stats--id") as HTMLElement;
  childGain = document.getElementById("child-stats--gain") as HTMLElement;
+
+ logsPanel = document.getElementById("metadata-logs") as HTMLElement;
 }
 
 export function onHoverEnter(node: INoeud, x: number, y: number) {
   infoID.innerText = node.getId().toString();
-  infoColor.src = COLOR_MAP_SRC[node.getCouleur()];
+  infoColor.src = COLOR_MAP[node.getCouleur()].label!;
   infoColorID.innerText = node.getCouleur().toString();
   infoGain.innerText = node.getGain().toString();
 
@@ -38,10 +40,9 @@ export function onHoverEnter(node: INoeud, x: number, y: number) {
 
   const computedStyle = window.getComputedStyle(logsPanel);
   const logsPanelSize = parseInt(computedStyle.getPropertyValue("margin-right")) +
-    parseInt(computedStyle.getPropertyValue("width"));
-  console.log(logsPanelSize);
+    logsPanel.offsetWidth;
 
-  hoverPanel.style.left = `${x + width < window.innerWidth - logsPanelSize ? x : x - width}px`;
+  hoverPanel.style.left = `${x + width < hoverPanel.parentElement!.offsetWidth - logsPanelSize ? x : x - width}px`;
   hoverPanel.style.top = `${y < height ? y : y - height}px`;
 
   hoverPanel.style.opacity = "100";

@@ -1,15 +1,23 @@
 import { TourMetadata } from "../data/types";
 
-const scoreBar = document.getElementById("game-score") as HTMLElement;
-const scorePlayer1 = document.getElementById("score-bar__player-1") as HTMLElement;
-const scorePlayer2 = document.getElementById("score-bar__player-2") as HTMLElement;
+let scoreBar: HTMLElement;
+let scorePlayer1: HTMLElement;
+let scorePlayer2: HTMLElement;
 
-const scoreRecap = document.getElementById("score-recap") as HTMLElement;
-const scoreRecap1 = document.getElementById("score-recap__j1") as HTMLElement;
-const scoreRecap2 = document.getElementById("score-recap__j2") as HTMLElement;
+let scoreRecap: HTMLElement;
+let scoreRecap1: HTMLElement;
+let scoreRecap2: HTMLElement;
 
 let infoTimeout = 0;
 export function initScoreBar() {
+  scoreBar = document.getElementById("game-score") as HTMLElement;
+  scorePlayer1 = document.getElementById("score-bar__player-1") as HTMLElement;
+  scorePlayer2 = document.getElementById("score-bar__player-2") as HTMLElement;
+
+  scoreRecap = document.getElementById("score-recap") as HTMLElement;
+  scoreRecap1 = document.getElementById("score-recap__j1") as HTMLElement;
+  scoreRecap2 = document.getElementById("score-recap__j2") as HTMLElement;
+
   scoreBar.addEventListener("mouseenter", () => {
     clearTimeout(infoTimeout);
     scoreRecap.classList.add("visible");

@@ -53,9 +53,9 @@ export class NodeMap {
 
     gr.on("pointermove", (event: FederatedPointerEvent) => {
       if (parent)
-        onHoverChildEnter(node, parent, event.clientX, event.clientY);
+        onHoverChildEnter(node, parent, event.globalX, event.globalY);
       else
-        onHoverEnter(node, event.clientX, event.clientY);
+        onHoverEnter(node, event.globalX, event.globalY);
     });
     gr.on("pointerleave", () => {
       if (parent)
@@ -90,7 +90,7 @@ export class NodeMap {
       iceberg.scale.set(this.spriteSize / texture.width, this.spriteSize / texture.height);
       iceberg.interactive = true;
       iceberg.on("pointermove", (event: FederatedPointerEvent) => {
-        onHoverEnter(node, event.clientX, event.clientY);
+        onHoverEnter(node, event.globalX, event.globalY);
       });
       iceberg.on("pointerleave", () => {
         onHoverExit();
@@ -161,7 +161,7 @@ export class NodeMap {
 
     mesh.interactive = true;
     mesh.on("pointermove", (event: FederatedPointerEvent) => {
-      onHoverEnter(node, event.clientX, event.clientY);
+      onHoverEnter(node, event.globalX, event.globalY);
     });
     mesh.on("pointerleave", () => {
       onHoverExit();

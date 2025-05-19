@@ -1,5 +1,8 @@
 @import '/node_modules/@fortawesome/fontawesome-free/css/all.min.css';
 
+@import '../public/fonts/fredoka.css';
+@import '../public/fonts/jakarta.css';
+
 html, body {
     margin: 0;
     overflow: hidden;

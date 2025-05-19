@@ -1,24 +1,29 @@
 import { Assets, Texture } from "pixi.js";
 
 export let COLOR_MAP: Array<Texture> = [];
-export const COLOR_MAP_SRC: Array<string> = [
-  "/textures/fond_1.png",
-  "/textures/fond_2.png",
-  "/textures/fond_3.png",
-  "/textures/fond_4.png",
-  "/textures/fond_5.png",
-  "/textures/fond_6.png",
-  "/textures/fond_7.png",
-  "/textures/fond_8.png",
-  "/textures/fond_9.png",
-  "/textures/fond_10.png",
+const COLOR_MAP_SRC: Array<string> = [
+  "textures/fond_1.png",
+  "textures/fond_2.png",
+  "textures/fond_3.png",
+  "textures/fond_4.png",
+  "textures/fond_5.png",
+  "textures/fond_6.png",
+  "textures/fond_7.png",
+  "textures/fond_8.png",
+  "textures/fond_9.png",
+  "textures/fond_10.png",
 ];
 
 export async function loadResources() {
   if (COLOR_MAP.length !== 0) return;
+
+  Assets.init({
+    basePath: import.meta.env.BASE_URL,
+  });
+
   // Textures
-  Assets.add({ alias: "iceberg_simple", src: "/textures/iceberg_simple.png" });
-  Assets.add({ alias: "iceberg_multiple_center", src: "/textures/iceberg_multiple.png" });
+  Assets.add({ alias: "iceberg_simple", src: "textures/iceberg_simple.png" });
+  Assets.add({ alias: "iceberg_multiple_center", src: "textures/iceberg_multiple.png" });
   Assets.add({ alias: "color1", src: COLOR_MAP_SRC[0] });
   Assets.add({ alias: "color2", src: COLOR_MAP_SRC[1] });
   Assets.add({ alias: "color3", src: COLOR_MAP_SRC[2] });
@@ -31,8 +36,8 @@ export async function loadResources() {
   Assets.add({ alias: "color10", src: COLOR_MAP_SRC[9] });
 
   // Shader sources
-  Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "/shaders/node.vert" });
-  Assets.add({ alias: "node.frag", loadParser: "loadTxt", src: "/shaders/node.frag" });
+  Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "shaders/node.vert" });
+  Assets.add({ alias: "node.frag", loadParser: "loadTxt", src: "shaders/node.frag" });
 
   await Assets.load([
     "iceberg_simple",
@@ -71,7 +76,7 @@ export async function loadResources() {
 
     const img = document.createElement("img");
     img.className = "colorImg";
-    img.src = COLOR_MAP_SRC[val];
+    img.src = COLOR_MAP[val].label!;
     img.alt = "color-" + val;
     div.appendChild(img);
 

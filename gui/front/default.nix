@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
     nodejs
   ];
 
-  yarnBuildFlags = "--minify";
+  yarnBuildScript = "build:app";
   installPhase = ''
-    cp -R dist $out
+    cp -R dist/front $out
   '';
 }

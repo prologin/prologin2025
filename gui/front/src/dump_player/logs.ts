@@ -1,19 +1,24 @@
-import { COLOR_MAP_SRC } from "../resources.ts";
+import { COLOR_MAP } from "../resources.ts";
 import { TourMetadata } from "../data/types.ts";
 
-const logsPanel = document.getElementById("metadata-logs") as HTMLElement;
-const closeBtn = document.getElementById("metadata-toggle") as HTMLElement;
-const closeIcon = document.getElementById("metadata-toggle__icon") as HTMLElement;
-const logsContent = document.getElementById("logs-content") as HTMLElement;
+let logsPanel: HTMLElement;
+let closeBtn: HTMLElement;
+let closeIcon: HTMLElement;
+let logsContent: HTMLElement;
 
 let isOpen = true;
 
 export function initLogsTab() {
-    closeBtn.addEventListener("click", () => {
-        isOpen = !isOpen;
-        closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
-        logsPanel.className = isOpen ? "open" : "";
-    });
+  logsPanel = document.getElementById("metadata-logs") as HTMLElement;
+  closeBtn = document.getElementById("metadata-toggle") as HTMLElement;
+  closeIcon = document.getElementById("metadata-toggle__icon") as HTMLElement;
+  logsContent = document.getElementById("logs-content") as HTMLElement;
+
+  closeBtn.addEventListener("click", () => {
+      isOpen = !isOpen;
+      closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
+      logsPanel.className = isOpen ? "open" : "";
+  });
 }
 
 export function clearLogs() {
@@ -35,13 +40,13 @@ export function addLogEntry(nbTour: number, data: TourMetadata) {
   else if (data.couleur1 === data.couleur2)
     entry += `<p>La prochaine couleur disponible est :
       <ul>
-      <li><img src=${COLOR_MAP_SRC[data.couleur1]} class="color-preview" /> (ID : ${data.couleur1})</li>
+      <li><img src=${COLOR_MAP[data.couleur1].label!} class="color-preview" /> (ID : ${data.couleur1})</li>
       </ul>`;
   else
     entry += `<p>Les prochaines couleurs disponibles sont :</p>
       <ul>
-      <li><img src=${COLOR_MAP_SRC[data.couleur1]} class="color-preview" /> (ID : ${data.couleur1})</li>
-      <li><img src=${COLOR_MAP_SRC[data.couleur2]} class="color-preview" /> (ID : ${data.couleur2})</li>
+      <li><img src=${COLOR_MAP[data.couleur1].label!} class="color-preview" /> (ID : ${data.couleur1})</li>
+      <li><img src=${COLOR_MAP[data.couleur2].label!} class="color-preview" /> (ID : ${data.couleur2})</li>
       </ul>`;
 
   if (data.noeudsFusionnes.noeuds != null)

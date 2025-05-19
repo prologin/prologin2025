@@ -214,7 +214,7 @@ export class Visualizer {
 
       graphics.interactive = true;
       graphics.on("pointermove", (event: FederatedPointerEvent) => {
-        onHoverEnter(arete, event.clientX, event.clientY);
+        onHoverEnter(arete, event.globalX, event.globalY);
       });
       graphics.on("pointerleave", () => {
         onHoverExit();

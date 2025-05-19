@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+
+    "build:app": "tsc && vite build",
+    "build:map-preview": "tsc && LIB_NAME=mapPreview vite --config vite.config.finaled.ts build",
+    "build:replay": "tsc && LIB_NAME=replay vite --config vite.config.finaled.ts build",
+    "build": "yarn build:app && yarn build:map-preview && yarn build:replay",
+
     "preview": "vite preview",
     "lint": "eslint --flag unstable_ts_config"
   },

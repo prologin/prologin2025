@@ -31,6 +31,7 @@
           doCheck = false;
         };
         prologin2025-front = final.callPackage ./gui/front {};
+        prologin2025-front-finaled = final.callPackage ./gui/front/finaled.nix {};
       };
     }
     // (futils.lib.eachSystem supportedSystems (system: let
@@ -46,7 +47,7 @@
     in {
       formatter = pkgs.alejandra;
       packages = {
-        inherit (pkgs) prologin2025 prologin2025-front;
+        inherit (pkgs) prologin2025 prologin2025-front prologin2025-front-finaled;
       };
       devShells.default = with pkgs;
         mkShell {

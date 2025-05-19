@@ -82,7 +82,7 @@ async function run(type: string) {
 
 // TODO: supprimer le menu et lancer directement le visualiseur
 async function showMenu() {
-  await initApp();
+  await initApp(document.body);
   app.canvas.style.display = "none";
 
   if (editionMenu !== null) {

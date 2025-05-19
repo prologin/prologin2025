@@ -1,13 +1,13 @@
 import { Tour } from "../data/tour";
 import { Visualizer } from "../visualizer/visualizer";
 
-const turnContainer = document.getElementById("turn-selector") as HTMLElement;
+let turnContainer: HTMLElement;
 
-const turnSelector = <HTMLInputElement>document.getElementById("turn-selector__range");
-const playButton = <HTMLButtonElement>document.getElementById("turn-selector__play-btn");
-const pauseButton = <HTMLButtonElement>document.getElementById("turn-selector__pause-btn");
-const stepButton = <HTMLButtonElement>document.getElementById("turn-selector__step-btn");
-const backButton = <HTMLButtonElement>document.getElementById("turn-selector__back-btn");
+let turnSelector: HTMLInputElement;
+let playButton: HTMLButtonElement;
+let pauseButton: HTMLButtonElement;
+let stepButton: HTMLButtonElement;
+let backButton: HTMLButtonElement;
 
 let interval: number | undefined = undefined;
 
@@ -16,6 +16,14 @@ let currentVisualizer: Visualizer;
 export let clearSliderListeners = () => {};
 
 export function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMethod: (_: number) => Tour) {
+  turnContainer = document.getElementById("turn-selector") as HTMLElement;
+
+  turnSelector = document.getElementById("turn-selector__range") as HTMLInputElement;
+  playButton = document.getElementById("turn-selector__play-btn") as HTMLButtonElement;
+  pauseButton = document.getElementById("turn-selector__pause-btn") as HTMLButtonElement;
+  stepButton = document.getElementById("turn-selector__step-btn") as HTMLButtonElement;
+  backButton = document.getElementById("turn-selector__back-btn") as HTMLButtonElement;
+
   turnSelector.setAttribute("max", nbTours.toString());
   currentVisualizer = visualizer;
 

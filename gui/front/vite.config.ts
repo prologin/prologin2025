@@ -1,5 +1,6 @@
 export default {
-    build: {
-        target: "esnext",
-    },
+  build: {
+    outDir: "dist/front",
+    target: "esnext",
+  },
 };

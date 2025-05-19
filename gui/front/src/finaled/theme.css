@@ -1,0 +1,44 @@
+@import '../style.css';
+
+html, body {
+  overflow: unset;
+}
+
+.main-menu {
+  display: none;
+}
+
+.exit-menu {
+  display: none;
+}
+
+.edition-menu {
+  display: none;
+}
+
+.colors {
+  display: none;
+}
+
+#turn-container {
+    margin: auto;
+    width: 100%;
+}
+
+#turn-selector {
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    width: 80%;
+    margin: unset;
+    margin-top: unset;
+}
+
+#map-preview {
+    position: relative;
+}
+
+#replay {
+    position: relative;
+    overflow: hidden;
+}
