@@ -330,7 +330,7 @@ function onNodeDown(event: FederatedPointerEvent) {
       target.connectedAretes = [];
     }
   } else if (target.master.mapData.nodes.length !== Visualizer.MAX_NODES) {
-    if ((target.master.mode === EditionMode.Node) &&
+    if ((target.master.mode === EditionMode.Node) && !target.master.ctrlKey &&
       !isCollide(target.master.allObjectByCollisionBox, { endPoint: target, startingPoint: target }, target)) {
       target.prevColor = COLOR_MAP[target.master.choosenColor];
       target.redraw();
