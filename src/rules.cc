@@ -98,6 +98,7 @@ void Rules::player_turn() {
     }
     else
     {
+        DEBUG("SAUT of player %d", api_->game_state().get_joueur_actuel());
         api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
     }
 }
