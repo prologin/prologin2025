@@ -41,7 +41,7 @@ void partie_init(void)
 // Fonction appelée à chaque tour.
 void jouer_tour(void)
 {
-    int captures[] = {0, 1, 2, 4, 7, 12, 6, 8, 14, 13, 17, -1, 3};
+    int captures[] = {0, 1, 2, 4, 7, 12, 6, 8, 9, 14, 13, 17, -1, 3};
     printf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
     position pos = {tour_actuel(), moi()};
     debug_position(pos, CAILLOU_BLEU);
@@ -99,6 +99,10 @@ void partie_fin(void)
     if (errors == true)
     {
         printf("ERROR: There was an error.\n");
+    }
+    else
+    {
+        printf("OK: Everything went fine.\n");
     }
     // TODO
 }
