@@ -200,6 +200,7 @@ void GameState::tour_suivant() {
     if (arete_prise == -1)
     {
         DEBUG("  saut du joueur %d", get_joueur_actuel());
+        historique_actions.push_back({get_joueur_actuel(), -1});
         sauts[get_joueur_actuel()]++;
     }
     if (JOUEUR_1 == joueur_actuel) {
