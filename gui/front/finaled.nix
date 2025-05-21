@@ -26,10 +26,16 @@ let
   map-preview = finaled-package "map-preview";
   replay = finaled-package "replay";
 
-in pkgs.symlinkJoin {
-  name = "prologin2025-finaled";
+ bundled = pkgs.symlinkJoin {
+  name = "prologin2025-finaled-bundle";
   paths = [
     map-preview
     replay
   ];
-}
+ };
+in
+
+pkgs.runCommand "prologin2025-finaled" { } ''
+  mkdir -p $out
+  tar -C ${bundled} -czvh -f $out/finaled-bundle.tar.gz .
+''

@@ -26,8 +26,15 @@ build_front:
 build_front_finaled:
   extends: .common
   stage: build
+  after_script: ""
+  artifacts: {}
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED == "true"
   script:
     - nix build .#prologin2025-front-finaled
+    - >
+      curl --fail -L -H "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file result/finaled-bundle.tar.gz
+      "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/finaled-bundle/${CI_COMMIT_SHA}/finaled-bundle.tar.gz"
 
 lint_front:
   image: node:lts
