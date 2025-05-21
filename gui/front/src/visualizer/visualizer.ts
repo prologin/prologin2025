@@ -43,6 +43,7 @@ export class Visualizer {
 
     app.stage.addChild(this.container);
     this.activeMovingAndScrolling();
+    this.center();
   }
 
   activeMovingAndScrolling() {
@@ -184,7 +185,6 @@ export class Visualizer {
 
 
   draw() {
-    this.center();
     while (this.container.children[0]) {
         this.container.removeChild(this.container.children[0]);
     }
