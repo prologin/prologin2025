@@ -19,7 +19,7 @@ let
 
       mv -v dist/finaled/${target}.js $out/www/static/js
       mv -v dist/finaled/style.css $out/www/static/css/theme.css
-      cp -Rv dist/finaled/ $out/www/static/game/
+      cp -Rv dist/finaled/. $out/www/static/game/
     '';
   });
 
