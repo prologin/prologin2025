@@ -175,7 +175,7 @@ bool GameState::est_termine() {
     if (sauts[1] > NBR_MAX_SAUT)
     {
         DEBUG("FIN: JOUEUR 1 MAX SAUTS");
-        set_scores(-1);
+        set_scores(0);
         return true;
     }
 
