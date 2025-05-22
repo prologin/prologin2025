@@ -41,8 +41,8 @@ const Arete& Carte::get_arete(unsigned int a, unsigned int b) const {
     for (const auto& arete : aretes)  // TODO opti
     {
         const std::pair<unsigned int, unsigned int> noeuds = arete.get_noeuds();
-        Noeud f = get_noeud(noeuds.first);
-        Noeud s = get_noeud(noeuds.second);
+        const Noeud& f = get_noeud(noeuds.first);
+        const Noeud& s = get_noeud(noeuds.second);
 
         if (f.get_representant_id() == noeud_a.get_representant_id() &&
             s.get_representant_id() == noeud_b.get_representant_id())
@@ -62,8 +62,8 @@ Arete& Carte::get_arete(unsigned int a, unsigned int b) {
     for (auto& arete : aretes)  // TODO opti
     {
         const std::pair<unsigned int, unsigned int> noeuds = arete.get_noeuds();
-        Noeud f = get_noeud(noeuds.first);
-        Noeud s = get_noeud(noeuds.second);
+        const Noeud& f = get_noeud(noeuds.first);
+        const Noeud& s = get_noeud(noeuds.second);
 
         if (f.get_representant_id() ==
                 noeud_a.get_representant_id() &&
@@ -291,7 +291,7 @@ bool Carte::is_in_cycle(int n, std::vector<int> cycle) {
     if (!is_cycle(cycle))
         return false;
 
-    Noeud p = get_noeud(n);
+    const Noeud& p = get_noeud(n);
     std::vector<Noeud> polygon;
 
     for (int noeud : cycle) {
@@ -312,8 +312,8 @@ bool Carte::is_bord(int id_arete) const
     if (arete.get_proprietaire() != INEXISTANT)
         return false;
     
-    Noeud n1 = get_noeud(arete.get_noeuds().first);
-    Noeud n2 = get_noeud(arete.get_noeuds().second);
+    const Noeud& n1 = get_noeud(arete.get_noeuds().first);
+    const Noeud& n2 = get_noeud(arete.get_noeuds().second);
 
     if (n1.get_representant_id() != n2.get_representant_id())
         return false;
@@ -341,8 +341,8 @@ bool Carte::is_bord(int id_arete) const
 }
 
 bool Carte::is_part_of_cluster(unsigned int arete_id) const {
-    Noeud noeud0 = get_noeud(get_arete(arete_id).get_noeuds().first);
-    Noeud noeud1 = get_noeud(get_arete(arete_id).get_noeuds().second);
+    const Noeud& noeud0 = get_noeud(get_arete(arete_id).get_noeuds().first);
+    const Noeud& noeud1 = get_noeud(get_arete(arete_id).get_noeuds().second);
     enum appartenance proprietaire = get_arete(arete_id).get_proprietaire();
     return proprietaire == INEXISTANT && noeud0.get_representant_id() == noeud1.get_representant_id();  // Actually just INEXISTANT is enough...
 }
