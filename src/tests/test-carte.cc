@@ -74,12 +74,12 @@ TEST_F(ApiTestSanteny, TestIdNoeuds) {
 
 TEST_F(ApiTestSanteny, TestIdNoeudsAretes) {
     const auto& st = api->game_state();
-    EXPECT_EQ(0, st.carte.get_arete(0).get_noeuds().first.get_id());
-    EXPECT_EQ(1, st.carte.get_arete(0).get_noeuds().second.get_id());
-    EXPECT_EQ(0, st.carte.get_arete(1).get_noeuds().first.get_id());
-    EXPECT_EQ(2, st.carte.get_arete(1).get_noeuds().second.get_id());
-    EXPECT_EQ(1, st.carte.get_arete(2).get_noeuds().first.get_id());
-    EXPECT_EQ(5, st.carte.get_arete(2).get_noeuds().second.get_id());
+    EXPECT_EQ(0, st.carte.get_noeud(st.carte.get_arete(0).get_noeuds().first).get_id());
+    EXPECT_EQ(1, st.carte.get_noeud(st.carte.get_arete(0).get_noeuds().second).get_id());
+    EXPECT_EQ(0, st.carte.get_noeud(st.carte.get_arete(1).get_noeuds().first).get_id());
+    EXPECT_EQ(2, st.carte.get_noeud(st.carte.get_arete(1).get_noeuds().second).get_id());
+    EXPECT_EQ(1, st.carte.get_noeud(st.carte.get_arete(2).get_noeuds().first).get_id());
+    EXPECT_EQ(5, st.carte.get_noeud(st.carte.get_arete(2).get_noeuds().second).get_id());
 }
 
 // YAKA : propriétaires arêtes prises

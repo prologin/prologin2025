@@ -65,7 +65,7 @@ Carte CarteParser::Parse() {
         if (id1 > id2) {
             std::swap(id1, id2);
         }
-        aretes.emplace_back(id, noeuds[id1], noeuds[id2], color);
+        aretes.emplace_back(id, id1, id2, color);
     }
 
     return {std::move(noeuds), std::move(aretes)};

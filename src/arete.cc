@@ -1,8 +1,8 @@
 #include "arete.hh"
 
 Arete::Arete(unsigned int id,
-             const Noeud& noeud0,
-             const Noeud& noeud1,
+             unsigned int noeud0,
+             unsigned int noeud1,
              unsigned char couleur)
     : id(id),
       noeud0(noeud0),
@@ -47,10 +47,6 @@ bool Arete::set_proprietaire(enum appartenance p) {
     return true;
 }
 
-const std::pair<const Noeud&, const Noeud&> Arete::get_noeuds() const {
-    return std::make_pair(std::ref(noeud0), std::ref(noeud1));
-}
-
-bool Arete::is_part_of_cluster() const {
-    return proprietaire == INEXISTANT && noeud0.get_representant_id() == noeud1.get_representant_id();  // Actually just INEXISTANT is enough...
+const std::pair<unsigned int, unsigned int> Arete::get_noeuds() const {
+    return std::make_pair(noeud0, noeud1);
 }

@@ -9,15 +9,15 @@
 
 class Arete {
     unsigned int id;
-    const Noeud& noeud0;
-    const Noeud& noeud1;
+    unsigned int noeud0;
+    unsigned int noeud1;
     unsigned char couleur;
     enum appartenance proprietaire;
 
    public:
     Arete(unsigned int id,
-          const Noeud& noeud0,
-          const Noeud& noeud1,
+          unsigned int noeud0,
+          unsigned int noeud1,
           unsigned char couleur);
     Arete(const Arete& other) = default;
 
@@ -28,6 +28,5 @@ class Arete {
     unsigned int get_id() const;
     bool set_proprietaire(enum appartenance p);
     enum appartenance get_proprietaire() const;
-    const std::pair<const Noeud&, const Noeud&> get_noeuds() const;
-    bool is_part_of_cluster() const;
+    const std::pair<unsigned int, unsigned int> get_noeuds() const;
 };

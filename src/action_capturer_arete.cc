@@ -52,9 +52,9 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     // Si y'a pas de contraction à faire, on sort
     if (cycle.empty()) {
         Noeud& repr_zero =
-            st->carte.get_noeud(arete.get_noeuds().first.get_representant_id());
+            st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().first).get_representant_id());
         Noeud& repr_one =
-            st->carte.get_noeud(arete.get_noeuds().second.get_representant_id());
+            st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().second).get_representant_id());
 
         // On met à jour les voisins des amas
         repr_zero.add_voisins_amas(&repr_one);
@@ -70,9 +70,9 @@ void ActionCapturerArete::apply_on(GameState* st) const {
         contract_cycle(cycle, st, st->carte.get_arete(id_).get_couleur());
 
     Noeud& repr_zero =
-        st->carte.get_noeud(arete.get_noeuds().first.get_representant_id());
+        st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().first).get_representant_id());
     Noeud& repr_one =
-        st->carte.get_noeud(arete.get_noeuds().second.get_representant_id());
+        st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().second).get_representant_id());
 
     // On reset les voisins de l'amas
     repr_zero.reset_voisins_amas();

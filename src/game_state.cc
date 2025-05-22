@@ -71,8 +71,8 @@ void GameState::dump_noeuds(std::ostream& os) const {
 void GameState::dump_aretes(std::ostream& os) const {
     for (const auto& arete : carte.get_aretes()) {
         os << (int)arete.get_couleur() << " ";
-        os << arete.get_noeuds().first.get_id() << " ";
-        os << arete.get_noeuds().second.get_id() << " ";
+        os << carte.get_noeud(arete.get_noeuds().first).get_id() << " ";
+        os << carte.get_noeud(arete.get_noeuds().second).get_id() << " ";
         if (arete.get_proprietaire() == PERSONNE)
             os << arete.get_proprietaire() << " ";
         else if (arete.get_proprietaire() == INEXISTANT)
@@ -134,8 +134,8 @@ void GameState::dump(std::ostream& dumposs) const {
     if (arete_prise != -1)
     {
         Arete prec = carte.get_arete(arete_prise);
-        c1 = prec.get_noeuds().first.get_couleur();
-        c2 = prec.get_noeuds().second.get_couleur();
+        c1 = carte.get_noeud(prec.get_noeuds().first).get_couleur();
+        c2 = carte.get_noeud(prec.get_noeuds().second).get_couleur();
     }
     dumposs << "Couleur_1=" << (int)c1 << "\n";
     dumposs << "Couleur_2=" << (int)c2 << "\n";
@@ -218,8 +218,8 @@ void GameState::debute_tour(int joueur) {
     historique_debugs.clear();
     if (arete_prise != -1) {
         Arete prec = carte.get_arete(arete_prise);
-        char c1 = prec.get_noeuds().first.get_couleur();
-        char c2 = prec.get_noeuds().second.get_couleur();
+        char c1 = carte.get_noeud(prec.get_noeuds().first).get_couleur();
+        char c2 = carte.get_noeud(prec.get_noeuds().second).get_couleur();
         DEBUG("  c1 = %d", c1);
         DEBUG("  c2 = %d", c1);
         couleurs_a_jouer = {c1, c2};

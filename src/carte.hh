@@ -48,4 +48,6 @@ class Carte {
     bool is_in_cycle(int n, std::vector<int> cycle);
 
     [[nodiscard]] bool is_bord(int id_arete) const;
+
+    bool is_part_of_cluster(unsigned int arete_id) const;
 };

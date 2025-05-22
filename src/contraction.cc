@@ -112,9 +112,9 @@ std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
         return cycle;
 
     cycle.push_back(
-        carte.get_arete(id_arete).get_noeuds().first.get_id());
+        carte.get_noeud(carte.get_arete(id_arete).get_noeuds().first).get_id());
     cycle.push_back(
-        carte.get_arete(id_arete).get_noeuds().second.get_id());
+        carte.get_noeud(carte.get_arete(id_arete).get_noeuds().second).get_id());
 
     while (
         carte.get_noeud(cycle[0]).get_representant_id()
@@ -129,22 +129,22 @@ std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
                 cur_arete.get_proprietaire() == INEXISTANT)
                 continue;
 
-            if (cur_arete.get_noeuds().first.get_representant_id() ==
+            if (carte.get_noeud(cur_arete.get_noeuds().first).get_representant_id() ==
                     last_noeud.get_representant_id() &&
-                cur_arete.get_noeuds().second.get_representant_id() !=
+                carte.get_noeud(cur_arete.get_noeuds().second).get_representant_id() !=
                     last_last_noeud.get_representant_id()) {
                 // first est le noeud commun et second n'est pas relié à first
                 cycle.push_back(
-                    cur_arete.get_noeuds().second.get_id());
+                    carte.get_noeud(cur_arete.get_noeuds().second).get_id());
                 break;
             }
-            if (cur_arete.get_noeuds().second.get_representant_id() ==
+            if (carte.get_noeud(cur_arete.get_noeuds().second).get_representant_id() ==
                     last_noeud.get_representant_id() &&
-                cur_arete.get_noeuds().first.get_representant_id() !=
+                carte.get_noeud(cur_arete.get_noeuds().first).get_representant_id() !=
                     last_last_noeud.get_representant_id()) {
                 // second est le noeud commun et first n'est pas relié à first
                 cycle.push_back(
-                    cur_arete.get_noeuds().first.get_id());
+                    carte.get_noeud(cur_arete.get_noeuds().first).get_id());
                 break;
             }
         }
@@ -175,9 +175,9 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
             continue;
         }
         const Noeud& other_bout =
-            arete.get_noeuds().first.get_id() == arrivee.get_id()
-                ? arete.get_noeuds().second
-                : arete.get_noeuds().first;
+            st->carte.get_noeud(arete.get_noeuds().first).get_id() == arrivee.get_id()
+                ? st->carte.get_noeud(arete.get_noeuds().second)
+                : st->carte.get_noeud(arete.get_noeuds().first);
         if (other_bout.get_representant_id() == depart.get_representant_id()) {
             arrivee_to_amas = other_bout.get_id();
         }
@@ -524,7 +524,8 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     // Rendre les arêtes (internes) contractées inexistantes
     for (Arete& arete : st->carte.get_aretes())
     {
-        const auto [noeud_a, noeud_b] = arete.get_noeuds();
+        Noeud noeud_a = st->carte.get_noeud(arete.get_noeuds().first);
+        Noeud noeud_b = st->carte.get_noeud(arete.get_noeuds().second);
         double x = ((double) noeud_a.get_coord().first + (double) noeud_b.get_coord().first) / 2.;
         double y = ((double) noeud_a.get_coord().second + (double) noeud_b.get_coord().second) / 2.;
         if (noeuds_concernes.find(noeud_a.get_id()) != noeuds_concernes.end() &&

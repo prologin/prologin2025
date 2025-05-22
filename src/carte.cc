@@ -40,17 +40,16 @@ const Arete& Carte::get_arete(unsigned int a, unsigned int b) const {
     const auto& noeud_b = get_noeud(b);
     for (const auto& arete : aretes)  // TODO opti
     {
-        const std::pair<const Noeud&, const Noeud&> noeuds = arete.get_noeuds();
+        const std::pair<unsigned int, unsigned int> noeuds = arete.get_noeuds();
+        Noeud f = get_noeud(noeuds.first);
+        Noeud s = get_noeud(noeuds.second);
 
-        if (noeuds.first.get_representant_id() ==
-                noeud_a.get_representant_id() &&
-            noeuds.second.get_representant_id() ==
-                noeud_b.get_representant_id())
+        if (f.get_representant_id() == noeud_a.get_representant_id() &&
+            s.get_representant_id() == noeud_b.get_representant_id())
             return arete;
 
-        if (noeuds.second.get_representant_id() ==
-                noeud_a.get_representant_id() &&
-            noeuds.first.get_representant_id() == noeud_b.get_representant_id())
+        if (s.get_representant_id() == noeud_a.get_representant_id() &&
+            f.get_representant_id() == noeud_b.get_representant_id())
             return arete;
     }
 
@@ -62,17 +61,19 @@ Arete& Carte::get_arete(unsigned int a, unsigned int b) {
     const auto& noeud_b = get_noeud(b);
     for (auto& arete : aretes)  // TODO opti
     {
-        const std::pair<const Noeud&, const Noeud&> noeuds = arete.get_noeuds();
+        const std::pair<unsigned int, unsigned int> noeuds = arete.get_noeuds();
+        Noeud f = get_noeud(noeuds.first);
+        Noeud s = get_noeud(noeuds.second);
 
-        if (noeuds.first.get_representant_id() ==
+        if (f.get_representant_id() ==
                 noeud_a.get_representant_id() &&
-            noeuds.second.get_representant_id() ==
+            s.get_representant_id() ==
                 noeud_b.get_representant_id())
             return arete;
 
-        if (noeuds.second.get_representant_id() ==
+        if (s.get_representant_id() ==
                 noeud_a.get_representant_id() &&
-            noeuds.first.get_representant_id() == noeud_b.get_representant_id())
+            f.get_representant_id() == noeud_b.get_representant_id())
             return arete;
     }
 
@@ -107,9 +108,9 @@ bool Carte::free_noeud(unsigned int id) const {
     unsigned int nbr = 0;
     const auto& noeud = get_noeud(id);
     for (Arete a : aretes) {
-        if ((a.get_noeuds().first.get_representant_id() ==
+        if ((get_noeud(a.get_noeuds().first).get_representant_id() ==
                  noeud.get_representant_id() ||
-             a.get_noeuds().second.get_representant_id() ==
+             get_noeud(a.get_noeuds().second).get_representant_id() ==
                  noeud.get_representant_id()) &&
             (a.get_proprietaire() == JOUEUR_1 ||
              a.get_proprietaire() == JOUEUR_2))
@@ -130,11 +131,11 @@ erreur Carte::free_arete(int id) const
     const Arete& arete = get_arete(id);
     if (arete.get_proprietaire() != PERSONNE)
         return DEJA_CAPTURE;
-    if (arete.is_part_of_cluster())
+    if (is_part_of_cluster(arete.get_id()))
         return ARETE_INVALIDE;
 
-    const Noeud& node_zero = arete.get_noeuds().first;
-    const Noeud& node_one = arete.get_noeuds().second;
+    const Noeud& node_zero = get_noeud(arete.get_noeuds().first);
+    const Noeud& node_one = get_noeud(arete.get_noeuds().second);
 
     const Noeud& repr_zero = get_noeud(node_zero.get_representant_id());
     const Noeud& repr_one = get_noeud(node_one.get_representant_id());
@@ -228,9 +229,9 @@ std::vector<unsigned int> Carte::get_aretes_around_noeud(
     std::vector<unsigned int> ars;
     const auto& noeud = get_noeud(id);
     for (Arete a : aretes) {
-        if (a.get_noeuds().first.get_representant_id() ==
+        if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                 noeud.get_representant_id() ||
-            a.get_noeuds().second.get_representant_id() ==
+            get_noeud(a.get_noeuds().second).get_representant_id() ==
                 noeud.get_representant_id()) {
             ars.push_back(a.get_id());
         }
@@ -246,16 +247,16 @@ bool Carte::is_cycle(std::vector<int> cycle) {
         const auto& noeud_suivant = get_noeud(cycle[i + 1]);
 
         for (Arete& a : aretes) {
-            if (a.get_noeuds().first.get_representant_id() ==
+            if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                     noeud.get_representant_id() &&
-                a.get_noeuds().second.get_representant_id() ==
+                get_noeud(a.get_noeuds().second).get_representant_id() ==
                     noeud_suivant.get_representant_id()) {
                 arete_exists = true;
                 break;
             }
-            if (a.get_noeuds().first.get_representant_id() ==
+            if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                     noeud_suivant.get_representant_id() &&
-                a.get_noeuds().second.get_representant_id() ==
+                get_noeud(a.get_noeuds().second).get_representant_id() ==
                     noeud.get_representant_id()) {
                 arete_exists = true;
                 break;
@@ -270,15 +271,15 @@ bool Carte::is_cycle(std::vector<int> cycle) {
     for (Arete& a : aretes) {
         const auto& noeud = get_noeud(cycle[0]);
         const auto& noeud_autre = get_noeud(cycle.back());
-        if (a.get_noeuds().first.get_representant_id() ==
+        if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                 noeud.get_representant_id() &&
-            a.get_noeuds().second.get_representant_id() ==
+            get_noeud(a.get_noeuds().second).get_representant_id() ==
                 noeud_autre.get_representant_id()) {
             return true;
         }
-        if (a.get_noeuds().first.get_representant_id() ==
+        if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                 noeud_autre.get_representant_id() &&
-            a.get_noeuds().second.get_representant_id() ==
+            get_noeud(a.get_noeuds().second).get_representant_id() ==
                 noeud.get_representant_id()) {
             return true;
         }
@@ -311,8 +312,8 @@ bool Carte::is_bord(int id_arete) const
     if (arete.get_proprietaire() != INEXISTANT)
         return false;
     
-    Noeud n1 = arete.get_noeuds().first;
-    Noeud n2 = arete.get_noeuds().second;
+    Noeud n1 = get_noeud(arete.get_noeuds().first);
+    Noeud n2 = get_noeud(arete.get_noeuds().second);
 
     if (n1.get_representant_id() != n2.get_representant_id())
         return false;
@@ -337,4 +338,11 @@ bool Carte::is_bord(int id_arete) const
         return true;
     
     return false;
+}
+
+bool Carte::is_part_of_cluster(unsigned int arete_id) const {
+    Noeud noeud0 = get_noeud(get_arete(arete_id).get_noeuds().first);
+    Noeud noeud1 = get_noeud(get_arete(arete_id).get_noeuds().second);
+    enum appartenance proprietaire = get_arete(arete_id).get_proprietaire();
+    return proprietaire == INEXISTANT && noeud0.get_representant_id() == noeud1.get_representant_id();  // Actually just INEXISTANT is enough...
 }
