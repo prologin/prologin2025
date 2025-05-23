@@ -159,6 +159,11 @@ void GameState::set_scores(int joueur_gagnant)
 {
     if (scores[joueur_gagnant] > scores[1 - joueur_gagnant])
         return;
+    if (scores[joueur_gagnant] == scores[1 - joueur_gagnant])
+    {
+        scores[joueur_gagnant]++;
+        return;
+    }
     
     int tmp = scores[joueur_gagnant];
     scores[joueur_gagnant] = scores[1 - joueur_gagnant];
