@@ -1,0 +1,186 @@
+\section{Introduction}
+Tout d'abord, nos plus grandes félicitations pour votre impressionnante
+performance tout au long des qualifications et des épreuves régionales
+de Prologin.
+Vous avez surmonté de nombreux défis, des qualifications en ligne
+aux demi-finales régionales, comprenant de nombreuses épreuves
+algorithmiques et divers autres challenges.
+Votre réussite témoigne de votre talent et de votre persévérance,
+et nous vous souhaitons désormais la bienvenue à la toute dernière
+étape de cette aventure~: la finale~!
+% todo: petite référence au thème des qualifs/ER ?
+
+\subsection{Contexte}
+En avril 2017, plus de 450 icebergs ont été signalés depuis le début de l'année
+sur les routes maritimes en Atlantique Nord.\footnote{Source : latribune.fr}
+Ces grands blocs de glaces sans arômes sont des dangers significatifs qui
+obligent les navires à faire de longs détours coûteux en temps et en carburant.
+\footnote{Source : C'est pas sorcier}
+Certains capitaines téméraires passent tout de même dans des zones denses en
+gros glaçons, menant parfois à la mort des artistes vagabonds nés en
+Angleterre et 1500 autres personnes.\footnote{Source : Titanic}
+Ces icebergs ne sont pas seulement responsables de crises économiques,
+de catastrophes, du réchauffement climatique ou de l'allongement du temps de
+livraisons de colis, ils sont aussi les coupables de la perturbation d'habitats
+d'animaux sauvages via la favorisation de la croissance du phytoplancton.
+\footnote{Source : AFP}
+
+Ainsi, les loutres
+\footnote{Animaux soucieux de l'environnement (que ça soit les gaz à effet de
+serre ou de la perturbation d'espaces naturels), de l'activité économique
+mondiale ainsi que du temps de livraison de nos colis.}
+se sont décidés à assembler les icebergs entre eux afin de créer des dangers
+mortels bien plus faciles à repérer et à éviter.
+
+Ces animaux carnivores et compétitifs ont donc choisi de faire s'affronter deux
+équipes l'une contre l'autre dans la capture et l'assemblage des icebergs.
+Pour ce faire, elles vont s'aider de grosses cordes reliant les icebergs afin
+de les fusionner.
+
+Les loutres utilisent des cailloux comme outil.
+\footnote{Cette information est inutile et hors-sujet concernant le jeu de finale.}
+
+\section{Objectif}
+Lors d'une partie, deux joueurs s'affrontent sur une carte formée par un graphe
+non orienté.
+Les deux opposants vont, tour à tour, relier des icebergs entre eux, jusqu'à
+éventuellement les fusionner.
+Chaque contraction va impacter le score des équipes.
+
+L'objectif est de posséder plus de points que l'adversaire à la fin de la partie.
+% TODO IMAGE d'exemple
+
+\section{Carte}
+
+La carte est un graphe non orienté, représenté de manière planaire.
+\footnote{C'est-à-dire que le graphe est toujours représenté de sorte qu'il
+n'y ait jamais deux arêtes qui se croisent.}
+Chaque arête et chaque nœud de la carte est coloré avec une couleur parmi les
+\texttt{NBR\_COULEUR\_MAX} couleurs existantes.
+
+La couleur de chaque nœud est représenté par un entier entre $1$ et
+\\ \texttt{NBR\_COULEUR\_MAX}.
+
+\subsection{Nœuds}
+Les nœuds sont identifiés par un identifiant \texttt{id\_noeud},
+un nombre positif unique.
+
+En plus de l'identifiant, chaque nœud possède~:
+\begin{itemize}
+    \item Des coordonnées qui permettent de le placer sur le plan,
+    \item Une couleur,
+    \item L'identifiant de son représentant,
+    \item Le gain associé à ce nœud.
+\end{itemize}
+
+%TODO IMAGE d'exemple avec les IDs des nœuds
+
+\subsection{Arêtes}
+
+Les arêtes de la carte décrivent les possibilités pour relier deux nœuds.
+Elles sont identifiées par un identifiant \texttt{id\_arete},
+un nombre positif unique.
+\footnote{Une arête peut avoir le même identifiant qu'un nœud,
+mais pas deux arêtes entre elles ou deux nœuds entre eux.}
+
+En plus de l'identifiant, chaque arête possède~:
+\begin{itemize}
+    \item Un bout 0 qui est un nœud,
+    \item Un bout 1 qui est un autre nœud,
+    \item Une couleur,
+    \item Un propriétaire, qui est soit un joueur, soit personne.
+\end{itemize}
+% Une arête faisait partie d'un iceberg est considéré comme inexistante et ne peut pas être capturé.
+
+\section{Capture}
+
+Chacun son tour, un joueur \textbf{doit} relier deux nœuds suivant une arête
+du graphe. Cette action est appelée \emph{capture} d'une arête.
+Ne pas capturer une arête pendant son tour entraîne immédiatement une pénalité.
+% TODO: href vers section pénalité
+
+La capture d'une arête est régie par plusieurs règles fondamentales
+décrite dans la Procédure Régissant les Obligations sur les Liaisons Océaniques,
+qui forment l'essentiel des règles du jeu.
+
+\paragraph{Article 1 -- Liaisons respectueuses}
+La PROLO a préalablement effectué des études sur la géographie maritime
+des icebergs présents dans le terrain de jeu, et déterminé quelles liaisons
+sont respectueuses de l'environnement.
+Ces liaisons respectueuses sont indiquées dans la carte.
+
+Il est strictement interdit d'effectuer une liaisons entre deux icebergs qui
+ne sont pas reliés dans la carte.
+En clair, la liaison effectuée doit obligatoirement être choisie parmi
+les arêtes décrites dans la carte.
+
+\paragraph{Article 2 -- Surcharge des icebergs}
+Comme placer trop de liaisons sur un iceberg risquerait de l'endommager, la
+PROLO interdit de placer plus de deux liaisons sur un même iceberg.
+En clair, il est interdit de placer une nouvelle liaison sur un iceberg
+si celui-ci est déjà relié à deux autres icebergs.
+
+\paragraph{Article 3 -- Liaisons inutiles}
+Pour éviter de polluer l'environnement, la PROLO interdit de placer une liaison
+entre deux icebergs qui sont déjà reliés, ni de placer une liaison reliant
+un iceberg à lui-même.
+Cela implique qu'il est impossible de capturer une arête qui a déjà été
+capturée, mais également qu'il est interdit de capturer deux arêtes distinctes
+qui relient deux mêmes icebergs.
+\footnote{Un iceberg est un regroupement de nœuds. La notion est décrite en
+détail plus tard dans le sujet.}
+% TODO: href vers la bonne section plutôt que footnote
+
+\paragraph{Article 4 -- Conditionnement adverse}
+La couleur de l'arête que vous devez capturer est déterminée par l'adversaire.
+\footnote{La justification de cette règle est laissée en exercice au lecteur.}
+\begin{itemize}
+\item
+    Si, à son coup précédent, l'adversaire a capturé une arête reliant deux
+    sommets de couleur $a$ et $b$, alors vous \textbf{devez} capturer une
+    arête de couleur $a$ ou de couleur $b$.
+\item
+    Si l'adversaire n'a pas joué au coup précédent, ou que vous êtes le
+    premier joueur à capturer une arête, alors vous pouvez capturer n'importe
+    quelle arête.
+\end{itemize}
+
+
+\subsection{Pénalités}
+Le fait de ne pas capturer d'arête pendant son tour entraîne une pénalité.
+Au bout de \texttt{NBR\_MAX\_SAUT} pénalités, le joueur est directement
+éliminé, et la victoire revient à son adversaire.
+
+\subsection{Piège}
+On appelle \emph{piège} le fait de choisir une arête de telle sorte que
+l'adversaire n'ait aucune capture possible au tour suivant.
+Piéger l'adversaire termine immédiatement la partie partie si vous possédez
+une majorité stricte de points.
+
+Dans le cas contraire, le joueur adverse ne peut pas jouer, et son tour
+est directement sauté.
+L'adversaire se prend alors une pénalité et vous pouvez rejouer immédiatement.
+% TODO Exemples de toutes les conditions
+
+\section{Contraction}
+Si, à la suite d'une capture, un cycle est formé dans le graphe, alors tous
+les icebergs impliqués dans le cycle sont fusionnés en un seul iceberg géant.
+Cela inclue les icebergs formant le cycle, ainsi que tous les icebergs
+à l'intérieur de celui-ci dans le plan.
+
+Pour faciliter le traitement, le graphe ne change pas lors d'une contraction.
+Les icebergs sont décrits par les \emph{représentants} de chaque nœud dans
+le graphe.
+Initialement, chaque nœud est son propre représentant.
+Lors d'une contraction, le représentant de tous les nœuds impliqués dans la
+fusion est remplacé par le plus petit représentant des nœuds.
+Ainsi, deux nœuds font partie du même iceberg si et seulement si ils possèdent
+le même représentant.
+% TODO: clarifier représentants
+
+Le score de l'iceberg résultant est défini comme étant la somme des scores
+de tous les icebergs impliqués dans la contraction.
+Le score de l'iceberg est alors additionné au score du joueur ayant effectué
+la contraction.
+
+% TODO IMAGE d'exemple avec des icebergs de plusieurs tailles et détailler les identifiants
