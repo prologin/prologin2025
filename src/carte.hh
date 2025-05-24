@@ -4,6 +4,7 @@
 #pragma once
 
 #include <vector>
+#include <map>
 
 #include "arete.hh"
 #include "noeud.hh"
@@ -11,6 +12,8 @@
 class Carte {
     std::vector<Noeud> noeuds;
     std::vector<Arete> aretes;
+
+    std::map<std::pair<unsigned int, unsigned int>, unsigned int> aretes_map;
 
    public:
     Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes);

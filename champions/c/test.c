@@ -12,14 +12,14 @@ Tour J1 J2
 1       1
 2    2
 3       4
-4    7     FUSION
-5       12
+4    7
+5       3
 6    6
 7       8
-8    9     FUSION
-9       14
-10   13
-11      17 FUSION
+8    13
+9       12
+10   16
+11      17
 12   .. 
 13      3
 */
@@ -41,7 +41,7 @@ void partie_init(void)
 // Fonction appelée à chaque tour.
 void jouer_tour(void)
 {
-    int captures[] = {0, 1, 2, 4, 7, 12, 6, 8, 9, 14, 13, 17, -1, 3};
+    int captures[] = {0, 1, 2, 4, 7, 3, 6, 8, 13, 12, 16, 17, -1, 3};
     printf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
     position pos = {tour_actuel(), moi()};
     debug_position(pos, CAILLOU_BLEU);
@@ -90,7 +90,7 @@ void partie_fin(void)
 {
     printf("FIN\n");
     printf("tour = %d\n", tour_actuel());
-    if (tour_actuel() != 13)
+    if (tour_actuel() != 11)
     {
         printf("ERROR: too many turns\n");
         errors = true;

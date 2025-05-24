@@ -481,14 +481,8 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     st->contraction.noeuds_fusion.clear();
     st->contraction.aretes_fusion.clear();
 
-
-    // Modifie les valeurs des arêtes (au bord) qui sont contractées
-    for (unsigned int i = 1; i < cycle.size(); i++) {
-        auto& arete = st->carte.get_arete(cycle[i - 1], cycle[i]);
-        arete.set_proprietaire(INEXISTANT);
-    }
-    auto& arete = st->carte.get_arete(cycle[0], cycle[cycle.size() - 1]);
-    arete.set_proprietaire(INEXISTANT);
+    // NOTE: Avant, on rendait les arêtes (bords) contractées inexistantes
+    // maintenant c'est plus bas, une fois qu'on a le polygone
 
     // Calcul du score et du gain, sans doublon en cas d'amas (au bord)
     for (const int node_id : cycle)
@@ -521,6 +515,14 @@ int contract_cycle(const std::vector<unsigned int> cycle,
         st->contraction.noeuds_fusion.push_back(noeud_p->get_id());
         noeuds_concernes.emplace(noeud_p->get_id());
     }
+
+    // Rendre les arêtes (bords) contractées inexistantes
+    for (unsigned int i = 1; i < polygon.size(); i++) {
+        auto& arete = st->carte.get_arete(polygon[i - 1]->get_id(), polygon[i]->get_id());
+        arete.set_proprietaire(INEXISTANT);
+    }
+    auto& arete = st->carte.get_arete(polygon[0]->get_id(), polygon[polygon.size() - 1]->get_id());
+    arete.set_proprietaire(INEXISTANT);
 
     // Rendre les arêtes (internes) contractées inexistantes
     for (Arete& arete : st->carte.get_aretes())

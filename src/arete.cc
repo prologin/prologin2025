@@ -5,8 +5,8 @@ Arete::Arete(unsigned int id,
              unsigned int noeud1,
              unsigned char couleur)
     : id(id),
-      noeud0(noeud0),
-      noeud1(noeud1),
+      noeud0(noeud0 < noeud1 ? noeud0 : noeud1),
+      noeud1(noeud0 < noeud1 ? noeud1 : noeud0),
       couleur(couleur),
       proprietaire(PERSONNE) {}
 

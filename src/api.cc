@@ -6,6 +6,7 @@
 #include <memory>
 #include <sstream>
 #include <utility>
+#include <set>
 
 #include "carte.hh"
 #include "contraction.hh"
@@ -125,30 +126,28 @@ std::vector<arete> Api::aretes_libres() {
 }
 
 std::vector<arete> Api::aretes_a_jouer(paire_couleurs couleurs) {
+    std::set<int> ars;
+
     std::vector<int> ars1 = game_state_->carte.free_aretes(couleurs.couleur_0);
+    std::copy(ars1.begin(), ars1.end(), std::inserter(ars, ars.end()));
+
     std::vector<int> ars2;
     if (couleurs.couleur_0 != couleurs.couleur_1)
         ars2 = game_state_->carte.free_aretes(couleurs.couleur_1);
+    
+    std::copy(ars2.begin(), ars2.end(), std::inserter(ars, ars.end()));
     DEBUG("Api::aretes_a_jouer({%d, %d})", couleurs.couleur_0, couleurs.couleur_1);
     DEBUG("  nbr aretes 1 : %d", ars1.size());
     DEBUG("  nbr aretes 2 : %d", ars2.size());
+
+    std::vector<int> ars_sorted(ars.begin(), ars.end());
+    std::sort(ars_sorted.begin(), ars_sorted.end());
     std::vector<arete> ret;
-    for (int a : ars1) {
+    for (int a : ars_sorted) {
         ret.push_back(info_arete(a));
     }
-    for (int a : ars2) {  // TODO opti
-        bool dedans = false;
-        for (arete t : ret) {
-            if (a == t.id_arete) {
-                dedans = true;
-                break;
-            }
-        }
-        if (!dedans) {
-            ret.push_back(info_arete(a));
-        }
-    }
-    return ret;
+
+    return ret;        
 }
 
 std::vector<arete> Api::aretes_du_noeud(int n) {

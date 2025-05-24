@@ -1,2 +1,11 @@
 # nix build results
 result
+
+# cmake build results
+build/
+build_release/
+build_testing/
+
+# editor bullshit
+.vscode/
+.idea/
