@@ -8,6 +8,7 @@ import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
+import { Spectator } from "./data/spectator.ts";
 import { Visualizer } from "./visualizer/visualizer.ts";
 
 import { loadResources } from "./resources";
@@ -37,7 +38,6 @@ document.oncontextmenu = () => false;
 
 let editor: Editor | undefined;
 let map: MapData | undefined;
-let dumpPlayer: DumpPlayer | undefined = undefined;
 
 const editorButton = document.getElementById("editorButton");
 const visualizerButton = document.getElementById("visualizerButton");
@@ -53,10 +53,7 @@ dumpSelectorInput?.addEventListener("change", async (e) => {
   const target = e.target! as HTMLInputElement;
   const file: File = target.files![0];
   const replay: IStrategy = new Replay(await file.text());
-  if (dumpPlayer == null)
-    dumpPlayer = new DumpPlayer(replay);
-  else
-    dumpPlayer.setStrategy(replay);
+  DumpPlayer.setStrategy(replay);
   dumpSelector.style.display = "none";
   replayMenu.style.display = "flex";
 });
@@ -75,6 +72,11 @@ async function run(type: string) {
   if (type === "editor") {
     editor = new Editor(map);
     editor.draw();
+  } else if (type === "spectator") {
+    const replay: IStrategy = new Spectator();
+    DumpPlayer.setStrategy(replay);
+    dumpSelector.style.display = "none";
+    replayMenu.style.display = "flex";
   } else {
     dumpSelector.style.display = "block";
   }
@@ -112,7 +114,7 @@ async function showMenu() {
       map = editor?.exporter();
     }
     editor?.hide();
-    dumpPlayer?.hide();
+    DumpPlayer.hide();
     dumpSelector.style.display = "none";
     if (visualizerButton != null)
       visualizerButton.style.display = "";

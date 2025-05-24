@@ -17,14 +17,14 @@ export class Replay implements IStrategy {
             this.tours.push(undefined);
     }
     
-    fetchTourMetadata(number: number): TourMetadata {
+    async fetchTourMetadata(number: number): Promise<TourMetadata> {
         if (this.tours[number] === undefined)
             this.tours[number] = new Tour(Tour.parseMetadata(this.fileContent[`Tour_${number}`]["Metadonnees"]));
 
         return this.tours[number]?.metadata;
     }
     
-    fetchTour(number: number): Tour {
+    async fetchTour(number: number): Promise<Tour> {
         // If the map is not null, nothing is null
         if (this.tours[number]?.map != null)
             return this.tours[number];
@@ -37,7 +37,7 @@ export class Replay implements IStrategy {
         return this.tours[number];
     }
     
-    getNombreTour(): number {
+    async getNombreTour(): Promise<number> {
         return this.nombreTotalTours;
     }
 }

@@ -15,7 +15,7 @@ let currentVisualizer: Visualizer;
 
 export let clearSliderListeners = () => {};
 
-export function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMethod: (_: number) => Tour) {
+export async function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMethod: (_: number) => Promise<Tour>) {
   turnContainer = document.getElementById("turn-selector") as HTMLElement;
 
   turnSelector = document.getElementById("turn-selector__range") as HTMLInputElement;
@@ -29,14 +29,14 @@ export function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMet
 
   currentVisualizer.draw();
 
-  const setTurn = (value: number) => {
-    const map = fetchTurnMethod(value - 1).map!;
+  const setTurn = async (value: number) => {
+    const map = (await fetchTurnMethod(value - 1)).map!;
     currentVisualizer.clearMap();
     currentVisualizer.loadMap(map);
     currentVisualizer.draw();
   };
 
-  const stepTurn = () => {
+  const stepTurn = async () => {
     const val = parseInt(turnSelector.value) + 1;
     turnSelector.value = val.toString();
 
@@ -46,12 +46,12 @@ export function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMet
       clearInterval(interval);
     }
 
-    setTurn(val);
+    await setTurn(val);
   };
 
-  const updateInput = (event: Event) => {
+  const updateInput = async (event: Event) => {
     const target: HTMLInputElement = event.target! as HTMLInputElement;
-    setTurn(parseInt(target.value));
+    await setTurn(parseInt(target.value));
   };
   turnSelector.addEventListener("input", updateInput);
 
@@ -73,10 +73,10 @@ export function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMet
 
   stepButton.addEventListener("click", stepTurn);
 
-  const backUpdate = () => {
+  const backUpdate = async () => {
     const val = parseInt(turnSelector.value) - 1;
     turnSelector.value = val.toString();
-    setTurn(val);
+    await setTurn(val);
   };
   backButton.addEventListener("click", backUpdate);
 

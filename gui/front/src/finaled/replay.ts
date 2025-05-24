@@ -25,8 +25,8 @@ async function main() {
   replayMenu.style.display = "flex";
 
   const replay: IStrategy = new Replay(await dump.text());
-  const dumpPlayer: DumpPlayer = new DumpPlayer(replay);
-  dumpPlayer.show();
+  await DumpPlayer.setStrategy(replay);
+  DumpPlayer.show();
 }
 
 main();

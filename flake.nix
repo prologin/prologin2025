@@ -41,6 +41,9 @@
         };
         prologin2025-front = final.callPackage ./gui/front {};
         prologin2025-front-finaled = final.callPackage ./gui/front/finaled.nix {};
+        prologin2025-spectator = final.callPackage ./gui/spectator {
+          inherit final;
+        };
         prologin2025-docs = final.callPackage ./docs {
           inherit prologin2025-yml-docs;
           inherit final;
@@ -66,7 +69,12 @@
         };
       };
       packages = {
-        inherit (pkgs) prologin2025 prologin2025-front prologin2025-front-finaled prologin2025-docs;
+        inherit (pkgs)
+          prologin2025
+          prologin2025-front
+          prologin2025-front-finaled
+          prologin2025-spectator
+          prologin2025-docs;
       };
       devShells.default = with pkgs;
         mkShell {

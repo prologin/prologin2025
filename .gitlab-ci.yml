@@ -85,3 +85,12 @@ backend:
   stage: build
   script:
     - nix build .#prologin2025
+
+spectator:
+  extends: .common
+  stage: build
+  needs:
+    - backend
+    - build_front
+  script:
+    - nix build .#prologin2025-spectator

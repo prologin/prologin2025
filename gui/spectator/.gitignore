@@ -1,0 +1,16 @@
+# Python virtualenv
+.venv
+venv
+
+# Python artifacts
+*.pyc
+__pycache__
+
+# stechec2 player generator
+_api.pyi
+api.py
+champion.so
+interface.cc
+interface.o
+Makefile
+Makefile-python
