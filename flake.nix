@@ -24,6 +24,15 @@
     {
       overlays.default = final: prev: let
         libStechec2 = stechec2.lib.stechec2 {pkgs = final;};
+        prologin2025-yml-docs = final.stdenv.mkDerivation {
+          name = "prologin2025-yml-docs";
+          src = ./.;
+          installPhase = ''
+            mkdir $out/docs/game -p
+            ${final.stechec2-generator}/bin/stechec2-generator markdowndoc $src/prologin2025.yml $out/docs/game
+            cp -r $src/docs/** $out
+          '';
+        };
       in {
         prologin2025 = libStechec2.mkStechec2Game {
           name = "prologin2025";
@@ -32,6 +41,10 @@
         };
         prologin2025-front = final.callPackage ./gui/front {};
         prologin2025-front-finaled = final.callPackage ./gui/front/finaled.nix {};
+        prologin2025-docs = final.callPackage ./docs {
+          inherit prologin2025-yml-docs;
+          inherit final;
+        };
       };
     }
     // (futils.lib.eachSystem supportedSystems (system: let
@@ -46,8 +59,14 @@
       };
     in {
       formatter = pkgs.alejandra;
+      apps = {
+        awscli = {
+          type = "app";
+          program = "${pkgs.awscli}/bin/aws";
+        };
+      };
       packages = {
-        inherit (pkgs) prologin2025 prologin2025-front prologin2025-front-finaled;
+        inherit (pkgs) prologin2025 prologin2025-front prologin2025-front-finaled prologin2025-docs;
       };
       devShells.default = with pkgs;
         mkShell {

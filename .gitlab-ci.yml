@@ -12,7 +12,6 @@
     paths:
       - $DEST_ARTIFACT
 
-
 build_front:
   extends: .common
   stage: build
@@ -21,7 +20,6 @@ build_front:
     DEST_ARTIFACT: "public"
   script:
     - nix build .#prologin2025-front
-
 
 build_front_finaled:
   extends: .common
@@ -35,6 +33,37 @@ build_front_finaled:
     - >
       curl --fail -L -H "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file result/finaled-bundle.tar.gz
       "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/finaled-bundle/${CI_COMMIT_SHA}/finaled-bundle.tar.gz"
+
+build_documentation:
+  extends: .common
+  stage: build
+  variables:
+    DEST_ARTIFACT: "portail"
+  script:
+    - nix build .#prologin2025-docs
+
+deploy_documentation:
+  image: nixpkgs/nix-flakes:nixos-24.11
+  tags:
+    - nix
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE != "merge_request_event"'
+  id_tokens:
+    VAULT_ID_TOKEN:
+      aud: https://vault.prologin.dev
+  secrets:
+    AWS_ACCESS_KEY_ID:
+      vault: extranet/finale/concours/s3/portail-deploy/access_key@infra
+      file: false
+    AWS_SECRET_ACCESS_KEY:
+      vault: extranet/finale/concours/s3/portail-deploy/secret_key@infra
+      file: false
+  variables:
+    DEST_ARTIFACT: "portail"
+  dependencies:
+    - build_documentation
+  script:
+    - nix run ".#awscli" -- --endpoint-url "$AWS_S3_ENDPOINT_URL" s3 sync $DEST_ARTIFACT "s3://$DOCS_S3_BUCKET"
 
 lint_front:
   image: node:lts
