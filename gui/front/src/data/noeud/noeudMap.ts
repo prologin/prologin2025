@@ -108,66 +108,83 @@ export class NodeMap {
 
       container.addChild(gr);
       container.addChild(iceberg);
-
-      return;
+    } else {
+      this.buildAmas(node, min, height, container, bords);
     }
+  }
 
-    let path = new GraphicsPath();
-
-    const amas = [...node.getNoeudsAmas()];
-    let currentNode = amas.splice(0, 1)[0];
-    let pos = currentNode.getPosition().subtract(min);
-
-    const x = pos.x * this.spacing + this.spacing / 2;
-    const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
-    path = path.moveTo(x, y);
-
-    this.buildNodeHover(currentNode, node, x, y, container);
-
-    while (amas.length !== 0) {
-      const previousLength = amas.length;
-
-      for (const edge of currentNode.getAretesLiees()) {
-        if (!bords.includes(edge))
-          continue;
-
-        const fin: INoeud = edge.getFin().getId() === currentNode.getId() ? edge.getDebut() : edge.getFin();
-
-        const index = amas.findIndex((elt: INoeud) => elt.getId() === fin.getId());
-        if (index !== -1) {
-          currentNode = amas.splice(index, 1)[0];
-          pos = currentNode.getPosition().subtract(min);
-
-          const x = pos.x * this.spacing + this.spacing / 2;
-          const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
-
-          this.buildNodeHover(currentNode, node, x, y, container);
-
-          path = path.lineTo(x, y);
-          break;
+  buildAmas(node: INoeud, min: Vector2, height: number, container: Container, bords: Array<IArete>) {
+    let imax: number = -1;
+    const edges: {[index: number]: Array<IArete>} = {};
+    for (var n of node.getNoeudsAmas()) {
+      edges[n.getId()] = [];
+      for (var e of n.getAretesLiees()) {
+        if (bords.includes(e)) {
+          edges[n.getId()].push(e);
         }
       }
-
-      if (amas.length === previousLength)
-        break;
+      if (imax < 0 || edges[imax].length < edges[n.getId()].length) {
+        imax = n.getId();
+      }
     }
+    const meshes = new Container();
+    let path = new GraphicsPath();
+    let currentNode = this.mapData.nodes[imax];
+    let meet: Array<number> = [];
+    while (Object.keys(edges).length !== 0) {
+      let pos = currentNode.getPosition().subtract(min);
 
-    const geometry = buildGeometryFromPath({ path });
+      const x = pos.x * this.spacing + this.spacing / 2;
+      const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
 
-    const mesh = new Mesh({
-      geometry,
-      shader: this.nodeShader,
-    });
+      path = path.moveTo(x, y);
+      this.buildNodeHover(currentNode, node, x, y, container);
 
-    mesh.interactive = true;
-    mesh.on("pointermove", (event: FederatedPointerEvent) => {
+      while (!meet.includes(currentNode.getId())) {
+        meet.push(currentNode.getId());
+        const ed = edges[currentNode.getId()].splice(0, 1)[0];
+        currentNode = ed.getFin().getId() === currentNode.getId() ? ed.getDebut() : ed.getFin();
+        pos = currentNode.getPosition().subtract(min);
+
+        const x = pos.x * this.spacing + this.spacing / 2;
+        const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
+
+        this.buildNodeHover(currentNode, node, x, y, container);
+
+        path = path.lineTo(x, y);
+        edges[currentNode.getId()].splice(edges[currentNode.getId()].indexOf(ed), 1);
+      }
+
+      imax = -1;
+      for (var edg in edges) {
+        if (edges[edg].length === 0) {
+          delete edges[edg];
+        } else {
+          if (imax < 0 || edges[imax].length < edges[edg].length) {
+            imax = parseInt(edg);
+          }
+        }
+      }
+      currentNode = this.mapData.nodes[imax];
+      meet = [];
+
+      const geometry = buildGeometryFromPath({ path });
+
+      const mesh = new Mesh({
+        geometry,
+        shader: this.nodeShader,
+      });
+
+      meshes.addChild(mesh);
+    }
+    meshes.interactive = true;
+    meshes.on("pointermove", (event: FederatedPointerEvent) => {
       onHoverEnter(node, event.globalX, event.globalY);
     });
-    mesh.on("pointerleave", () => {
+    meshes.on("pointerleave", () => {
       onHoverExit();
     });
-
-    container.addChild(mesh);
+    container.addChild(meshes);
   }
 
   /**
