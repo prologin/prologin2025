@@ -59,7 +59,9 @@ void Rules::apply_action(const rules::IAction& action) {
 }
 
 bool Rules::is_finished() {
-    return api_->game_state().est_termine();
+    // On dit que c'est terminé que si le joueur 2 vient de jouer
+    // sinon les clients se ferment et stechec va timeout joueur 2
+    return api_->game_state().get_joueur_actuel() == 0 && api_->game_state().est_termine();
 }
 
 void Rules::at_player_start(rules::ClientMessenger_sptr) {
@@ -87,7 +89,10 @@ void Rules::at_spectator_end(rules::ClientMessenger_sptr) {
 }
 
 void Rules::player_turn() {
-    if (api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.first)
+    if (api_->game_state().est_termine()) {
+        DEBUG("player_turn: game is finished, skipping turn");
+    }
+    else if (api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.first)
         || api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.second))
     {
         try {
@@ -98,7 +103,7 @@ void Rules::player_turn() {
     }
     else
     {
-        DEBUG("SAUT of player %d", api_->game_state().get_joueur_actuel());
+        DEBUG("player_turn: SAUT of player %d", api_->game_state().get_joueur_actuel());
         api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
     }
 }

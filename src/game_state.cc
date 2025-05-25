@@ -196,6 +196,7 @@ bool GameState::est_termine() {
         DEBUG("FIN: TOUR SAUTÉ");
         return true;
     }
+
     return !carte.free_arete_exists() || tour > NBR_TOUR_MAX;
 }
 
