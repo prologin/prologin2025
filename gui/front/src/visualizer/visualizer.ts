@@ -1,6 +1,8 @@
-import { Container, FederatedMouseEvent, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix } from "pixi.js";
+import { CAILLOU_MAP, COLOR_MAP } from "../resources";
+import { Container, FederatedMouseEvent, FederatedPointerEvent, FederatedWheelEvent, Graphics, Matrix, Sprite } from "pixi.js";
 import initHoverPanel, { onHoverEnter, onHoverExit } from "../dom/edge-hover-panel";
-import { COLOR_MAP } from "../resources";
+import { Arete } from "../data/arete";
+import { DebugPoint } from "../data/debugPoint";
 import { INoeud } from "../data/iNoeud";
 import { MapData } from "../data/mapData";
 import { NodeMap } from "../data/noeud/noeudMap";
@@ -65,10 +67,12 @@ export class Visualizer {
       const point = event.getLocalPosition(this.container);
 
       point.x = Math.round(
-        ((point.x - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
+        (((point.x - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) +
+           this.mapData.minX) * 100)
         / 100;
       point.y = -Math.round(
-        ((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) * 100)
+        (((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) +
+           this.mapData.minY - 1) * 100)
         / 100;
 
       coordDiv.innerText = "x : " + point.x + ", y : " + point.y;
@@ -241,6 +245,41 @@ export class Visualizer {
     this.container.addChild(outline);
 
     this.nodeTilemap.drawNodes(this.mapData.bords, this.container);
+
+    for (var deb of this.mapData.debugs) {
+      let x: number, y: number;
+      if (deb instanceof DebugPoint) {
+        x = deb.x - min.x;
+        y = this.mapData.height - (deb.y - min.y) + 0.5;
+      } else if (deb instanceof Arete) {
+        const pos = deb.getDebut().getPosition()
+          .subtract(min)
+          .add(deb.getFin().getPosition().subtract(min))
+          .divide(2);
+        x = pos.x;
+        y = this.mapData.height - pos.y + 0.65;
+      } else {
+        continue;
+      }
+
+      const cailloux = new Container();
+      const colors = deb.getDebugCouleur();
+      for (const i in colors) {
+        const nb = parseInt(i);
+        const tex = CAILLOU_MAP[colors[i]];
+        cailloux.addChild(new Sprite({
+          anchor: 0.5,
+          height: Visualizer.nodeSpriteSize * (1 - 0.2 * (nb > 0 ? nb : 0)),
+          position: {
+            x: (x + 0.5) * Visualizer.nodeSpacing,
+            y: (y) * Visualizer.nodeSpacing,
+          },
+          texture: tex,
+          width: Visualizer.nodeSpriteSize * (1 - 0.2 * (nb > 0 ? nb : 0)),
+        }));
+      }
+      this.container.addChild(cailloux);
+    }
   }
 
   hide(): void {

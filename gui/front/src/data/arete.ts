@@ -1,14 +1,16 @@
 import { IArete } from "./iArete";
+import { IDebug } from "./iDebug";
 import { INoeud } from "./iNoeud";
 import { Noeud } from "./noeud/noeud";
 
-export class Arete implements IArete
+export class Arete implements IArete, IDebug
 {
   id: number;
   debut: Noeud;
   fin: Noeud;
   couleur: number;
   proprietaire: number; // 1, 2 pour joueurs 1 et 2, 0 si aucun joueur
+  debugCouleur: Array<number> = [];
 
   constructor(id: number, debut: Noeud, fin: Noeud, couleur: number, proprietaire: number = 0) {
     this.id = id;
@@ -31,5 +33,8 @@ export class Arete implements IArete
   }
   getProprietaire(): number {
     return this.proprietaire;
+  }
+  getDebugCouleur(): Array<number> {
+    return this.debugCouleur;
   }
 }

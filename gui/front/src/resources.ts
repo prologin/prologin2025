@@ -14,6 +14,14 @@ const COLOR_MAP_SRC: Array<string> = [
   "textures/fond_10.png",
 ];
 
+export let CAILLOU_MAP: Array<Texture> = [];
+const CAILLOU_MAP_SRC: Array<string> = [
+  "textures/caillou_1.png",
+  "textures/caillou_2.png",
+  "textures/caillou_3.png",
+  "textures/caillou_4.png",
+];
+
 export async function loadResources() {
   if (COLOR_MAP.length !== 0) return;
 
@@ -35,6 +43,11 @@ export async function loadResources() {
   Assets.add({ alias: "color9", src: COLOR_MAP_SRC[8] });
   Assets.add({ alias: "color10", src: COLOR_MAP_SRC[9] });
 
+  Assets.add({ alias: "caillou1", src: CAILLOU_MAP_SRC[0] });
+  Assets.add({ alias: "caillou2", src: CAILLOU_MAP_SRC[1] });
+  Assets.add({ alias: "caillou3", src: CAILLOU_MAP_SRC[2] });
+  Assets.add({ alias: "caillou4", src: CAILLOU_MAP_SRC[3] });
+
   // Shader sources
   Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "shaders/node.vert" });
   Assets.add({ alias: "node.frag", loadParser: "loadTxt", src: "shaders/node.frag" });
@@ -52,6 +65,10 @@ export async function loadResources() {
     "color8",
     "color9",
     "color10",
+    "caillou1",
+    "caillou2",
+    "caillou3",
+    "caillou4",
     "node.vert",
     "node.frag",
   ]);
@@ -67,6 +84,13 @@ export async function loadResources() {
     Assets.get("color8"),
     Assets.get("color9"),
     Assets.get("color10"),
+  ];
+
+  CAILLOU_MAP = [
+    Assets.get("caillou1"),
+    Assets.get("caillou2"),
+    Assets.get("caillou3"),
+    Assets.get("caillou4"),
   ];
 
   const colors = document.getElementById("colors");

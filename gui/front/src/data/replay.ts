@@ -29,8 +29,9 @@ export class Replay implements IStrategy {
         if (this.tours[number]?.map != null)
             return this.tours[number];
 
-        if (this.tours[number] !== undefined)
+        if (this.tours[number] !== undefined) {
             this.tours[number].map = MapData.parseMap(this.fileContent[`Tour_${number}`]["Carte"]);
+        }
         else
             this.tours[number] = Tour.ofTOMLWithMap(this.fileContent[`Tour_${number}`]);
 

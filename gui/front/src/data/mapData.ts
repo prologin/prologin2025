@@ -1,5 +1,7 @@
 import { Arete } from "./arete.ts";
+import { DebugPoint } from "./debugPoint.ts";
 import { IArete } from "./iArete.ts";
+import { IDebug } from "./iDebug.ts";
 import { INoeud } from "./iNoeud.ts";
 import { MapTOMLData } from "./types.ts";
 import { Noeud } from "./noeud/noeud.ts";
@@ -12,6 +14,7 @@ export class MapData {
   height: number;
   minX: number; // Coordonnee noeud minimum
   minY: number;
+  debugs: Array<IDebug>;
 
   constructor(
       nodes: Array<INoeud>,
@@ -21,6 +24,7 @@ export class MapData {
       height: number,
       minX: number,
       minY: number,
+      debugs?: Array<IDebug>,
   ) {
     this.nodes = nodes;
     this.edges = edges;
@@ -29,6 +33,7 @@ export class MapData {
     this.height = height;
     this.minX = minX;
     this.minY = minY;
+    this.debugs = debugs ?? [];
   }
 
   getNode(x: number, y: number): INoeud | undefined {
@@ -93,12 +98,14 @@ export class MapData {
     }
 
     // Process edges
+    const allAretes: Array<Arete> = [];
     const areteListe: Array<Arete> = [];
     const bords: Array<Arete> = [];
     for (let id = 0; id < areteDataListe.length; id++) {
       const areteData = areteDataListe[id];
       const arete = new Arete(id, noeuds[areteData[1]], noeuds[areteData[2]], areteData[0], areteData.length > 3 ? areteData[3] : undefined);
 
+      allAretes.push(arete);
       // Si fait partie d'une fusion mais pas du bord, on retire
       if (areteData.length > 4 && areteData[3] === -1 && areteData[4] === 0)
         continue;
@@ -116,7 +123,30 @@ export class MapData {
         bords.push(arete);
     }
 
-    return new MapData(noeuds, areteListe, bords, maxX! - minX!, maxY! - minY!, minX!, minY!);
+    const debugs = [];
+    if (data["Debug"] !== undefined) {
+      const debugData = data["Debug"].split("\n").filter((lign: string) => lign !== "");
+      const debug = debugData.map((elem: string) => elem.trim().split(" ").map(x => parseInt(x, 10)));
+      for (var deb of debug) {
+        // Ici on gère les aretes parceque 2 signifie un format comme "0 1" (cf. doc)
+        if (deb.length === 2) {
+          const arete = allAretes[deb[0]] as Arete;
+          if (arete !== undefined) {
+            arete.debugCouleur.push(deb[1]);
+            debugs.push(arete);
+          }
+        } else if (deb.length === 3) {
+          const val = debugs.find(d => d instanceof DebugPoint && d.x === deb[0] && d.y === deb[1]);
+          if (val !== undefined) {
+            val.debugCouleur.push(deb[2]);
+          } else {
+            debugs.push(new DebugPoint(deb[0], deb[1], deb[2]));
+          }
+        }
+      }
+    }
+
+    return new MapData(noeuds, areteListe, bords, maxX! - minX!, maxY! - minY!, minX!, minY!, debugs);
   }
 
   toString(): string {
@@ -139,4 +169,3 @@ export class MapData {
     return s;
   }
 }
-
