@@ -38,6 +38,10 @@ Aretes="""
 Couleur ID_1 ID_2 Propriétaire Bord
 ...
 """
+Debug="""
+X Y Caillou / ID_Arete Caillou
+...
+"""
 [Tour_1.Metadonnees]
 Joueur=int
 Score_J1=int
@@ -45,10 +49,6 @@ Score_J2=int
 Arete_prise=int
 Couleur_1=int
 Couleur_2=int
-Debug="""
-X Y Caillou / ID_Arete Caillou
-...
-"""
 Historique_contraction={representant=Representant, noeuds=[ID_1, ID_2, ...]}
 [Tour_2]
 ...

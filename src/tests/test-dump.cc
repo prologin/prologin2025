@@ -42,6 +42,8 @@ Aretes = """
 2 8 10 0 0
 1 9 10 0 0
 """
+Debug="""
+"""
 [Tour_-1.Metadonnees]
 Joueur=2
 Score_J1=0
@@ -49,8 +51,6 @@ Score_J2=0
 Arete_prise=-1
 Couleur_1=-1
 Couleur_2=-1
-Debug="""
-"""
 Historique_contraction={}
 )";
     std::string actual = dump.str();

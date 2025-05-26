@@ -5,6 +5,7 @@ export type TOMLNode = {
 export type MapTOMLData = {
   Noeuds: string;
   Aretes: string;
+  Debug?: string;
 };
 
 export type TourMetadata = {
@@ -14,7 +15,6 @@ export type TourMetadata = {
   aretePrise : number;
   couleur1 : number;
   couleur2 : number;
-  debug : string;
   noeudsFusionnes : Contraction;
 }
 

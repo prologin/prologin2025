@@ -22,7 +22,6 @@ export class Tour {
       aretePrise: TOMLMetadata["Arete_prise"],
       couleur1: TOMLMetadata["Couleur_1"],
       couleur2: TOMLMetadata["Couleur_2"],
-      debug: TOMLMetadata["Debug"],
       joueur: TOMLMetadata["Joueur"],
       noeudsFusionnes: {
         noeuds: TOMLMetadata["Historique_contraction"].noeuds,

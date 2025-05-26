@@ -93,16 +93,25 @@ void GameState::dump_carte(std::ostream& dumposs) const {
     dumposs << "\"\"\"\n";
 }
 
-void GameState::dump_debug(std::ostream& dumposs) const {
+void GameState::dump_debug(std::ostream& dumposs) const
+{
     dumposs << "Debug=\"\"\"\n";
-    for (const Debug& debug : historique_debugs) {
-        if (debug.is_pos) {
+    for (const Debug& debug : historique_debugs)
+    {
+        if (debug.couleur == PAS_DE_CAILLOU)
+        {
+            continue;
+        }
+        if (debug.is_pos)
+        {
             dumposs << debug.x << " ";
             dumposs << debug.y << " ";
-        } else {
+        }
+        else
+        {
             dumposs << debug.id_arete << " ";
         }
-        dumposs << debug.couleur << "\n";
+        dumposs << debug.couleur -1 << "\n";
     }
     dumposs << "\"\"\"\n";
 }
@@ -124,6 +133,7 @@ void GameState::dump_contraction(std::ostream& dumposs) const {
 void GameState::dump(std::ostream& dumposs) const {
     dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
+    dump_debug(dumposs);
     dumposs << "[Tour_" << tour << ".Metadonnees]\n";
     dumposs << "Joueur=" << 2 - get_joueur_actuel() << "\n";
     dumposs << "Score_J1=" << scores[0] << "\n";
@@ -139,7 +149,6 @@ void GameState::dump(std::ostream& dumposs) const {
     }
     dumposs << "Couleur_1=" << (int)c1 << "\n";
     dumposs << "Couleur_2=" << (int)c2 << "\n";
-    dump_debug(dumposs);
     dump_contraction(dumposs);
     dumposs << "\n";
 }
