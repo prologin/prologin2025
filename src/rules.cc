@@ -89,8 +89,9 @@ void Rules::at_spectator_end(rules::ClientMessenger_sptr) {
 }
 
 void Rules::player_turn() {
-    if (api_->game_state().est_termine()) {
-        DEBUG("player_turn: game is finished, skipping turn");
+    INFO("player_turn: player %d", api_->game_state().get_joueur_actuel());
+    if (api_->game_state().finished) {
+        INFO("player_turn: game is finished, skipping turn");
     }
     else if (api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.first)
         || api_->game_state().carte.free_arete_exists(api_->game_state().couleurs_a_jouer.second))
@@ -103,7 +104,7 @@ void Rules::player_turn() {
     }
     else
     {
-        DEBUG("player_turn: SAUT of player %d", api_->game_state().get_joueur_actuel());
+        INFO("player_turn: Saut of player %d", api_->game_state().get_joueur_actuel());
         api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
     }
 }

@@ -171,21 +171,31 @@ void GameState::set_scores(int joueur_gagnant)
 }
 
 bool GameState::est_termine() {
+    if (finished)
+    {
+        INFO("FIN: Partie déjà terminée");
+        return true;
+    }
+
     if (sauts[0] > NBR_MAX_SAUT)
     {
-        DEBUG("FIN: JOUEUR 0 MAX SAUTS");
+        INFO("FIN: JOUEUR 0 MAX SAUTS");
         set_scores(1);
+        finished = true;
         return true;
     }
     if (sauts[1] > NBR_MAX_SAUT)
     {
-        DEBUG("FIN: JOUEUR 1 MAX SAUTS");
+        INFO("FIN: JOUEUR 1 MAX SAUTS");
         set_scores(0);
+        finished = true;
         return true;
     }
 
-    DEBUG("SCORE J1 = %d", scores[0]);
-    DEBUG("SCORE J2 = %d", scores[1]);
+    NOTICE("SCORE J1 = %d", scores[0]);
+    NOTICE("SCORE J2 = %d", scores[1]);
+    NOTICE("ARETE PRISE = %d", arete_prise);
+    NOTICE("TOUR = %d", tour);
 
     if (arete_prise == -1 && scores[1 - get_joueur_actuel()] < scores[get_joueur_actuel()])
     {
@@ -193,11 +203,17 @@ bool GameState::est_termine() {
         set_scores(1 - get_joueur_actuel());
         players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
         players_[1 - (get_joueur_actuel())]->score = scores[1 - get_joueur_actuel()];
-        DEBUG("FIN: TOUR SAUTÉ");
+        INFO("FIN: TOUR SAUTÉ");
+        finished = true;
         return true;
     }
 
-    return !carte.free_arete_exists() || tour > NBR_TOUR_MAX;
+    if (!carte.free_arete_exists() || tour > NBR_TOUR_MAX) {
+        finished = true;
+        return true;
+    } else {
+        return false;
+    }
 }
 
 // C'est fin_tour
@@ -205,7 +221,7 @@ void GameState::tour_suivant() {
     DEBUG("GameState::tour_suivant()");
     if (arete_prise == -1)
     {
-        DEBUG("  saut du joueur %d", get_joueur_actuel());
+        INFO("GameState::tour_suivant(): Saut du joueur %d", get_joueur_actuel());
         historique_actions.push_back({get_joueur_actuel(), -1});
         sauts[get_joueur_actuel()]++;
     }
