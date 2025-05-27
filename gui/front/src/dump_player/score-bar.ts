@@ -3,6 +3,8 @@ import { TourMetadata } from "../data/types";
 let scoreBar: HTMLElement;
 let scorePlayer1: HTMLElement;
 let scorePlayer2: HTMLElement;
+let scorePlayer1Bis: HTMLElement;
+let scorePlayer2Bis: HTMLElement;
 
 let scoreRecap: HTMLElement;
 let scoreRecap1: HTMLElement;
@@ -13,10 +15,13 @@ export function initScoreBar() {
   scoreBar = document.getElementById("game-score") as HTMLElement;
   scorePlayer1 = document.getElementById("score-bar__player-1") as HTMLElement;
   scorePlayer2 = document.getElementById("score-bar__player-2") as HTMLElement;
+  scorePlayer1Bis = document.getElementById("player-1__score") as HTMLElement;
+  scorePlayer2Bis = document.getElementById("player-2__score") as HTMLElement;
 
   scoreRecap = document.getElementById("score-recap") as HTMLElement;
   scoreRecap1 = document.getElementById("score-recap__j1") as HTMLElement;
   scoreRecap2 = document.getElementById("score-recap__j2") as HTMLElement;
+
 
   scoreBar.addEventListener("mouseenter", () => {
     clearTimeout(infoTimeout);
@@ -42,6 +47,8 @@ export function updateScore(data: TourMetadata) {
 
   scoreRecap1.innerText = data.scoreJ1.toString();
   scoreRecap2.innerText = data.scoreJ2.toString();
+  scorePlayer1Bis.innerText = data.scoreJ1.toString();
+  scorePlayer2Bis.innerText = data.scoreJ2.toString();
 }
 
 export function hideScoreBar() {

@@ -1,6 +1,6 @@
-import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Mesh, Shader, Sprite, Text, Texture, buildGeometryFromPath } from "pixi.js";
+import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Shader, Sprite, Text, Texture } from "pixi.js";
+import { COLOR_MAP, FLAG_MAP } from "../../resources";
 import { onHoverChildEnter, onHoverChildExit, onHoverEnter, onHoverExit } from "../../dom/hover-panel.js";
-import { COLOR_MAP } from "../../resources";
 import { IArete } from "../iArete.js";
 import { INoeud } from "../iNoeud";
 import { MapData } from "../mapData";
@@ -168,12 +168,14 @@ export class NodeMap {
       currentNode = this.mapData.nodes[imax];
       meet = [];
 
-      const geometry = buildGeometryFromPath({ path });
+      const tex = Assets.get("iceberg_multiple_center") as Texture;
 
-      const mesh = new Mesh({
-        geometry,
-        shader: this.nodeShader,
-      });
+      const mesh = new Graphics()
+        .path(path)
+        .fill({
+          matrix: Matrix.IDENTITY.scale(this.spriteSize / tex.width, this.spriteSize / tex.height),
+          texture: tex,
+        });
 
       meshes.addChild(mesh);
     }
@@ -185,6 +187,34 @@ export class NodeMap {
       onHoverExit();
     });
     container.addChild(meshes);
+    for (var n of node.getNoeudsAmas()) {
+      const texture: Texture = Assets.get("iceberg_simple");
+      const iceberg = new Sprite(texture);
+      iceberg.anchor.set(0.5);
+
+      const pos = n.getPosition().subtract(min);
+      const x = pos.x * this.spacing + this.spacing / 2;
+      const y = (height - pos.y) * this.spacing + this.spacing / 2;
+
+      iceberg.x = x;
+      iceberg.y = y;
+      iceberg.scale.set(this.spriteSize / texture.width, this.spriteSize / texture.height);
+      const flag = new Sprite({
+        anchor: 0.5,
+        position: {
+          x: x + this.spriteSize * 0.2,
+          y: y - this.spriteSize * 0.3,
+        },
+        scale: {
+          x: this.spriteSize / texture.width,
+          y: this.spriteSize / texture.height,
+        },
+        texture: FLAG_MAP[node.getCouleur()],
+      });
+
+      container.addChild(iceberg);
+      container.addChild(flag);
+    }
   }
 
   /**

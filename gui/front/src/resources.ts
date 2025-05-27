@@ -22,6 +22,20 @@ const CAILLOU_MAP_SRC: Array<string> = [
   "textures/caillou_4.png",
 ];
 
+export let FLAG_MAP: Array<Texture> = [];
+const FLAG_MAP_SRC: Array<string> = [
+  "textures/otter_flag_fond1.png",
+  "textures/otter_flag_fond2.png",
+  "textures/otter_flag_fond3.png",
+  "textures/otter_flag_fond4.png",
+  "textures/otter_flag_fond5.png",
+  "textures/otter_flag_fond6.png",
+  "textures/otter_flag_fond7.png",
+  "textures/otter_flag_fond8.png",
+  "textures/otter_flag_fond9.png",
+  "textures/otter_flag_fond10.png",
+];
+
 export async function loadResources() {
   if (COLOR_MAP.length !== 0) return;
 
@@ -48,6 +62,17 @@ export async function loadResources() {
   Assets.add({ alias: "caillou3", src: CAILLOU_MAP_SRC[2] });
   Assets.add({ alias: "caillou4", src: CAILLOU_MAP_SRC[3] });
 
+  Assets.add({ alias: "flag_color1", src: FLAG_MAP_SRC[0] });
+  Assets.add({ alias: "flag_color2", src: FLAG_MAP_SRC[1] });
+  Assets.add({ alias: "flag_color3", src: FLAG_MAP_SRC[2] });
+  Assets.add({ alias: "flag_color4", src: FLAG_MAP_SRC[3] });
+  Assets.add({ alias: "flag_color5", src: FLAG_MAP_SRC[4] });
+  Assets.add({ alias: "flag_color6", src: FLAG_MAP_SRC[5] });
+  Assets.add({ alias: "flag_color7", src: FLAG_MAP_SRC[6] });
+  Assets.add({ alias: "flag_color8", src: FLAG_MAP_SRC[7] });
+  Assets.add({ alias: "flag_color9", src: FLAG_MAP_SRC[8] });
+  Assets.add({ alias: "flag_color10", src: FLAG_MAP_SRC[9] });
+
   // Shader sources
   Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "shaders/node.vert" });
   Assets.add({ alias: "node.frag", loadParser: "loadTxt", src: "shaders/node.frag" });
@@ -69,6 +94,16 @@ export async function loadResources() {
     "caillou2",
     "caillou3",
     "caillou4",
+    "flag_color1",
+    "flag_color2",
+    "flag_color3",
+    "flag_color4",
+    "flag_color5",
+    "flag_color6",
+    "flag_color7",
+    "flag_color8",
+    "flag_color9",
+    "flag_color10",
     "node.vert",
     "node.frag",
   ]);
@@ -91,6 +126,18 @@ export async function loadResources() {
     Assets.get("caillou2"),
     Assets.get("caillou3"),
     Assets.get("caillou4"),
+  ];
+  FLAG_MAP = [
+    Assets.get("flag_color1"),
+    Assets.get("flag_color2"),
+    Assets.get("flag_color3"),
+    Assets.get("flag_color4"),
+    Assets.get("flag_color5"),
+    Assets.get("flag_color6"),
+    Assets.get("flag_color7"),
+    Assets.get("flag_color8"),
+    Assets.get("flag_color9"),
+    Assets.get("flag_color10"),
   ];
 
   const colors = document.getElementById("colors");
