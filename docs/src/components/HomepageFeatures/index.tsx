@@ -1,5 +1,6 @@
-import type {ReactNode} from 'react';
+import type { ReactNode } from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 import React from 'react';
@@ -7,40 +8,32 @@ import React from 'react';
 type FeatureItem = {
   title: string;
   Img: string;
-  description: ReactNode;
+  description: string;
+  link: string;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Livret de finale',
-    Img: require('@site/static/img/loutre_serv1.png').default,
-    description: (
-      <>
-        Tu l'as lu ? Relis le
-      </>
-    ),
-  },
-  {
-    title: 'Documentation jeu',
-    Img: require('@site/static/img/loutre_serv2.png').default,
-    description: (
-      <>
-        Documentation sur stechec2 et les outils du jeu de finale.
-      </>
-    ),
+    title: 'Informations pratiques',
+    Img: require('@site/static/img/loutre_serv3.png').default,
+    description: "Règlement, FAQ, liens utiles...",
+    link: "/docs/home/intro",
   },
   {
     title: 'Poste de travail',
-    Img: require('@site/static/img/loutre_serv3.png').default,
-    description: (
-      <>
-        Ouais euh NixOS haha
-      </>
-    ),
+    Img: require('@site/static/img/loutre_serv1.png').default,
+    description: "Tous les outils pour utiliser votre environnement",
+    link: "/docs/env/salles_machines",
+  },
+  {
+    title: 'Jeu de finale',
+    Img: require('@site/static/img/loutre_serv2.png').default,
+    description: "Documentation sur stechec2 et le jeu de finale.",
+    link: "/docs/game/intro",
   },
 ];
 
-function Feature({title, Img, description}: FeatureItem) {
+function Feature({ title, Img, description, link }: FeatureItem) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
@@ -48,7 +41,14 @@ function Feature({title, Img, description}: FeatureItem) {
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
+        <p><>{description}</></p>
+        <div className={styles.buttons}>
+          <Link
+            className="button button--secondary button--lg"
+            to={link}>
+            Documentation
+          </Link>
+        </div>
       </div>
     </div>
   );
