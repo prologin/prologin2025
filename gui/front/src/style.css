@@ -334,6 +334,11 @@ details .edit-button {
     box-sizing: border-box;
 }
 
+#random-color-menu {
+  display: flex;
+  justify-content: space-between;
+}
+
 /* Hover info panel */
 
 #node-info-hover, #edge-info-hover {

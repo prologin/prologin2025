@@ -14,7 +14,6 @@ export function initToolsTab() {
       isOpen = !isOpen;
       closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-screwdriver-wrench");
       toolsPanel.className = isOpen ? "open" : "";
-      console.log("toto");
   };
 
   closeBtn.addEventListener("click", listener);

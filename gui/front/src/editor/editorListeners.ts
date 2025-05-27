@@ -149,21 +149,27 @@ function randomColorSelectorListener(editor: Editor) {
         (document.getElementById("random-color-selector__end") as HTMLInputElement)
       ?.value);
 
+      const node = document.getElementById("random-color-selector__node") as HTMLInputElement;
+      const edge = document.getElementById("random-color-selector__edge") as HTMLInputElement;
       const range = end - begin + 1;
-      for (const node of editor.mapData.nodes) {
-        const eNode = node as EditorNoeud;
-        const rand = Math.floor(Math.random() * range) + begin;
-        const tex = COLOR_MAP[rand];
-        eNode.prevColor = tex;
-        eNode.redraw({ alpha: eNode.alpha, rollBack: true });
+      if (node.checked) {
+        for (const node of editor.mapData.nodes) {
+          const eNode = node as EditorNoeud;
+          const rand = Math.floor(Math.random() * range) + begin;
+          const tex = COLOR_MAP[rand];
+          eNode.prevColor = tex;
+          eNode.redraw({ alpha: eNode.alpha, rollBack: true });
+        }
       }
 
-      for (const edge of editor.allAretes.children) {
-        const eNode = edge as EditorArete;
-        const rand = Math.floor(Math.random() * range) + begin;
-        const tex = COLOR_MAP[rand];
-        eNode.prevColor = tex;
-        eNode.redraw({ alpha: eNode.alpha, rollBack: true });
+      if (edge.checked) {
+        for (const edge of editor.allAretes.children) {
+          const eNode = edge as EditorArete;
+          const rand = Math.floor(Math.random() * range) + begin;
+          const tex = COLOR_MAP[rand];
+          eNode.prevColor = tex;
+          eNode.redraw({ alpha: eNode.alpha, rollBack: true });
+        }
       }
     });
 }
