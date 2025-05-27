@@ -7,6 +7,25 @@ import initPanel from "../dom/hover-panel.js";
 import { loadResources } from "../resources";
 
 async function main() {
+  document.onkeydown = (ev) => {
+    if (ev.ctrlKey === true &&
+        (ev.which === 61 ||
+         ev.which === 107 ||
+         ev.which === 173 ||
+         ev.which === 109 ||
+         ev.which === 187 ||
+         ev.which === 189)) {
+      return false;
+    }
+    return true;
+  };
+
+  window.addEventListener("wheel", (event) => {
+    if (event.ctrlKey) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
   const mapContent = document.getElementById("map-contents")!.innerText;
   const previewDiv = document.getElementById("map-preview") as HTMLElement;
 
@@ -25,6 +44,7 @@ async function main() {
   const map = MapData.parseMap(tomlData["Carte"]);
 
   const visualizer = new Visualizer(map);
+  visualizer.allowScroll = (e) => e.ctrlKey;
   visualizer.draw();
 }
 
