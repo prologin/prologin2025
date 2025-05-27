@@ -440,6 +440,7 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
 int contract_cycle(const std::vector<unsigned int> cycle,
                    GameState* st,
                    unsigned char couleur) {
+    // cycle is the result of a call to get_cycle_from_arete
     int score_gagnee = 0;
     int gain_nouveau_noeud = 0;
 
