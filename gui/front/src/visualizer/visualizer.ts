@@ -21,9 +21,9 @@ export class Visualizer {
 
   scale: number = 0.8;
 
-  allowMove: (() => boolean) = () => true;
+  allowMove: ((_arg0: FederatedMouseEvent) => boolean) = () => true;
 
-  allowScroll: (() => boolean) = () => true;
+  allowScroll: ((_arg0: FederatedMouseEvent) => boolean) = () => true;
 
   static nodeSpriteSize: number = 100;
   static nodeSpacing: number = Visualizer.nodeSpriteSize * 1.4;
@@ -80,7 +80,7 @@ export class Visualizer {
 
     // eslint-disable-next-line no-unused-vars
     function onDragStart(this: Visualizer, event: FederatedPointerEvent) {
-      if (!this.allowMove()) return;
+      if (!this.allowMove(event)) return;
 
       // update pivot to preserve the old position
       const position = event.getLocalPosition(this.container);
@@ -99,7 +99,7 @@ export class Visualizer {
 
     // eslint-disable-next-line no-unused-vars
     function onScroll(this: Visualizer, event: FederatedWheelEvent) {
-      if (!this.allowScroll()) return;
+      if (!this.allowScroll(event)) return;
       // set pivot such that the zoom is centered on the mouse position
       const position = event.getLocalPosition(this.container);
       this.container.pivot.set(position.x, position.y);

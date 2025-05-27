@@ -441,8 +441,8 @@ export class Editor extends Visualizer {
 
     addListeners(this);
 
-    this.allowMove = () => {
-      return this.master.mode === EditionMode.Move ||
+    this.allowMove = (e) => {
+      return e.button === 1 || this.master.mode === EditionMode.Move ||
       (this.master.nodeOver === undefined &&
         this.master.areteOver === undefined &&
         (!this.master.shiftKey || this.master.mode !== EditionMode.Node) &&
