@@ -7,6 +7,10 @@ const config = {
     entry: "./src/finaled/replay.ts",
     fileName: () => "replay.js",
   },
+  header: {
+    entry: "./src/finaled/header.ts",
+    fileName: () => "header.js",
+  },
 }
 
 const currentConfig = config[process.env.LIB_NAME];

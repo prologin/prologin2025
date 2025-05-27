@@ -1,23 +1,165 @@
 @import '../style.css';
 
+body {
+  --background-color: #cfeeee;
+  --background-color-bis: #b4e3ea;
+  --background-color-hover: #dcd1c9;
+  --background-color-active: #806e60;
+  --text-color: #003049;
+  --text-color-bis: #585b61;
+  --text-color-third: #003049;
+}
+
+
+body.dark {
+  --background-color: #0d306f;
+  --background-color-bis: #16154a;
+  --background-color-hover: #6e5b4d;
+  --background-color-active: #806e60;
+  --text-color: white;
+  --text-color-bis: #cfeeee;
+  --text-color-third: #dcd1c9;
+}
+
 html, body {
+  background-color: var(--background-color);
+  color: var(--text-color);
   overflow: unset;
 }
 
-.main-menu {
+/* === navbar === */
+
+.navbar-default {
+  background-color: var(--background-color-bis);
+  border: transparent;
+  border-radius: 0;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--background-color-bis);
+  color: var(--text-color-third);
+}
+
+.text-muted {
+  color: var(--text-color-bis);
+}
+
+.nav-pills > li > a:focus,
+.nav-pills > li > a:hover {
+  background-color: var(--background-color-hover);
+  color: var(--text-color);
+}
+
+.nav-pills > li.active > a,
+.nav-pills > li.active > a:focus,
+.nav-pills > li.active > a:hover {
+  background-color: var(--background-color-active);
+}
+
+.breadcrumb {
+  background-color: var(--background-color-bis);
+}
+
+.breadcrumb > li > a,
+.breadcrumb > li + li:before,
+.breadcrumb > li.active {
+  color: var(--text-color-third);
+  font-weight: bold;
+}
+
+.panel {
+  border-color: var(--background-color-bis);
+}
+
+.panel-heading {
+  background-color: var(--background-color-bis);
+  border-color: var(--background-color-bis);
+}
+
+.panel-primary > .panel-title {
+  background-color: var(--background-color-bis);
+  border-color: var(--background-color-bis);
+}
+
+.panel-body {
+  background-color: var(--background-color);
+}
+
+.panel {
+  border-color: var(--background-color-active);
+}
+
+.panel-primary > .panel-heading {
+  background-color: var(--background-color-active);
+  border-color: var(--background-color-active);
+}
+
+.panel-body {
+  background-color: var(--background-color);
+}
+
+/* === main elements === */
+
+h1 {
+  color: white;
+  text-shadow: 3px 0 black, -3px 0 black, 0 3px black, 0 -3px black, 2px 2px black, -2px -2px black, 2px -2px black, -2px 2px black;
+}
+
+h1 small {
+  color: white;
+}
+
+pre {
+  background-color: var(--background-color-bis);
+  color: var(--text-color-third);
+  border: none;
+}
+
+p {
+  color: var(--text-color-third);
+}
+
+a {
+  color: var(--text-color-third);
+}
+
+.btn, .pagination > li > a, .pagination > .disabled > li > a {
+  background: var(--background-color);
+  color: var(--text-color-third);
+  border-color: var(--background-color-active);
+
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover, .pagination > li > a:hover, .pagination, .disabled > li > a:hover {
+  background-color: var(--background-color-hover);
+  color: var(--text-color-third);
+}
+
+details {
+    border: 2px solid var(--text-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+details summary {
+    background-color: var(--background-color-bis);
+    padding: 10px;
+}
+
+details pre {
+    border: none;
+    margin: 0;
+}
+
+/* === front gui === */
+
+#replay nav, #map-preview nav, .main-menu, .exit-menu, .edition-menu, .colors {
   display: none;
 }
 
-.exit-menu {
-  display: none;
-}
-
-.edition-menu {
-  display: none;
-}
-
-.colors {
-  display: none;
+#edition-info p {
+    color: white;
 }
 
 #turn-container {
@@ -35,10 +177,36 @@ html, body {
 }
 
 #map-preview {
-    position: relative;
+  position: relative;
+
+  border: 3px solid var(--text-color);
+  border-radius: 10px;
+
+  width: fit-content;
+  overflow: hidden;
+
+  color: black;
+}
+
+#replay #map-preview {
+    border: none;
 }
 
 #replay {
-    position: relative;
-    overflow: hidden;
+  position: relative;
+  color: black;
+
+  border-radius: 10px;
+  overflow: hidden;
+
+  border: 3px solid var(--text-color);
+  border-radius: 10px;
+}
+
+#fullscreen-btn {
+  position: absolute;
+  z-index: 10;
+  top: 10px;
+  left: 10px;
+  border: none;
 }

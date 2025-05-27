@@ -25,12 +25,14 @@ let
 
   map-preview = finaled-package "map-preview";
   replay = finaled-package "replay";
+  header = finaled-package "header";
 
  bundled = pkgs.symlinkJoin {
   name = "prologin2025-finaled-bundle";
   paths = [
     map-preview
     replay
+    header
   ];
  };
 in
