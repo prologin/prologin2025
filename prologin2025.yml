@@ -35,21 +35,21 @@ constant:
     cst_val: -100
     cst_comment: "Abscisse minimale d'un nœud"
   -
-    cst_name: GAINS_MAX
+    cst_name: GAIN_MAX
     cst_val: 100
-    cst_comment: "Gains maximum d'un nœud"
+    cst_comment: "Gain maximal d'un nœud"
   -
-    cst_name: GAINS_MIN
+    cst_name: GAIN_MIN
     cst_val: -100
-    cst_comment: "Gains minimum d'un nœud"
+    cst_comment: "Gain minimal d'un nœud"
   -
-    cst_name: NBR_COULEUR_MAX
+    cst_name: NBR_MAX_COULEURS
     cst_val: 10
-    cst_comment: "Nombre maximum de couleurs"
+    cst_comment: "Nombre maximal de couleurs"
   -
-    cst_name: NBR_COULEUR_MIN
+    cst_name: NBR_MIN_COULEURS
     cst_val: 1
-    cst_comment: "Nombre minimum de couleurs"
+    cst_comment: "Nombre minimal de couleurs"
   -
     cst_name: NBR_MAX_SAUT
     cst_val: 3
@@ -64,7 +64,7 @@ enum:
     enum_summary: "Erreurs possibles après avoir effectué une action"
     enum_field:
       - [ok, "L'action a été effectuée avec succès."]
-      - [deja_capture, "Cet arête a déjà été capturé."]
+      - [deja_capture, "Cet arête a déjà été capturée."]
       - [a_deja_joue, "Vous avez déjà capturé pendant ce tour."]
       - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer."]
       - [arete_invalide, "L'arête est invalide : elle ne peut pas être prise ou n'existe pas."]
@@ -81,7 +81,7 @@ enum:
     enum_name: caillou_debug
     enum_summary: "Type de caillou de debug"
     enum_field:
-      - [pas_de_caillou, "Aucun caillou, enlève le caillou présent"]
+      - [pas_de_caillou, "Aucun caillou, enlève le caillou présent"] # TODO enlever les cailloux dans l'action
       - [caillou_bleu, "Caillou bleu"]
       - [caillou_jaune, "Caillou jaune"]
       - [caillou_rouge, "Caillou rouge"]
@@ -105,7 +105,7 @@ struct:
       - [pos, position, "Position du nœud"]
       - [couleur_noeud, int, "Couleur de l'iceberg"]
       - [id_repr, int, "Identifiant du représentant"] # permet juste de vérifier si deux noeuds appartiennent au même super-noeud
-      - [gain, int, "Gain de l'icerbeg"]
+      - [gain, int, "Gain de l'iceberg"]
   -
     str_name: arete
     str_summary: "Information d'une arête"
@@ -121,8 +121,8 @@ struct:
     str_summary: "Information de la carte"
     str_tuple: no
     str_field:
-      - [noeuds, noeud array, "Liste des nœuds actifs"]
-      - [aretes, arete array, "Liste des arêtes actives"]
+      - [noeuds, noeud array, "Liste des nœuds"]
+      - [aretes, arete array, "Liste des arêtes"]
   -
     str_name: paire_couleurs
     str_summary: "Paire de couleurs"
@@ -132,11 +132,11 @@ struct:
       - [couleur_1, int, "Couleur 1"]
   -
     str_name: action_hist
-    str_summary: "Un coup"
+    str_summary: "Historique d'un tour"
     str_tuple: yes
     str_field:
-      - [joueur, int, "Joueur ayant effectué le coup."]
-      - [arete_id, int, "Identifiant de l'arête ayant été capturée."]
+      - [joueur, int, "Joueur ayant effectué le coup"]
+      - [arete_id, int, "Identifiant de l'arête ayant été capturée"]
   -
     str_name: fusion
     str_summary: "Description d'une fusion"
@@ -144,16 +144,16 @@ struct:
     str_field:
       - [tour, int, "Tour de la fusion, -1 s'il n'y a jamais eu de fusion"]
       - [joueur_fusion, int, "Joueur ayant provoqué la fusion, -1 s'il n'y a jamais eu de fusion"]
-      - [repr, int, "Reprentant de l'iceberg, -1 s'il n'y a jamais eu de fusion"]
+      - [repr, int, "Représentant de l'iceberg, -1 s'il n'y a jamais eu de fusion"]
       - [noeuds_fusion, int array, "Identifiants des nœuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
-      - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
+      - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnées, vide s'il n'y a jamais eu de fusion"]
 
 
 function:
 # Actions
   -
     fct_name: capturer_arete
-    fct_summary: "Capture d'une arête si possible, renvoie une erreur sinon"
+    fct_summary: "Capture d'une arête si possible, renvoie une erreur sinon."
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
@@ -177,13 +177,13 @@ function:
       - [id, int, "Identifiant de l'arête"]
   -
     fct_name: info_carte
-    fct_summary: "Renvoie la liste des arêtes."
+    fct_summary: "Renvoie la liste des arêtes et nœud."
     fct_ret_type: carte
     fct_arg: []
   -
-    fct_name: info_couleur_a_jouer
+    fct_name: info_couleurs_a_jouer
     fct_summary: "Renvoie les deux couleurs à jouer.
-                  Renvoie (-1, -1) si toutes les couleurs sont jouable."
+                  Renvoie (-1, -1) si toutes les couleurs sont jouables."
     fct_ret_type: paire_couleurs
     fct_arg: []
   -
@@ -195,22 +195,22 @@ function:
       - [joueur, int, "Identifiant du joueur"]
   -
     fct_name: info_fusion
-    fct_summary: "Renvoie la précédente fusion."
+    fct_summary: "Renvoie la fusion précédente."
     fct_ret_type: fusion
     fct_arg: []
 
 # Debug
   -
     fct_name: debug_position
-    fct_summary: Pose un caillou de debug sur la position indiquée
+    fct_summary: "Pose un caillou de debug sur la position indiquée."
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
-      - [pos, position, "Case où poser le caillou"]
+      - [pos, position, "Position du caillou"]
       - [caillou, caillou_debug, "Type de caillou"]
   -
     fct_name: debug_arete
-    fct_summary: "Pose un caillou de debug sur l'arête indiquée"
+    fct_summary: "Pose un caillou de debug sur l'arête indiquée."
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
@@ -221,7 +221,7 @@ function:
 # Historique
   -
     fct_name: historique
-    fct_summary: "Renvoie la liste des coups joués depuis le début de la partie"
+    fct_summary: "Renvoie la liste des coups joués depuis le début de la partie."
     fct_ret_type: action_hist array
     fct_arg: []
 
@@ -235,7 +235,7 @@ function:
     fct_name: est_un_cycle
     fct_summary: "Renvoie si une liste de nœuds forme un cycle.
                   Il faut que les nœuds soient voisins.
-                  Il n'y a pas besoin de répéter le premier nœud a la fin de la liste."
+                  Il n'y a pas besoin de répéter le premier nœud à la fin de la liste."
     fct_ret_type: bool
     fct_arg:
       - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
@@ -244,33 +244,32 @@ function:
     fct_summary: "Renvoie si un nœud est à l'intérieur ou fait partie d'un cycle."
     fct_ret_type: bool
     fct_arg:
-      - [n, int, "identifiant du nœud"]
+      - [id, int, "Identifiant du nœud"]
       - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
   -
     fct_name: dehors_cycle
-    fct_summary: "Renvoie si un nœud est à l'extérieur d'un cycle et ne fait parti du cycle."
+    fct_summary: "Renvoie si un nœud est à l'extérieur d'un cycle et ne fait partie du cycle."
     fct_ret_type: bool
     fct_arg:
-      - [n, int, "identifiant du nœud"]
+      - [id, int, "Identifiant du nœud"]
       - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
   -
     fct_name: aretes_libres
-    fct_summary: "Renvoie la liste des arêtes libres.
-                  Renvoie une liste vide si aucune arête n'est libre."
+    fct_summary: "Renvoie la liste des arêtes libres."
     fct_ret_type: arete array
     fct_arg: []
   -
     fct_name: aretes_a_jouer
-    fct_summary: "Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour toutes les couleurs)."
+    fct_summary: "Renvoie la liste des arêtes libres d'une couleur donnée (-1 pour toutes les couleurs)."
     fct_ret_type: arete array
     fct_arg:
-      - [couleurs, paire_couleurs, "couleurs cherchées"]
+      - [couleurs, paire_couleurs, "Paire de couleurs cherchées"]
   -
     fct_name: aretes_du_noeud
-    fct_summary: "Renvoie la liste des aretes autour d'un noeud"
+    fct_summary: "Renvoie la liste des arêtes autour d'un nœud."
     fct_ret_type: arete array
     fct_arg:
-      - [n, int, "identifiant du noeud"]
+      - [id, int, "Identifiant du nœud"]
 
 # Autres
   -
