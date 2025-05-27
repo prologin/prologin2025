@@ -67,8 +67,7 @@ enum:
       - [deja_capture, "Cet arête a déjà été capturé"]
       - [a_deja_joue, "Vous avez déjà capturé pendant ce tour"]
       - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer"]
-      - [arete_invalide, "L'arête n'existe pas"]
-      - [noeud_invalide, "Le noeud est invalide"]
+      - [arete_invalide, "L'arête est invalide : elle ne peut pas être prise ou n'existe pas"]
   -
     enum_name: appartenance
     enum_summary: "Appartenance d'une arrête"
@@ -103,17 +102,17 @@ struct:
     str_field:
       - [id_noeud, int, "Identifiant du nœud"]
       - [pos, position, "Position du nœud"]
-      - [couleur_noeud, int, "Couleur du super-nœud"]
+      - [couleur_noeud, int, "Couleur de l'iceberg"]
       - [id_repr, int, "Identifiant du représentant"] # permet juste de vérifier si deux noeuds appartiennent au même super-noeud
-      - [gain, int, "Gain du super-nœud"]
+      - [gain, int, "Gain de l'icerbeg"]
   -
     str_name: arete
     str_summary: "Information d'une arête"
     str_tuple: no
     str_field:
       - [id_arete, int, "Identifiant de l'arête"]
-      - [bout_0, int, "Identifiant du bout 0 de l'arête"]
-      - [bout_1, int, "Identifiant du bout 1 de l'arête"]
+      - [bout_0, int, "Identifiant du noeud du bout 0 de l'arête"]
+      - [bout_1, int, "Identifiant du noeud du bout 1 de l'arête"]
       - [couleur_arete, int, "Couleur de l'arête"]
       - [proprietaire, appartenance, "Propriétaire de l'arête"]
   -
@@ -149,18 +148,18 @@ struct:
     str_summary: "Description d'une fusion"
     str_tuple: no
     str_field:
-      - [tour, int, "Tour de la fusion"]
-      - [joueur_fusion, int, "Joueur ayant provoqué la fusion"]
-      - [repr, int, "Reprentant de l'iceberg"]
-      - [noeuds_fusion, int array, "Identifiants des noeuds ayant été fusionnés"]
-      - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnés"]
+      - [tour, int, "Tour de la fusion, -1 s'il n'y a jamais eu de fusion"]
+      - [joueur_fusion, int, "Joueur ayant provoqué la fusion, -1 s'il n'y a jamais eu de fusion"]
+      - [repr, int, "Reprentant de l'iceberg, -1 s'il n'y a jamais eu de fusion"]
+      - [noeuds_fusion, int array, "Identifiants des noeuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
+      - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
 
 
 function:
 # Actions
   -
     fct_name: capturer_arete
-    fct_summary: "Capture d'une arête"
+    fct_summary: "Capture d'une arête si possible, renvoie une erreur sinon"
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
@@ -171,7 +170,7 @@ function:
   -
     fct_name: info_noeud
     fct_summary: "Renvoie les informations concernant un nœud."
-    fct_ret_type: noeud # Si l'ID diffère c'est le représentant d'un noeud supprimé
+    fct_ret_type: noeud
     fct_arg:
       - [id, int, "Identifiant du nœud"]
   -
