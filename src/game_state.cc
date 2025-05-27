@@ -176,17 +176,17 @@ void Rules::dump_state(std::ostream& ss) {
 
 void GameState::set_scores(int joueur_gagnant)
 {
-    if (scores[joueur_gagnant] > scores[1 - joueur_gagnant])
-        return;
     if (scores[joueur_gagnant] == scores[1 - joueur_gagnant])
     {
         scores[joueur_gagnant]++;
-        return;
+    }
+    else if (scores[joueur_gagnant] < scores[1 - joueur_gagnant]){
+        std::swap(scores[joueur_gagnant], scores[1 - joueur_gagnant]);
+    } else {
+        return; // Pas de changement
     }
     
-    int tmp = scores[joueur_gagnant];
-    scores[joueur_gagnant] = scores[1 - joueur_gagnant];
-    scores[1 - joueur_gagnant] = tmp;
+    sync_score();
 }
 
 bool GameState::est_termine() {
@@ -220,8 +220,7 @@ bool GameState::est_termine() {
     {
         // set the scores to give the victory to the good player
         set_scores(1 - get_joueur_actuel());
-        players_[get_joueur_actuel()]->score = scores[get_joueur_actuel()];
-        players_[1 - (get_joueur_actuel())]->score = scores[1 - get_joueur_actuel()];
+
         INFO("FIN: TOUR SAUTÉ");
         finished = true;
         return true;
