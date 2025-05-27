@@ -1,0 +1,66 @@
+\newcommand{\ruleone}{
+\scalebox{0.4}{
+\begin{tikzpicture} [
+    iceberg/.style = {draw, fill, circle, inner sep=0pt, minimum size=5mm},
+    liaison/.style = {draw, line width=1mm},
+    border/.style = {draw, liaison, rounded corners=5mm},
+]
+    \node[iceberg] (A) at (0, 0) {};
+    \node[iceberg] (B) at (1.73, -1) {};
+    \node[iceberg] (C) at (1.73, 1) {};
+    \path[liaison] (A) -- (B) -- (C) -- (A);
+    \node[border, minimum size=3cm] at (0.95, 0) {};
+\end{tikzpicture}
+}}
+
+\newcommand{\ruletwo}{
+\scalebox{0.4}{
+\begin{tikzpicture} [
+    iceberg/.style = {draw, fill, circle, inner sep=0pt, minimum size=5mm},
+    liaison/.style = {draw, line width=1mm},
+    invalid/.style = {red, dashed},
+    border/.style = {draw, liaison, rounded corners=5mm},
+]
+    \node[iceberg] (A) at (0, -0.2) {};
+    \node[iceberg] (B) at (0, 0.866) {};
+    \node[iceberg] (C) at (-1, -0.866) {};
+    \node[iceberg] (D) at (1, -0.866) {};
+    \path[liaison] (B) -- (A) -- (C);
+    \path[liaison, invalid] (A) -- (D);
+    \node[border, minimum size=3cm] at (0, 0) {};
+\end{tikzpicture}
+}}
+
+\newcommand{\rulethree}{
+\scalebox{0.4}{
+\begin{tikzpicture} [
+    iceberg/.style = {draw, fill, circle, inner sep=0pt, minimum size=5mm},
+    liaison/.style = {draw, line width=1mm},
+    invalid/.style = {red, dashed},
+    border/.style = {draw, liaison, rounded corners=5mm},
+]
+    \node[iceberg] (A) at (-0.5, 0.5) {};
+    \node[iceberg] (B) at (0.5, -0.5) {};
+    \path[liaison, invalid] (A) to [bend left = 45] (B);
+    \path[liaison] (A) to [bend right = 45] (B);
+    \node[border, minimum size=3cm] at (0, 0) {};
+\end{tikzpicture}
+}}
+
+\newcommand{\rulefour}{
+\scalebox{0.4}{
+\begin{tikzpicture} [
+    iceberg/.style = {draw, fill, circle, inner sep=0pt, minimum size=5mm},
+    liaison/.style = {draw, line width=1mm},
+    border/.style = {draw, liaison, rounded corners=5mm},
+]
+    \node[iceberg, fill=red] (A) at (-0.7, 0.7) {};
+    \node[iceberg, fill=red] (B) at (-0.7, -0.7) {};
+    \node at (0, 0) {\Huge $\blacktriangleright$};
+    \node[iceberg] (C) at (0.7, 0.7) {};
+    \node[iceberg] (D) at (0.7, -0.7) {};
+    \path[liaison] (A) -- (B);
+    \path[liaison, red] (C) -- (D);
+    \node[border, minimum size=3cm] at (0, 0) {};
+\end{tikzpicture}
+}}

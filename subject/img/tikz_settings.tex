@@ -1,0 +1,48 @@
+\usetikzlibrary{calc}
+\usetikzlibrary{patterns}
+\usetikzlibrary{patterns.meta}
+
+\newdimen\checkerboardsize
+\checkerboardsize=2pt 
+
+\pgfdeclarepatternformonly{mycheckerboard}
+  {\pgfpoint{0pt}{0pt}}
+  {\pgfpoint{4pt}{4pt}}
+  {\pgfpoint{4pt}{4pt}}
+  {
+    \pgfpathrectangle{\pgfpoint{0pt}{0pt}}{\pgfpoint{2pt}{2pt}}
+    \pgfpathrectangle{\pgfpoint{2pt}{2pt}}{\pgfpoint{2pt}{2pt}}
+    \pgfusepath{fill}
+  }
+
+\definecolor{COLOR0}{RGB}{5,41,106}
+\definecolor{COLOR1}{RGB}{233,192,142}
+\definecolor{COLOR2}{RGB}{92,91,92}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{backgrounds}
+
+
+\tikzset{
+  patterned edge/.style={
+    %draw=none,
+    fill,
+    pattern=checkerboard, % Default pattern (override as needed)
+    pattern color=black!30,
+    to path={
+      % Vector from start to end
+      let
+        \p1 = (\tikztostart),
+        \p2 = (\tikztotarget),
+        \n1 = {veclen(\x2-\x1,\y2-\y1)},
+        \n2 = {atan2(\y2-\y1,\x2-\x1)},
+        \n3 = {2pt} % half thickness of the fake line
+      in
+      % Four corners of the rectangle
+      ($(\p1) + ({\n3*cos(\n2 + 90)}, {\n3*sin(\n2 + 90)})$) --
+      ($(\p2) + ({\n3*cos(\n2 + 90)}, {\n3*sin(\n2 + 90)})$) --
+      ($(\p2) + ({\n3*cos(\n2 - 90)}, {\n3*sin(\n2 - 90)})$) --
+      ($(\p1) + ({\n3*cos(\n2 - 90)}, {\n3*sin(\n2 - 90)})$) -- cycle
+    }
+  }
+}

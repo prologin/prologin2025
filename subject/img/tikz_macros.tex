@@ -1,0 +1,69 @@
+\tikzset{
+    noeud/.style = {draw, circle, inner sep = 0pt, minimum size = 5mm, preaction={fill, white}},
+    arete/.style = {draw, patterned edge, shorten >= 10mm, shorten <= 10mm},
+    color0/.style = {pattern=mycheckerboard, pattern color=COLOR0!20},
+    color1/.style = {pattern={Dots[distance=2pt]}, preaction={fill, COLOR1!50}, pattern color=white},
+    color2/.style = {pattern={Dots[distance=2pt]}, pattern color=COLOR2!50},
+}
+\newcommand{\santeny}{
+    \node[noeud, color0] (N0) at (1, 3) {};
+    \node[noeud, color1] (N1) at (3, 3) {};
+    \node[noeud, color0] (N2) at (0, 2) {};
+    \node[noeud, color1] (N3) at (-2, 1) {};
+    \node[noeud, color0] (N4) at (-1, 1) {};
+    \node[noeud, color2] (N5) at (1, 1) {};
+    \node[noeud, color1] (N6) at (0, 0) {};
+    \node[noeud, color2] (N7) at (-2, -1) {};
+    \node[noeud, color2] (N8) at (2, -1) {};
+    \node[noeud, color0] (N9) at (-1, -2) {};
+    \node[noeud, color1] (N10) at (1, -2) {};
+    \begin{scope}[on background layer]
+        \draw[arete, color1] (N0) to (N1);
+        \draw[arete, color0] (N2) to (N0);
+        \draw[arete, color0] (N5) to (N1);
+        \draw[arete, color2] (N8) to (N1);
+        \draw[arete, color1] (N2) to (N4);
+        \draw[arete, color1] (N2) to (N5);
+        \draw[arete, color1] (N4) to (N3);
+        \draw[arete, color0] (N4) to (N5);
+        \draw[arete, color1] (N3) to (N7);
+        \draw[arete, color1] (N4) to (N6);
+        \draw[arete, color2] (N5) to (N6);
+        \draw[arete, color2] (N5) to (N8);
+        \draw[arete, color0] (N6) to (N7);
+        \draw[arete, color1] (N6) to (N9);
+        \draw[arete, color0] (N6) to (N10);
+        \draw[arete, color1] (N7) to (N9);
+        \draw[arete, color2] (N10) to (N8);
+        \draw[arete, color1] (N10) to (N9);
+    \end{scope}
+    \node[above=3pt] (A0) at ($(N0)!0.5!(N1)$) {};
+    \node[above left=3pt] (A1) at ($(N2)!0.5!(N0)$) {};
+    \node[above left=3pt] (A2) at ($(N5)!0.5!(N1)$) {};
+    \node[below right=3pt] (A3) at ($(N8)!0.5!(N1)$) {};
+    \node[above left=3pt] (A4) at ($(N2)!0.5!(N4)$) {};
+    \node[above right=3pt] (A5) at ($(N2)!0.5!(N5)$) {};
+    \node[above=3pt] (A6) at ($(N4)!0.5!(N3)$) {};
+    \node[above=3pt] (A7) at ($(N4)!0.5!(N5)$) {};
+    \node[left=3pt] (A8) at ($(N3)!0.5!(N7)$) {};
+    \node[below left=3pt] (A9) at ($(N4)!0.5!(N6)$) {};
+    \node[below right=3pt] (A10) at ($(N5)!0.5!(N6)$) {};
+    \node[above right=3pt] (A11) at ($(N5)!0.5!(N8)$) {};
+    \node[above left=3pt] (A12) at ($(N6)!0.5!(N7)$) {};
+    \node[below right=3pt] (A13) at ($(N6)!0.5!(N9)$) {};
+    \node[above right=3pt] (A14) at ($(N6)!0.5!(N10)$) {};
+    \node[below left=3pt] (A15) at ($(N7)!0.5!(N9)$) {};
+    \node[below right=3pt] (A16) at ($(N10)!0.5!(N8)$) {};
+    \node[below=3pt] (A17) at ($(N10)!0.5!(N9)$) {};
+}
+\newcommand{\shownodeid}{
+    \foreach \i in {0, ..., 10} {
+        \node at (N\i) {\i};
+    }
+}
+
+\newcommand{\showedgeid}{
+    \foreach \i in {0, ..., 17} {
+        \node at (A\i) {\i};
+    }
+}

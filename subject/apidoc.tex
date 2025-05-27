@@ -50,30 +50,30 @@
 \vspace{0.2cm} \\
 
 \noindent \begin{tabular}{lp{11cm}}
-\textbf{Constante:} & GAINS\_MAX \\
+\textbf{Constante:} & GAIN\_MAX \\
 \textbf{Valeur:} & 100 \\
-\textbf{Description:} & Gains maximum d'un nœud \\
+\textbf{Description:} & Gain maximal d'un nœud \\
 \end{tabular}
 \vspace{0.2cm} \\
 
 \noindent \begin{tabular}{lp{11cm}}
-\textbf{Constante:} & GAINS\_MIN \\
+\textbf{Constante:} & GAIN\_MIN \\
 \textbf{Valeur:} & -100 \\
-\textbf{Description:} & Gains minimum d'un nœud \\
+\textbf{Description:} & Gain minimal d'un nœud \\
 \end{tabular}
 \vspace{0.2cm} \\
 
 \noindent \begin{tabular}{lp{11cm}}
-\textbf{Constante:} & NBR\_COULEUR\_MAX \\
+\textbf{Constante:} & NBR\_MAX\_COULEURS \\
 \textbf{Valeur:} & 10 \\
-\textbf{Description:} & Nombre maximum de couleurs \\
+\textbf{Description:} & Nombre maximal de couleurs \\
 \end{tabular}
 \vspace{0.2cm} \\
 
 \noindent \begin{tabular}{lp{11cm}}
-\textbf{Constante:} & NBR\_COULEUR\_MIN \\
+\textbf{Constante:} & NBR\_MIN\_COULEURS \\
 \textbf{Valeur:} & 1 \\
-\textbf{Description:} & Nombre minimum de couleurs \\
+\textbf{Description:} & Nombre minimal de couleurs \\
 \end{tabular}
 \vspace{0.2cm} \\
 
@@ -92,12 +92,12 @@ Description~: & Erreurs possibles après avoir effectué une action \\
 Valeurs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{OK}~: & L'action a été effectuée avec succès \\
-    \textsl{DEJA\_CAPTURE}~: & Cet arête a déjà été capturé \\
-    \textsl{A\_DEJA\_JOUE}~: & Vous avez déjà capturé pendant ce tour \\
-    \textsl{COULEUR\_INVALIDE}~: & La couleur de l'arête ne correspond pas à une des couleurs à jouer \\
-    \textsl{ARETE\_INVALIDE}~: & L'arête n'existe pas \\
-    \textsl{NOEUD\_INVALIDE}~: & Le noeud est invalide \\
+    \textsl{OK}~: & L'action a été effectuée avec succès. \\
+    \textsl{DEJA\_CAPTURE}~: & Cet arête a déjà été capturée. \\
+    \textsl{A\_DEJA\_JOUE}~: & Vous avez déjà capturé pendant ce tour. \\
+    \textsl{COULEUR\_INVALIDE}~: & La couleur de l'arête ne correspond pas à une des couleurs à jouer. \\
+    \textsl{ARETE\_INVALIDE}~: & L'arête est invalide : elle ne peut pas être prise ou n'existe pas. \\
+    \textsl{POSITION\_INVALIDE}~: & La position est à l'extérieur de la carte. \\
 \end{tabular} \\
 \end{tabular}
 
@@ -166,11 +166,11 @@ Description~: & Information d'un nœud \\
 Champs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{id\_noeud}~: & Identifiant du nœud \\
+    \textsl{id\_noeud}~: & Identifiant du nœud, -1 si le nœud n'existe pas \\
     \textsl{pos}~: & Position du nœud \\
-    \textsl{couleur\_noeud}~: & Couleur du super-nœud \\
+    \textsl{couleur\_noeud}~: & Couleur de l'iceberg \\
     \textsl{id\_repr}~: & Identifiant du représentant \\
-    \textsl{gain}~: & Gain du super-nœud \\
+    \textsl{gain}~: & Gain de l'iceberg \\
 \end{tabular} \\
 \end{tabular}
 
@@ -190,9 +190,9 @@ Description~: & Information d'une arête \\
 Champs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{id\_arete}~: & Identifiant de l'arête \\
-    \textsl{bout\_0}~: & Identifiant du bout 0 de l'arête \\
-    \textsl{bout\_1}~: & Identifiant du bout 1 de l'arête \\
+    \textsl{id\_arete}~: & Identifiant de l'arête, -1 si l'arête n'existe pas \\
+    \textsl{bout\_0}~: & Identifiant du nœud du bout 0 de l'arête \\
+    \textsl{bout\_1}~: & Identifiant du nœud du bout 1 de l'arête \\
     \textsl{couleur\_arete}~: & Couleur de l'arête \\
     \textsl{proprietaire}~: & Propriétaire de l'arête \\
 \end{tabular} \\
@@ -211,8 +211,8 @@ Description~: & Information de la carte \\
 Champs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{noeuds}~: & Liste des nœuds actifs \\
-    \textsl{aretes}~: & Liste des arêtes actives \\
+    \textsl{noeuds}~: & Liste des nœuds \\
+    \textsl{aretes}~: & Liste des arêtes \\
 \end{tabular} \\
 \end{tabular}
 
@@ -234,24 +234,6 @@ Champs~: &
 \end{tabular} \\
 \end{tabular}
 
-\functitle{tour\_adverse}
-\begin{lst-c++}
-struct tour\_adverse {
-    arete array aretes_capturees;
-    int array noeuds_fusionnes;
-};
-\end{lst-c++}
-\noindent
-\begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Informations quant au tour du joueur adverse \\
-Champs~: &
-\small
-\begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{aretes\_capturees}~: & Liste des arêtes capturées par l'adversaire \\
-    \textsl{noeuds\_fusionnes}~: & Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse \\
-\end{tabular} \\
-\end{tabular}
-
 \functitle{action\_hist}
 \begin{lst-c++}
 struct action\_hist {
@@ -261,7 +243,7 @@ struct action\_hist {
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Un coup \\
+Description~: & Historique d'un tour \\
 Champs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
@@ -286,11 +268,11 @@ Description~: & Description d'une fusion \\
 Champs~: &
 \small
 \begin{tabular}[t]{@{\extracolsep{0pt}}lp{7cm}}
-    \textsl{tour}~: & Tour de la fusion \\
-    \textsl{joueur\_fusion}~: & Joueur ayant provoqué la fusion \\
-    \textsl{repr}~: & Reprentant de l'iceberg \\
-    \textsl{noeuds\_fusion}~: & Identifiants des noeuds ayant été fusionnés \\
-    \textsl{aretes\_fusion}~: & Identifiants des arêtes ayant été fusionnés \\
+    \textsl{tour}~: & Tour de la fusion, -1 s'il n'y a jamais eu de fusion \\
+    \textsl{joueur\_fusion}~: & Joueur ayant provoqué la fusion, -1 s'il n'y a jamais eu de fusion \\
+    \textsl{repr}~: & Représentant de l'iceberg, -1 s'il n'y a jamais eu de fusion \\
+    \textsl{noeuds\_fusion}~: & Identifiants des nœuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion \\
+    \textsl{aretes\_fusion}~: & Identifiants des arêtes ayant été fusionnées, vide s'il n'y a jamais eu de fusion \\
 \end{tabular} \\
 \end{tabular}
 
@@ -303,7 +285,7 @@ erreur capturer_arete(int id)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Capture d'une arête \\
+Description~: & Capture d'une arête si possible, renvoie une erreur sinon. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
     \textsl{id}~: & Identifiant de l'arête à capturer \\
@@ -348,18 +330,18 @@ carte info_carte()
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie la liste des arêtes. \\
+Description~: & Renvoie la liste des arêtes et nœud. \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\functitle{info\_couleur\_a\_jouer}
+\functitle{info\_couleurs\_a\_jouer}
 \begin{lst-c++}
-paire_couleurs info_couleur_a_jouer()
+paire_couleurs info_couleurs_a_jouer()
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie les deux couleurs à jouer. \\
+Description~: & Renvoie les deux couleurs à jouer. Renvoie (-1, -1) si toutes les couleurs sont jouables. \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
 
@@ -385,7 +367,7 @@ fusion info_fusion()
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie la précédente fusion \\
+Description~: & Renvoie la fusion précédente. \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
 
@@ -396,10 +378,10 @@ erreur debug_position(position pos, caillou_debug caillou)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Pose un caillou de debug sur la position indiquée \\
+Description~: & Pose un caillou de debug sur la position indiquée. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{pos}~: & Case où poser le caillou \\
+    \textsl{pos}~: & Position du caillou \\
     \textsl{caillou}~: & Type de caillou \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
@@ -412,7 +394,7 @@ erreur debug_arete(int id, caillou_debug caillou)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Pose un caillou de debug sur l'arête indiquée \\
+Description~: & Pose un caillou de debug sur l'arête indiquée. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
     \textsl{id}~: & Identifiant de l'arête \\
@@ -428,7 +410,7 @@ action_hist array historique()
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie la liste des coups joués depuis le début de la partie \\
+Description~: & Renvoie la liste des coups joués depuis le début de la partie. \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
 
@@ -439,7 +421,7 @@ int constante_k()
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie un nombre pseudo aléatoire. \\
+Description~: & Renvoie un nombre pseudo aléatoire entre 0 et 42 inclus de manière déterministe. \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
 
@@ -450,10 +432,10 @@ bool est_un_cycle(int array cycle)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds soient voisins. \\
+Description~: & Renvoie si une liste de nœuds forme un cycle. Il faut que les nœuds soient voisins. Il n'y a pas besoin de répéter le premier nœud à la fin de la liste. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{cycle}~: & Liste des identifiants des noeuds du cycle \\
+    \textsl{cycle}~: & Liste des identifiants des nœuds du cycle \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
@@ -461,15 +443,15 @@ Paramètres~: &
 \begin{minipage}{\linewidth}
 \functitle{dans\_cycle}
 \begin{lst-c++}
-bool dans_cycle(int n, int array cycle)
+bool dans_cycle(int id, int array cycle)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle. \\
+Description~: & Renvoie si un nœud est à l'intérieur ou fait partie d'un cycle. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{n}~: & identifiant du noeud \\
-    \textsl{cycle}~: & Liste des identifiants des noeuds du cycle \\
+    \textsl{id}~: & Identifiant du nœud \\
+    \textsl{cycle}~: & Liste des identifiants des nœuds du cycle \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
@@ -477,15 +459,15 @@ Paramètres~: &
 \begin{minipage}{\linewidth}
 \functitle{dehors\_cycle}
 \begin{lst-c++}
-bool dehors_cycle(int n, int array cycle)
+bool dehors_cycle(int id, int array cycle)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie si un noeud est à l'extérieur d'un cycle. \\
+Description~: & Renvoie si un nœud est à l'extérieur d'un cycle et ne fait partie du cycle. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{n}~: & identifiant du noeud \\
-    \textsl{cycle}~: & Liste des identifiants des noeuds du cycle \\
+    \textsl{id}~: & Identifiant du nœud \\
+    \textsl{cycle}~: & Liste des identifiants des nœuds du cycle \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
@@ -508,10 +490,10 @@ arete array aretes_a_jouer(paire_couleurs couleurs)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie la liste des arêtes libres et d'une couleur donnée (-1 pour toutes les couleurs). \\
+Description~: & Renvoie la liste des arêtes libres d'une couleur donnée (-1 pour toutes les couleurs). \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{couleurs}~: & couleurs cherchées \\
+    \textsl{couleurs}~: & Paire de couleurs cherchées \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
@@ -519,14 +501,14 @@ Paramètres~: &
 \begin{minipage}{\linewidth}
 \functitle{aretes\_du\_noeud}
 \begin{lst-c++}
-arete array aretes_du_noeud(int n)
+arete array aretes_du_noeud(int id)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Renvoie la liste des aretes autour d'un noeud \\
+Description~: & Renvoie la liste des arêtes autour d'un nœud. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{n}~: & identifiant du noeud \\
+    \textsl{id}~: & Identifiant du nœud \\
   \end{tabular} \\
 \end{tabular} \\[0.3cm]
 \end{minipage}
@@ -699,21 +681,6 @@ void afficher_paire_couleurs(paire_couleurs v)
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
 Description~: & Affiche le contenu d'une valeur de type paire\_couleurs \\
-Paramètres~: &
-\begin{tabular}[t]{@{\extracolsep{0pt}}ll}
-    \textsl{v}~: & The value to display \\
-  \end{tabular} \\
-\end{tabular} \\[0.3cm]
-\end{minipage}
-
-\begin{minipage}{\linewidth}
-\functitle{afficher\_tour\_adverse}
-\begin{lst-c++}
-void afficher_tour_adverse(tour_adverse v)
-\end{lst-c++}
-\noindent
-\begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Affiche le contenu d'une valeur de type tour\_adverse \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
     \textsl{v}~: & The value to display \\

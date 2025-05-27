@@ -14,6 +14,21 @@
 \usepackage[french]{babel}
 \usepackage[autolanguage]{numprint} % for the \nombre command
 
+\usepackage{enumitem}
+\setlistdepth{9}
+
+\setlist[itemize,1]{label=---}
+\setlist[itemize,2]{label=---}
+\setlist[itemize,3]{label=---}
+\setlist[itemize,4]{label=---}
+\setlist[itemize,5]{label=---}
+\setlist[itemize,6]{label=---}
+\setlist[itemize,7]{label=---}
+\setlist[itemize,8]{label=---}
+\setlist[itemize,9]{label=---}
+
+\renewlist{itemize}{itemize}{9}
+
 %Hyphenation rules
 %--------------------------------------
 \usepackage{hyphenat}
@@ -56,7 +71,7 @@
 \def\pyear{2025}
 
 \def\ptitle{\textsc{Lune et loutres}} %% Subject's main title
-\def\psubtitle{Assemblage macro de molécules d'eau par des mustélidés en pleine étendu d'eau salé} %% Subject's sub title
+\def\psubtitle{Assemblage macro de molécules d'eau par des mustélidés en pleine étendue d'eau salée} %% Subject's sub title
 
 \def\plogo{img/logo2025.pdf} %% Logo FIXME
 \def\psubjectpicture{img/logo_finale_2025.png} %% Picture to be displayed FIXME
@@ -144,6 +159,10 @@ $\bullet$ \underline{\textbf{#1}}
 \newcommand{\Ma}{\includegraphics[height=0.95cm]{img/sprite/vide_maitre.png}}
 \newcommand{\Ni}{\includegraphics[height=0.95cm, decodearray={0.2 1 0.5 1 0.2 1}]{img/sprite/vide_niche.png}}
 
+\input{img/icons}
+\input{img/tikz_settings}
+\input{img/tikz_macros}
+
 \begin{document}
 \pagestyle{empty}
 \sloppy
@@ -182,7 +201,6 @@ $\bullet$ \underline{\textbf{#1}}
 
 % Sommaire ===========================================================
 \cleardoublepage
-\tableofcontents
 \tableofcontents
 
 \normalsize
