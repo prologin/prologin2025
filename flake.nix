@@ -33,6 +33,46 @@
             cp -r $src/docs/** $out
           '';
         };
+        launch-front-script =
+          final.writers.writePython3Bin "prologin2025-front"
+          {
+            flakeIgnore = ["E"];
+          } ''
+            import webbrowser
+            import sys
+            from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+
+            class DualStackServer(ThreadingHTTPServer):
+              def finish_request(self, request, client_address):
+                self.RequestHandlerClass(request, client_address, self, directory='${final.prologin2025-front}')
+
+            server = DualStackServer(("localhost", 0), SimpleHTTPRequestHandler)
+            with server as httpd:
+              host, port = httpd.socket.getsockname()[:2]
+              url = f"http://{host}:{port}/"
+              print(f"Serving frontend on {url}")
+              webbrowser.open(url)
+              try:
+                httpd.serve_forever()
+              except KeyboardInterrupt:
+                sys.exit(0)
+          '';
+        prologin2025-front-desktop = final.makeDesktopItem {
+          name = "prologin2025-front";
+          type = "Application";
+          desktopName = "Prologin 2025";
+          genericName = "Prologin frontend";
+          comment = "Start the Prologin 2025 frontend and open a web browser";
+          exec = "${launch-front-script}/bin/prologin2025-front";
+          icon = ./gui/app-icon.png;
+          terminal = true;
+          categories = ["Development" "GUIDesigner" "Building"];
+        };
+        prologin2025-launch-front = final.runCommand "prologin2025-launch-front" {} ''
+          mkdir -p $out/
+          cp -r ${launch-front-script}/* $out/
+          cp -r ${prologin2025-front-desktop}/* $out/
+        '';
       in {
         prologin2025 = libStechec2.mkStechec2Game {
           name = "prologin2025";
@@ -41,6 +81,7 @@
         };
         prologin2025-front = final.callPackage ./gui/front {};
         prologin2025-front-finaled = final.callPackage ./gui/front/finaled.nix {};
+        prologin2025-launch-front = prologin2025-launch-front;
         prologin2025-spectator = final.callPackage ./gui/spectator {
           inherit final;
         };
@@ -69,12 +110,15 @@
         };
       };
       packages = {
-        inherit (pkgs)
+        inherit
+          (pkgs)
           prologin2025
           prologin2025-front
           prologin2025-front-finaled
+          prologin2025-launch-front
           prologin2025-spectator
-          prologin2025-docs;
+          prologin2025-docs
+          ;
       };
       devShells.default = with pkgs;
         mkShell {
