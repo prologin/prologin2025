@@ -153,7 +153,7 @@ function:
 # Actions
   -
     fct_name: capturer_arete
-    fct_summary: "Capture d'une arête si possible, renvoie une erreur sinon."
+    fct_summary: "Capture d'une arête si possible, renvoie une erreur correspondant à l'état de la capture."
     fct_ret_type: erreur
     fct_action: yes
     fct_arg:
