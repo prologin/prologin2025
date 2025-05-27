@@ -39,8 +39,8 @@ extern "C" carte api_info_carte() {
     return api->info_carte();
 }
 
-extern "C" paire_couleurs api_info_couleur_a_jouer() {
-    return api->info_couleur_a_jouer();
+extern "C" paire_couleurs api_info_couleurs_a_jouer() {
+    return api->info_couleurs_a_jouer();
 }
 
 extern "C" int api_score(int joueur) {
@@ -143,10 +143,6 @@ extern "C" void api_afficher_paire_couleurs(paire_couleurs v) {
     api->afficher_paire_couleurs(v);
 }
 
-extern "C" void api_afficher_tour_adverse(tour_adverse v) {
-    api->afficher_tour_adverse(v);
-}
-
 extern "C" void api_afficher_action_hist(action_hist v) {
     api->afficher_action_hist(v);
 }
@@ -172,8 +168,8 @@ std::ostream& operator<<(std::ostream& os, erreur v) {
         case ARETE_INVALIDE:
             os << "ARETE_INVALIDE";
             break;
-        case NOEUD_INVALIDE:
-            os << "NOEUD_INVALIDE";
+        case POSITION_INVALIDE:
+            os << "POSITION_INVALIDE";
             break;
     }
     return os;
@@ -284,17 +280,6 @@ std::ostream& operator<<(std::ostream& os, paire_couleurs v) {
     os << ", ";
     os << "couleur_1"
        << "=" << v.couleur_1;
-    os << " }";
-    return os;
-}
-
-std::ostream& operator<<(std::ostream& os, tour_adverse v) {
-    os << "{ ";
-    os << "aretes_capturees"
-       << "=" << v.aretes_capturees;
-    os << ", ";
-    os << "noeuds_fusionnes"
-       << "=" << v.noeuds_fusionnes;
     os << " }";
     return os;
 }

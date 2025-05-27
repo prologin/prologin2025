@@ -38,7 +38,7 @@ public:
     carte info_carte();
 
     /// Renvoie les deux couleurs à jouer.
-    paire_couleurs info_couleur_a_jouer();
+    paire_couleurs info_couleurs_a_jouer();
 
     /// Renvoie le score d'un joueur. Renvoie -1 si le joueur est invalide.
     int score(int joueur);
@@ -117,9 +117,6 @@ public:
 
     /// Affiche le contenu d'une valeur de type paire_couleurs
     void afficher_paire_couleurs(paire_couleurs v);
-
-    /// Affiche le contenu d'une valeur de type tour_adverse
-    void afficher_tour_adverse(tour_adverse v);
 
     /// Affiche le contenu d'une valeur de type action_hist
     void afficher_action_hist(action_hist v);

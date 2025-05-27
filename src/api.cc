@@ -71,7 +71,7 @@ carte Api::info_carte() {
     return {liste_noeuds, liste_aretes};
 }
 
-paire_couleurs Api::info_couleur_a_jouer() {
+paire_couleurs Api::info_couleurs_a_jouer() {
     DEBUG("Api::info_couleur_a_jouer()");
     return {game_state_->couleurs_a_jouer.first,
             game_state_->couleurs_a_jouer.second};
@@ -186,25 +186,25 @@ std::string Api::dump_tour_actuel() {
 void Api::afficher_erreur(erreur v) {
     switch (v) {
         case OK:
-            std::cout << "Erreur: OK" << std::endl;
+            std::cout << "Erreur : OK" << std::endl;
             break;
         case DEJA_CAPTURE:
-            std::cout << "Erreur: DEJA_CAPTURE" << std::endl;
+            std::cout << "Erreur : DEJA_CAPTURE" << std::endl;
             break;
         case A_DEJA_JOUE:
-            std::cout << "Erreur: A_DEJA_JOUE" << std::endl;
+            std::cout << "Erreur : A_DEJA_JOUE" << std::endl;
             break;
         case COULEUR_INVALIDE:
-            std::cout << "Erreur: COULEUR_INVALIDE" << std::endl;
+            std::cout << "Erreur : COULEUR_INVALIDE" << std::endl;
             break;
         case ARETE_INVALIDE:
-            std::cout << "Erreur: ARETE_INVALIDE" << std::endl;
+            std::cout << "Erreur : ARETE_INVALIDE" << std::endl;
             break;
-        case NOEUD_INVALIDE:
-            std::cout << "Erreur: NOEUD_INVALIDE" << std::endl;
+        case POSITION_INVALIDE:
+            std::cout << "Erreur : POSITION_INVALIDE" << std::endl;
             break;
         default:
-            std::cout << "Erreur: DEFAULT_ERREUR" << std::endl;
+            std::cout << "Erreur : DEFAULT_ERREUR" << std::endl;
     }
 }
 
@@ -281,11 +281,6 @@ void Api::afficher_carte(carte v) {
 void Api::afficher_paire_couleurs(paire_couleurs v) {
     std::cout << "(couleur_0 = " << v.couleur_0
               << ", couleur_1 = " << v.couleur_1 << ")" << std::endl;
-}
-
-void Api::afficher_tour_adverse(tour_adverse v) {
-    // TODO
-    abort();
 }
 
 void Api::afficher_action_hist(action_hist v) {

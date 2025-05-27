@@ -25,17 +25,17 @@
 /// Abscisse minimale d'un nœud
 #define X_MIN -100
 
-/// Gains maximum d'un nœud
-#define GAINS_MAX 100
+/// Gain maximal d'un nœud
+#define GAIN_MAX 100
 
-/// Gains minimum d'un nœud
-#define GAINS_MIN -100
+/// Gain minimal d'un nœud
+#define GAIN_MIN -100
 
-/// Nombre maximum de couleurs
-#define NBR_COULEUR_MAX 10
+/// Nombre maximal de couleurs
+#define NBR_MAX_COULEURS 10
 
-/// Nombre minimum de couleurs
-#define NBR_COULEUR_MIN 1
+/// Nombre minimal de couleurs
+#define NBR_MIN_COULEURS 1
 
 /// Nombre maximal de tours sautés
 #define NBR_MAX_SAUT 3
@@ -44,12 +44,12 @@
 /// Erreurs possibles après avoir effectué une action
 typedef enum erreur
 {
-    OK, ///< L'action a été effectuée avec succès
-    DEJA_CAPTURE, ///< Cet arête a déjà été capturé
-    A_DEJA_JOUE, ///< Vous avez déjà capturé pendant ce tour
-    COULEUR_INVALIDE, ///< La couleur de l'arête ne correspond pas à une des couleurs à jouer
-    ARETE_INVALIDE, ///< L'arête n'existe pas
-    NOEUD_INVALIDE, ///< Le noeud est invalide
+    OK, ///< L'action a été effectuée avec succès.
+    DEJA_CAPTURE, ///< Cet arête a déjà été capturée.
+    A_DEJA_JOUE, ///< Vous avez déjà capturé pendant ce tour.
+    COULEUR_INVALIDE, ///< La couleur de l'arête ne correspond pas à une des couleurs à jouer.
+    ARETE_INVALIDE, ///< L'arête est invalide : elle ne peut pas être prise ou n'existe pas.
+    POSITION_INVALIDE, ///< La position est à l'extérieur de la carte.
 } erreur;
 
 /// Appartenance d'une arrête
@@ -82,19 +82,19 @@ typedef struct position
 /// Information d'un nœud
 typedef struct noeud
 {
-    int id_noeud; ///< Identifiant du nœud
+    int id_noeud; ///< Identifiant du nœud, -1 si le nœud n'existe pas
     position pos; ///< Position du nœud
-    int couleur_noeud; ///< Couleur du super-nœud
+    int couleur_noeud; ///< Couleur de l'iceberg
     int id_repr; ///< Identifiant du représentant
-    int gain; ///< Gain du super-nœud
+    int gain; ///< Gain de l'iceberg
 } noeud;
 
 /// Information d'une arête
 typedef struct arete
 {
-    int id_arete; ///< Identifiant de l'arête
-    int bout_0; ///< Identifiant du bout 0 de l'arête
-    int bout_1; ///< Identifiant du bout 1 de l'arête
+    int id_arete; ///< Identifiant de l'arête, -1 si l'arête n'existe pas
+    int bout_0; ///< Identifiant du nœud du bout 0 de l'arête
+    int bout_1; ///< Identifiant du nœud du bout 1 de l'arête
     int couleur_arete; ///< Couleur de l'arête
     appartenance proprietaire; ///< Propriétaire de l'arête
 } arete;
@@ -102,8 +102,8 @@ typedef struct arete
 /// Information de la carte
 typedef struct carte
 {
-    std::vector<noeud> noeuds; ///< Liste des nœuds actifs
-    std::vector<arete> aretes; ///< Liste des arêtes actives
+    std::vector<noeud> noeuds; ///< Liste des nœuds
+    std::vector<arete> aretes; ///< Liste des arêtes
 } carte;
 
 /// Paire de couleurs
@@ -113,14 +113,7 @@ typedef struct paire_couleurs
     int couleur_1; ///< Couleur 1
 } paire_couleurs;
 
-/// Informations quant au tour du joueur adverse
-typedef struct tour_adverse
-{
-    std::vector<arete> aretes_capturees; ///< Liste des arêtes capturées par l'adversaire
-    std::vector<int> noeuds_fusionnes; ///< Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse
-} tour_adverse;
-
-/// Un coup
+/// Historique d'un tour
 typedef struct action_hist
 {
     int joueur; ///< Joueur ayant effectué le coup
@@ -130,9 +123,9 @@ typedef struct action_hist
 /// Description d'une fusion
 typedef struct fusion
 {
-    int tour; ///< Tour de la fusion
-    int joueur_fusion; ///< Joueur ayant provoqué la fusion
-    int repr; ///< Reprentant de l'iceberg
-    std::vector<int> noeuds_fusion; ///< Identifiants des noeuds ayant été fusionnés
-    std::vector<int> aretes_fusion; ///< Identifiants des arêtes ayant été fusionnés
+    int tour; ///< Tour de la fusion, -1 s'il n'y a jamais eu de fusion
+    int joueur_fusion; ///< Joueur ayant provoqué la fusion, -1 s'il n'y a jamais eu de fusion
+    int repr; ///< Représentant de l'iceberg, -1 s'il n'y a jamais eu de fusion
+    std::vector<int> noeuds_fusion; ///< Identifiants des nœuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion
+    std::vector<int> aretes_fusion; ///< Identifiants des arêtes ayant été fusionnées, vide s'il n'y a jamais eu de fusion
 } fusion;
