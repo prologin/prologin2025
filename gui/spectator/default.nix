@@ -3,9 +3,9 @@
 let
   championPython = final.python3.withPackages (ps: [ps.aiohttp]);
   front = final.prologin2025-front.overrideAttrs {
-    patchPhase = ''
-      substituteInPlace src/main.ts \
-        --replace-fail 'showMenu();' 'showMenu().then(() => run("spectator"));'
+    yarnBuildScript = "build:spectator";
+    installPhase = ''
+      cp -R dist/spectator $out
     '';
   };
 in stdenv.mkDerivation {

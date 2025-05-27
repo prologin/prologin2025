@@ -116,8 +116,10 @@ export async function loadResources() {
   const randomColorSelectorEnd = document
     .getElementById("random-color-selector__end") as HTMLInputElement;
 
-  randomColorSelectorBegin.max = (COLOR_MAP.length - 1).toString();
-  randomColorSelectorBegin.value = "0";
-  randomColorSelectorEnd.max = (COLOR_MAP.length - 1).toString();
-  randomColorSelectorEnd.value = (COLOR_MAP.length - 1).toString();
+  if (randomColorSelectorBegin != null && randomColorSelectorEnd != null) {
+    randomColorSelectorBegin.max = (COLOR_MAP.length - 1).toString();
+    randomColorSelectorBegin.value = "0";
+    randomColorSelectorEnd.max = (COLOR_MAP.length - 1).toString();
+    randomColorSelectorEnd.value = (COLOR_MAP.length - 1).toString();
+  }
 }

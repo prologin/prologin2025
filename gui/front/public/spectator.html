@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Front Finale 2025</title>
+  </head>
+  <body>
+    <script type="module" src="/src/spectator/main.ts"></script>
+    <div id="replay-menu">
+      <div id="map-preview">
+        <div id="game-score-container">
+          <div id="score-recap">
+            <i id="score-recap__arrow" class="fa-solid fa-caret-up"></i>
+            <span class="player-1">J1 : <span id="score-recap__j1">0</span></span>,
+            <span class="player-2">J2 : <span id="score-recap__j2">0</span></span></div>
+          <div id="game-score">
+            <span class="player-1">J1</span>
+            <div id="score-bar__player-1" class="score-bar"></div>
+            <div id="score-bar__player-2" class="score-bar"></div>
+            <span class="player-2">J2</span>
+          </div>
+        </div>
+
+        <div id="turn-container">
+          <div id="turn-selector">
+            <input type="range" id="turn-selector__range" step=1 min=0 max=0></input>
+            <div id="turn-selector__controls">
+              <button id="turn-selector__back-btn">Step</button>
+              <button id="turn-selector__play-btn">Play</button>
+              <button id="turn-selector__pause-btn">Pause</button>
+              <button id="turn-selector__step-btn">Step</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="metadata-logs" class="open">
+        <button id="metadata-toggle">
+          <i id="metadata-toggle__icon" class="fa-solid fa-arrow-right"></i>
+        </button>
+        <h1>Logs</h1>
+        <div id="logs-content">
+        </div>
+      </div>
+    </div>
+    <div class="exit-menu">
+      <div id="coordCursor">
+        <p id="coordCursorInt"></p>
+      </div>
+    </div>
+    <div id="node-info-hover">
+      <div id="node-stats">
+        <div class="info-title">Noeud</div>
+        <div class="node-stats--info">ID :<span id="node-stats--id"></span></div>
+        <div class="node-stats--info">Gain :<span id="node-stats--gain"></span></div>
+        <div class="node-stats--info">Couleur :<img id="node-stats--color"></img> (ID :&nbsp;<span id="node-stats--color-id"></span>)</div>
+      </div>
+      <div id="child-stats">
+        <div class="info-title">Noeud fusionné</div>
+        <div class="node-stats--info">ID :<span id="child-stats--id"></span></div>
+        <div class="node-stats--info">Gain :<span id="child-stats--gain"></span></div>
+      </div>
+    </div>
+    <div id="edge-info-hover">
+      <div id="edge-stats">
+        <div class="info-title">Arête</div>
+        <div class="edge-stats--info">ID :<span id="edge-stats--id"></span></div>
+        <div class="edge-stats--info">Couleur :<img id="edge-stats--color"></img> (ID :&nbsp;<span id="edge-stats--color-id"></span>)</div>
+      </div>
+    </div>
+  </body>
+</html>

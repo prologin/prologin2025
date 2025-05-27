@@ -137,7 +137,7 @@ async def start_server():
     url = f"http://localhost:{port}/"
     server_log.info(f"Opening website on {url}")
 
-    if not webbrowser.open(url):
+    if not webbrowser.open(url + "public/spectator.html"):
         server_log.warning(f"Failed to open a web browser automatically. Please open {url}")
 
     # block until the websocket connects
