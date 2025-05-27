@@ -169,7 +169,6 @@ int Api::adversaire() {
 }
 
 bool Api::annuler() {
-    // TODO: Verifier j'ai juste copié de l'année dernière (encore)
     return game_state_->annuler() && cancel();
 }
 
@@ -270,11 +269,11 @@ void Api::afficher_arete(arete v) {
 
 void Api::afficher_carte(carte v) {
     std::cout << "===== Carte =====" << std::endl;
-    std::cout << "Noeuds:" << std::endl;
+    std::cout << "Noeuds :" << std::endl;
     for (const noeud& noeud : v.noeuds) {
         afficher_noeud(noeud);
     }
-    std::cout << "Aretes:" << std::endl;
+    std::cout << "Aretes :" << std::endl;
     for (const arete& arete : v.aretes) {
         afficher_arete(arete);
     }
