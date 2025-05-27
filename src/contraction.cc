@@ -488,6 +488,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     for (unsigned int i = 1; i < polygon.size(); i++) {
         auto& arete = st->carte.get_arete(polygon[i - 1]->get_id(), polygon[i]->get_id());
         arete.set_proprietaire(INEXISTANT);
+        st->contraction.aretes_fusion.push_back(arete.get_id());
     }
     auto& arete = st->carte.get_arete(polygon[0]->get_id(), polygon[polygon.size() - 1]->get_id());
     arete.set_proprietaire(INEXISTANT);
