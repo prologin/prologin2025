@@ -52,8 +52,7 @@ arete Api::info_arete(int id) {
     int bout_1 = game_state_->carte.get_noeud(arete.get_noeuds().second).get_id();
     int couleur_arete = arete.get_couleur();
 
-    return {id_arete, bout_0, bout_1, couleur_arete,
-            game_state_->joueur_actuel};
+    return {id_arete, bout_0, bout_1, couleur_arete, arete.get_proprietaire()};
 }
 
 carte Api::info_carte() {
