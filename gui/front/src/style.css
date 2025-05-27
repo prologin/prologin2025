@@ -78,6 +78,54 @@ button {
     margin-left: 10px;
 }
 
+#daltonian-mode {
+    width: 10rem;
+    height: clamp(1.7rem, 2vw, 2rem);
+    cursor: pointer;
+}
+
+#daltonian-mode * {
+    cursor: pointer;
+}
+
+#daltonian-mode span {
+    margin-right: 10px;
+}
+
+#daltonian-mode input {
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 1.15em;
+  height: 1.15em;
+  border: 0.15em solid currentColor;
+  border-radius: 0.15em;
+  transform: translateY(-0.075em);
+  display: grid;
+  place-content: center;
+}
+
+#daltonian-mode input::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em black;
+}
+
+#daltonian-mode input:checked::before {
+  transform: scale(1);
+  transform-origin: bottom left;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+#daltonian-mode:hover {
+    height: 3rem;
+}
+
 /* === Nav Bar === */
 
 nav {

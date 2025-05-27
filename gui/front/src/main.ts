@@ -1,6 +1,7 @@
 import "./style.css";
 import "./dom/init.ts";
 
+import { COLOR_MAP, loadResources, switchMode } from "./resources";
 import { app, initApp } from "./globals";
 
 import { DumpPlayer } from "./dump_player/dump_player.ts";
@@ -12,7 +13,6 @@ import TOML from "toml";
 import { Visualizer } from "./visualizer/visualizer.ts";
 
 import { initDumpSelector } from "./dom/dump-selector.ts";
-import { loadResources } from "./resources";
 
 document.onkeydown = (ev) => {
   if (ev.ctrlKey === true &&
@@ -144,3 +144,19 @@ const gainInput = document
 
 gainInput.min = Visualizer.GAIN_MIN.toString();
 gainInput.max = Visualizer.GAIN_MAX.toString();
+
+(document.getElementById("colorBlindInput") as HTMLInputElement)
+  ?.addEventListener("change", async () => {
+  const old = COLOR_MAP;
+  await loadResources();
+  const val = (document.getElementById("colorBlindInput") as HTMLInputElement);
+  switchMode(val.checked);
+  if (editor !== undefined) {
+    editor.redrawAll(old);
+  }
+  if (DumpPlayer.visualizer !== undefined) {
+    DumpPlayer.visualizer.clearMap();
+    DumpPlayer.visualizer.draw();
+    DumpPlayer.redrawLogs();
+  }
+});

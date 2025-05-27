@@ -13,6 +13,18 @@ const COLOR_MAP_SRC: Array<string> = [
   "textures/fond_9.png",
   "textures/fond_10.png",
 ];
+const MONO_MAP_SRC: Array<string> = [
+  "textures/mono_1.png",
+  "textures/mono_2.png",
+  "textures/mono_3.png",
+  "textures/mono_4.png",
+  "textures/mono_5.png",
+  "textures/mono_6.png",
+  "textures/mono_7.png",
+  "textures/mono_8.png",
+  "textures/mono_9.png",
+  "textures/mono_10.png",
+];
 
 export let CAILLOU_MAP: Array<Texture> = [];
 const CAILLOU_MAP_SRC: Array<string> = [
@@ -36,6 +48,19 @@ const FLAG_MAP_SRC: Array<string> = [
   "textures/otter_flag_fond10.png",
 ];
 
+const MONO_FLAG_MAP_SRC: Array<string> = [
+  "textures/otter_flag_mono1.png",
+  "textures/otter_flag_mono2.png",
+  "textures/otter_flag_mono3.png",
+  "textures/otter_flag_mono4.png",
+  "textures/otter_flag_mono5.png",
+  "textures/otter_flag_mono6.png",
+  "textures/otter_flag_mono7.png",
+  "textures/otter_flag_mono8.png",
+  "textures/otter_flag_mono9.png",
+  "textures/otter_flag_mono10.png",
+];
+
 export async function loadResources() {
   if (COLOR_MAP.length !== 0) return;
 
@@ -57,6 +82,17 @@ export async function loadResources() {
   Assets.add({ alias: "color9", src: COLOR_MAP_SRC[8] });
   Assets.add({ alias: "color10", src: COLOR_MAP_SRC[9] });
 
+  Assets.add({ alias: "mono1", src: MONO_MAP_SRC[0] });
+  Assets.add({ alias: "mono2", src: MONO_MAP_SRC[1] });
+  Assets.add({ alias: "mono3", src: MONO_MAP_SRC[2] });
+  Assets.add({ alias: "mono4", src: MONO_MAP_SRC[3] });
+  Assets.add({ alias: "mono5", src: MONO_MAP_SRC[4] });
+  Assets.add({ alias: "mono6", src: MONO_MAP_SRC[5] });
+  Assets.add({ alias: "mono7", src: MONO_MAP_SRC[6] });
+  Assets.add({ alias: "mono8", src: MONO_MAP_SRC[7] });
+  Assets.add({ alias: "mono9", src: MONO_MAP_SRC[8] });
+  Assets.add({ alias: "mono10", src: MONO_MAP_SRC[9] });
+
   Assets.add({ alias: "caillou1", src: CAILLOU_MAP_SRC[0] });
   Assets.add({ alias: "caillou2", src: CAILLOU_MAP_SRC[1] });
   Assets.add({ alias: "caillou3", src: CAILLOU_MAP_SRC[2] });
@@ -72,6 +108,17 @@ export async function loadResources() {
   Assets.add({ alias: "flag_color8", src: FLAG_MAP_SRC[7] });
   Assets.add({ alias: "flag_color9", src: FLAG_MAP_SRC[8] });
   Assets.add({ alias: "flag_color10", src: FLAG_MAP_SRC[9] });
+
+  Assets.add({ alias: "flag_mono1", src: MONO_FLAG_MAP_SRC[0] });
+  Assets.add({ alias: "flag_mono2", src: MONO_FLAG_MAP_SRC[1] });
+  Assets.add({ alias: "flag_mono3", src: MONO_FLAG_MAP_SRC[2] });
+  Assets.add({ alias: "flag_mono4", src: MONO_FLAG_MAP_SRC[3] });
+  Assets.add({ alias: "flag_mono5", src: MONO_FLAG_MAP_SRC[4] });
+  Assets.add({ alias: "flag_mono6", src: MONO_FLAG_MAP_SRC[5] });
+  Assets.add({ alias: "flag_mono7", src: MONO_FLAG_MAP_SRC[6] });
+  Assets.add({ alias: "flag_mono8", src: MONO_FLAG_MAP_SRC[7] });
+  Assets.add({ alias: "flag_mono9", src: MONO_FLAG_MAP_SRC[8] });
+  Assets.add({ alias: "flag_mono10", src: MONO_FLAG_MAP_SRC[9] });
 
   // Shader sources
   Assets.add({ alias: "node.vert", loadParser: "loadTxt", src: "shaders/node.vert" });
@@ -90,6 +137,16 @@ export async function loadResources() {
     "color8",
     "color9",
     "color10",
+    "mono1",
+    "mono2",
+    "mono3",
+    "mono4",
+    "mono5",
+    "mono6",
+    "mono7",
+    "mono8",
+    "mono9",
+    "mono10",
     "caillou1",
     "caillou2",
     "caillou3",
@@ -104,22 +161,19 @@ export async function loadResources() {
     "flag_color8",
     "flag_color9",
     "flag_color10",
+    "flag_mono1",
+    "flag_mono2",
+    "flag_mono3",
+    "flag_mono4",
+    "flag_mono5",
+    "flag_mono6",
+    "flag_mono7",
+    "flag_mono8",
+    "flag_mono9",
+    "flag_mono10",
     "node.vert",
     "node.frag",
   ]);
-
-  COLOR_MAP = [
-    Assets.get("color1"),
-    Assets.get("color2"),
-    Assets.get("color3"),
-    Assets.get("color4"),
-    Assets.get("color5"),
-    Assets.get("color6"),
-    Assets.get("color7"),
-    Assets.get("color8"),
-    Assets.get("color9"),
-    Assets.get("color10"),
-  ];
 
   CAILLOU_MAP = [
     Assets.get("caillou1"),
@@ -127,27 +181,14 @@ export async function loadResources() {
     Assets.get("caillou3"),
     Assets.get("caillou4"),
   ];
-  FLAG_MAP = [
-    Assets.get("flag_color1"),
-    Assets.get("flag_color2"),
-    Assets.get("flag_color3"),
-    Assets.get("flag_color4"),
-    Assets.get("flag_color5"),
-    Assets.get("flag_color6"),
-    Assets.get("flag_color7"),
-    Assets.get("flag_color8"),
-    Assets.get("flag_color9"),
-    Assets.get("flag_color10"),
-  ];
 
-  const colors = document.getElementById("colors");
+  const colors = document.getElementById("colors")!;
   for (let val: number = 0; colors && val < COLOR_MAP_SRC.length; val++) {
     const div = document.createElement("div");
     div.className = "oneColor";
 
     const img = document.createElement("img");
     img.className = "colorImg";
-    img.src = COLOR_MAP[val].label!;
     img.alt = "color-" + val;
     div.appendChild(img);
 
@@ -157,6 +198,8 @@ export async function loadResources() {
     div.appendChild(span);
     colors.appendChild(div);
   }
+
+  switchMode((document.getElementById("colorBlindInput") as HTMLInputElement).checked);
 
   const randomColorSelectorBegin = document
     .getElementById("random-color-selector__begin") as HTMLInputElement;
@@ -168,5 +211,63 @@ export async function loadResources() {
     randomColorSelectorBegin.value = "0";
     randomColorSelectorEnd.max = (COLOR_MAP.length - 1).toString();
     randomColorSelectorEnd.value = (COLOR_MAP.length - 1).toString();
+  }
+}
+
+export function switchMode(mono?: boolean) {
+  const colors = document.getElementById("colors")!;
+  if (!mono) {
+    COLOR_MAP = [
+      Assets.get("color1"),
+      Assets.get("color2"),
+      Assets.get("color3"),
+      Assets.get("color4"),
+      Assets.get("color5"),
+      Assets.get("color6"),
+      Assets.get("color7"),
+      Assets.get("color8"),
+      Assets.get("color9"),
+      Assets.get("color10"),
+    ];
+    FLAG_MAP = [
+      Assets.get("flag_color1"),
+      Assets.get("flag_color2"),
+      Assets.get("flag_color3"),
+      Assets.get("flag_color4"),
+      Assets.get("flag_color5"),
+      Assets.get("flag_color6"),
+      Assets.get("flag_color7"),
+      Assets.get("flag_color8"),
+      Assets.get("flag_color9"),
+      Assets.get("flag_color10"),
+    ];
+  } else {
+    COLOR_MAP = [
+      Assets.get("mono1"),
+      Assets.get("mono2"),
+      Assets.get("mono3"),
+      Assets.get("mono4"),
+      Assets.get("mono5"),
+      Assets.get("mono6"),
+      Assets.get("mono7"),
+      Assets.get("mono8"),
+      Assets.get("mono9"),
+      Assets.get("mono10"),
+    ];
+    FLAG_MAP = [
+      Assets.get("flag_mono1"),
+      Assets.get("flag_mono2"),
+      Assets.get("flag_mono3"),
+      Assets.get("flag_mono4"),
+      Assets.get("flag_mono5"),
+      Assets.get("flag_mono6"),
+      Assets.get("flag_mono7"),
+      Assets.get("flag_mono8"),
+      Assets.get("flag_mono9"),
+      Assets.get("flag_mono10"),
+    ];
+  }
+  for (let val: number = 0; colors && val < COLOR_MAP_SRC.length; val++) {
+    (colors.children[val].children[0] as HTMLImageElement).src = COLOR_MAP[val].label!;
   }
 }

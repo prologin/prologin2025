@@ -1,4 +1,4 @@
-import { Container, ContainerChild, FederatedPointerEvent, Graphics } from "pixi.js";
+import { Container, ContainerChild, FederatedPointerEvent, Graphics, Texture } from "pixi.js";
 import { addListeners, removeListeners } from "./editorListeners";
 import { Arete } from "../data/arete";
 import { COLOR_MAP } from "../resources";
@@ -590,6 +590,29 @@ export class Editor extends Visualizer {
         this.master.allAretes.removeChild(temp!);
         temp!.destroy();
       }
+    }
+  }
+
+  redrawAll(old: Array<Texture>): void {
+    for (var e of this.master.allSettedNodes.children) {
+      if (e instanceof EditorNoeud) {
+        e.prevColor = COLOR_MAP[old.indexOf(e.prevColor)];
+        e.redraw({ rollBack: true });
+      }
+    }
+    for (var e of this.master.allAretes.children) {
+      if (e instanceof EditorArete && e.endPoint !== undefined) {
+        e.prevColor = COLOR_MAP[old.indexOf(e.prevColor!)];
+        e.redraw({ rollBack: true });
+      }
+    }
+    if (this.master.startingPoint !== undefined) {
+      console.log("toto");
+      const end = this.master.arete?.getPosFin()!;
+      this.master.arete!.clear()
+        .moveTo(this.master.startingPoint?.x, this.master.startingPoint?.y)
+        .lineTo(end.x, end.y)
+        .stroke(this.master.arete?.areteDesign(COLOR_MAP[this.master.choosenColor]));
     }
   }
 

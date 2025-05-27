@@ -74,4 +74,11 @@ export class DumpPlayer
     showLogs();
     showScoreBar();
   }
+
+  static async redrawLogs() {
+    clearLogs();
+    for (let i = 0; i <= this.currentTurn; i++) {
+      addLogEntry(i, await this.strategy.fetchTourMetadata(i));
+    }
+  }
 };
