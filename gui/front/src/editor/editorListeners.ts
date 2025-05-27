@@ -4,6 +4,7 @@ import { EditorArete } from "./editorArete";
 import { EditorNoeud } from "./editorNoeud";
 import { MapData } from "../data/mapData";
 import TOML from "toml";
+import { Visualizer } from "../visualizer/visualizer";
 import { resetToolsListeners } from "../dom/edition-tools";
 import { showWarningBox } from "../dom/warningBox";
 
@@ -98,15 +99,19 @@ function randomColorSelectorListener(editor: Editor) {
   const randomColorError = document.getElementById("random-color-selector__error")!;
 
   document.getElementById("random-color-selector__begin")
-    ?.addEventListener("change", () => {
+    ?.addEventListener("input", () => {
       const begin = parseInt(
         (document.getElementById("random-color-selector__begin") as HTMLInputElement)
       ?.value);
       const end = parseInt(
         (document.getElementById("random-color-selector__end") as HTMLInputElement)
       ?.value);
-      if (begin > end) {
-        randomColorError.innerText = "Attention le début est supérieur à la fin !";
+      if (!(0 <= begin && begin < COLOR_MAP.length &&
+          0 <= end && end < COLOR_MAP.length)) {
+        randomColorError.innerText = "Attention le minimum ou le maximum n'est pas dans l'interval de couleur possible";
+        randomColorSelectorSubmit.disabled = true;
+      } else if (begin > end) {
+        randomColorError.innerText = "Attention le minimum est supérieur au maximum !";
         randomColorSelectorSubmit.disabled = true;
       } else {
         randomColorError.innerText = "";
@@ -115,15 +120,19 @@ function randomColorSelectorListener(editor: Editor) {
     });
 
   document.getElementById("random-color-selector__end")
-    ?.addEventListener("change", () => {
+    ?.addEventListener("input", () => {
       const begin = parseInt(
         (document.getElementById("random-color-selector__begin") as HTMLInputElement)
       ?.value);
       const end = parseInt(
         (document.getElementById("random-color-selector__end") as HTMLInputElement)
       ?.value);
-      if (begin > end) {
-        randomColorError.innerText = "Attention le début est supérieur à la fin !";
+      if (!(0 <= begin && begin < COLOR_MAP.length &&
+          0 <= end && end < COLOR_MAP.length)) {
+        randomColorError.innerText = "Attention le minimum ou le maximum n'est pas dans l'interval de couleur possible";
+        randomColorSelectorSubmit.disabled = true;
+      } else if (begin > end) {
+        randomColorError.innerText = "Attention le minimum est supérieur au maximum !";
         randomColorSelectorSubmit.disabled = true;
       } else {
         randomColorError.innerText = "";
@@ -166,15 +175,19 @@ function randomGainSelectorListener(editor: Editor) {
   const randomGainError = document.getElementById("random-gain-selector__error")!;
 
   document.getElementById("random-gain-selector__begin")
-    ?.addEventListener("change", () => {
+    ?.addEventListener("input", () => {
       const begin = parseInt(
         (document.getElementById("random-gain-selector__begin") as HTMLInputElement)
       ?.value);
       const end = parseInt(
         (document.getElementById("random-gain-selector__end") as HTMLInputElement)
       ?.value);
-      if (begin > end) {
-        randomGainError.innerText = "Attention, le minimum est supérieur au maximum !";
+      if (!(Visualizer.GAIN_MIN <= begin && begin <= Visualizer.GAIN_MAX &&
+          Visualizer.GAIN_MIN <= end && end <= Visualizer.GAIN_MAX)) {
+        randomGainError.innerText = "Attention le minimum ou le maximum n'est pas dans l'interval de valeur possible";
+        randomGainSelectorSubmit.disabled = true;
+      } else if (begin > end) {
+        randomGainError.innerText = "Attention le minimum est supérieur au maximum !";
         randomGainSelectorSubmit.disabled = true;
       } else {
         randomGainError.innerText = "";
@@ -183,15 +196,19 @@ function randomGainSelectorListener(editor: Editor) {
     });
 
   document.getElementById("random-gain-selector__end")
-    ?.addEventListener("change", () => {
+    ?.addEventListener("input", () => {
       const begin = parseInt(
         (document.getElementById("random-gain-selector__begin") as HTMLInputElement)
       ?.value);
       const end = parseInt(
         (document.getElementById("random-gain-selector__end") as HTMLInputElement)
       ?.value);
-      if (begin > end) {
-        randomGainError.innerText = "Attention, le minimum est supérieur au maximum !";
+      if (!(Visualizer.GAIN_MIN <= begin && begin <= Visualizer.GAIN_MAX &&
+          Visualizer.GAIN_MIN <= end && end <= Visualizer.GAIN_MAX)) {
+        randomGainError.innerText = "Attention le minimum ou le maximum n'est pas dans l'interval de valeur possible";
+        randomGainSelectorSubmit.disabled = true;
+      } else if (begin > end) {
+        randomGainError.innerText = "Attention le minimum est supérieur au maximum !";
         randomGainSelectorSubmit.disabled = true;
       } else {
         randomGainError.innerText = "";
