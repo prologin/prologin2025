@@ -4,6 +4,7 @@ import { EditorArete } from "./editorArete";
 import { EditorNoeud } from "./editorNoeud";
 import { MapData } from "../data/mapData";
 import TOML from "toml";
+import { resetToolsListeners } from "../dom/edition-tools";
 import { showWarningBox } from "../dom/warningBox";
 
 function colorPickerListener(editor: Editor) {
@@ -63,13 +64,13 @@ function exportButtonListener(editor: Editor) {
     ?.addEventListener("mousedown", () => {
       const map = editor.exporter()!;
       if (map.edges.length === 0) {
-        showWarningBox("La map exporté est invalide celle-ci doit au moins " +
-                       "contenir 1 arete");
+        showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
+                       "contenir 1 arête");
         return;
       }
       if (map.nodes.length < 3) {
-        showWarningBox("La map exporté est invalide celle-ci doit au moins " +
-                       "contenir 3 noeuds");
+        showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
+                       "contenir 3 nœuds");
         return;
       }
       const content = map.toString();
@@ -91,17 +92,6 @@ function exportButtonListener(editor: Editor) {
 }
 
 function randomColorSelectorListener(editor: Editor) {
-  const randomColorSelector = document.getElementById("random-color-selector")!;
-  document.getElementById("randomColorButton")
-    ?.addEventListener("mousedown", () => {
-      if (randomColorSelector.style.display === "" ||
-          randomColorSelector.style.display === "none") {
-        randomColorSelector.style.display = "block";
-      } else {
-        randomColorSelector.style.display = "none";
-      }
-    });
-
   // Add event for the random color selector
   const randomColorSelectorSubmit =
     document.getElementById("random-color-selector__input")! as HTMLInputElement;
@@ -166,22 +156,10 @@ function randomColorSelectorListener(editor: Editor) {
         eNode.prevColor = tex;
         eNode.redraw({ alpha: eNode.alpha, rollBack: true });
       }
-      randomColorSelector.style.display = "none";
     });
 }
 
 function randomGainSelectorListener(editor: Editor) {
-  const randomGainSelector = document.getElementById("random-gain-selector")!;
-  document.getElementById("randomGainButton")
-    ?.addEventListener("mousedown", () => {
-      if (randomGainSelector.style.display === "" ||
-          randomGainSelector.style.display === "none") {
-        randomGainSelector.style.display = "block";
-      } else {
-        randomGainSelector.style.display = "none";
-      }
-    });
-
   // Add event for the random color selector
   const randomGainSelectorSubmit =
     document.getElementById("random-gain-selector__input")! as HTMLInputElement;
@@ -237,22 +215,10 @@ function randomGainSelectorListener(editor: Editor) {
         eNode.gain = rand;
         eNode.redrawGain();
       }
-      randomGainSelector.style.display = "none";
     });
 }
 
 function mapSelectorListener(editor: Editor) {
-  const mapSelector = document.getElementById("map-selector")!;
-  document.getElementById("loadButton")
-    ?.addEventListener("mousedown", () => {
-      if (mapSelector.style.display === "" ||
-          mapSelector.style.display === "none") {
-        mapSelector.style.display = "block";
-      } else {
-        mapSelector.style.display = "none";
-      }
-    });
-
   (document.getElementById("map-selector__input") as HTMLInputElement)
   ?.addEventListener("change", async (e) => {
     const target = e.target! as HTMLInputElement;
@@ -269,7 +235,6 @@ function mapSelectorListener(editor: Editor) {
     const copy: Editor = new Editor(map);
     editor.hide();
     editor.copy(copy);
-    mapSelector.style.display = "none";
     editor.draw();
   });
 }
@@ -292,6 +257,7 @@ export function addListeners(editor: Editor) {
   randomGainSelectorListener(editor);
   mapSelectorListener(editor);
   gainInputListener(editor);
+  resetToolsListeners();
 }
 
 function removeListener(obj: string | Element) {
@@ -306,11 +272,6 @@ function removeListener(obj: string | Element) {
 
 
 export function removeListeners(editor: Editor) {
-    const randomColorSelector = document.getElementById("random-color-selector")!;
-    randomColorSelector.style.display = "none";
-    const mapSelector = document.getElementById("map-selector")!;
-    mapSelector.style.display = "none";
-
     // Remove all listeners of buttons
     for (var e of editor.colorMenu?.children!) {
       e.classList.remove("colorSelected");
@@ -320,11 +281,8 @@ export function removeListeners(editor: Editor) {
     removeListener("trashButton");
     removeListener("areteButton");
     removeListener("moveButton");
-    removeListener("randomColorButton");
-    removeListener("randomGainButton");
     removeListener("exportButton");
     removeListener("centerButton");
-    removeListener("loadButton");
 
     removeListener("map-selector__input");
 

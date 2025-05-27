@@ -8,9 +8,10 @@ import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
-import { Spectator } from "./data/spectator.ts";
+import TOML from "toml";
 import { Visualizer } from "./visualizer/visualizer.ts";
 
+import { initDumpSelector } from "./dom/dump-selector.ts";
 import { loadResources } from "./resources";
 
 document.onkeydown = (ev) => {
@@ -40,49 +41,30 @@ let editor: Editor | undefined;
 let map: MapData | undefined;
 
 const editorButton = document.getElementById("editorButton");
-const visualizerButton = document.getElementById("visualizerButton");
 const backButton = document.getElementById("backButton");
 const colors = document.getElementById("colors");
 const editionMenu = document.getElementById("edition-menu");
-const dumpSelector = document.getElementById("dump-selector") as HTMLElement;
-const dumpSelectorInput = document.getElementById("dump-selector__input") as HTMLInputElement;
 const replayMenu = document.getElementById("replay-menu") as HTMLElement;
 
+const selectorCallback = async (file: File) => {
+  const text = await file.text();
+  const firstLine = text.slice(0, text.indexOf("\n"));
 
-dumpSelectorInput?.addEventListener("change", async (e) => {
-  const target = e.target! as HTMLInputElement;
-  const file: File = target.files![0];
-  const replay: IStrategy = new Replay(await file.text());
-  DumpPlayer.setStrategy(replay);
-  dumpSelector.style.display = "none";
-  replayMenu.style.display = "flex";
-});
-
-async function run(type: string) {
   app.canvas.style.display = "block";
-  await loadResources();
-
-  if (editionMenu !== null) {
-    editionMenu.style.display = "none";
-  }
-  if (colors !== null) {
-    colors.style.display = "none";
-  }
-
-  if (type === "editor") {
+  if (firstLine.includes("Carte")) {
+    map = MapData.parseMap(TOML.parse(text)["Carte"]);
     editor = new Editor(map);
     editor.draw();
-  } else if (type === "spectator") {
-    const replay: IStrategy = new Spectator();
-    DumpPlayer.setStrategy(replay);
-    dumpSelector.style.display = "none";
-    replayMenu.style.display = "flex";
-  } else {
-    dumpSelector.style.display = "block";
   }
-}
+  else {
+    const replay: IStrategy = new Replay(text);
+    DumpPlayer.setStrategy(replay);
+    replayMenu.style.display = "flex";
+  }
+};
 
-// TODO: supprimer le menu et lancer directement le visualiseur
+initDumpSelector(selectorCallback);
+
 async function showMenu() {
   await initApp(document.body);
   app.canvas.style.display = "none";
@@ -96,16 +78,10 @@ async function showMenu() {
 
   editorButton?.addEventListener("click", () => {
     editorButton.style.display = "none";
-    if (visualizerButton != null)
-      visualizerButton.style.display = "none";
-    run("editor");
-  });
+    app.canvas.style.display = "block";
 
-  visualizerButton?.addEventListener("click", () => {
-    visualizerButton.style.display = "none";
-    if (editorButton != null)
-      editorButton.style.display = "none";
-    run("visualizer");
+    editor = new Editor(map);
+    editor.draw();
   });
 
   backButton?.addEventListener("click", () => {
@@ -115,12 +91,11 @@ async function showMenu() {
     }
     editor?.hide();
     DumpPlayer.hide();
-    dumpSelector.style.display = "none";
-    if (visualizerButton != null)
-      visualizerButton.style.display = "";
     if (editorButton != null)
       editorButton.style.display = "";
   });
+
+  await loadResources();
 }
 
 showMenu();

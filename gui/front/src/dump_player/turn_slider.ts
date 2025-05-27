@@ -34,6 +34,7 @@ export async function initSlider(nbTours: number, visualizer: Visualizer, fetchT
     currentVisualizer.clearMap();
     currentVisualizer.loadMap(map);
     currentVisualizer.draw();
+    turnSelector.style.backgroundSize = (value / nbTours) * 100 + "% 100%";
   };
 
   const stepTurn = async () => {
@@ -93,13 +94,28 @@ export function hideSlider() {
   clearInterval(interval);
 
   currentVisualizer?.hide();
-  turnSelector.value = "-1";
-  pauseButton.style.display = "none";
-  turnContainer.style.display = "none";
+
+  if (turnSelector != null) {
+    turnSelector.value = "-1";
+    turnSelector.style.backgroundSize = "0% 100%";
+  }
+
+  if (pauseButton != null) {
+    pauseButton.style.display = "none";
+  }
+  if (turnContainer != null) {
+    turnContainer.style.display = "none";
+  }
 }
 
 export function showSlider() {
-  currentVisualizer.draw();
-  playButton.style.display = "block";
-  turnContainer.style.display = "block";
+  if (currentVisualizer != null) {
+    currentVisualizer.draw();
+  }
+  if (playButton != null) {
+    playButton.style.display = "block";
+  }
+  if (turnContainer != null) {
+    turnContainer.style.display = "block";
+  }
 }

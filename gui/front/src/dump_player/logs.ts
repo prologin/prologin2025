@@ -7,6 +7,11 @@ let closeIcon: HTMLElement;
 let logsContent: HTMLElement;
 
 let isOpen = true;
+const clickCallback = () => {
+  isOpen = !isOpen;
+  closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
+  logsPanel.className = isOpen ? "open" : "";
+};
 
 export function initLogsTab() {
   logsPanel = document.getElementById("metadata-logs") as HTMLElement;
@@ -14,11 +19,8 @@ export function initLogsTab() {
   closeIcon = document.getElementById("metadata-toggle__icon") as HTMLElement;
   logsContent = document.getElementById("logs-content") as HTMLElement;
 
-  closeBtn.addEventListener("click", () => {
-      isOpen = !isOpen;
-      closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
-      logsPanel.className = isOpen ? "open" : "";
-  });
+  closeBtn.removeEventListener("click", clickCallback);
+  closeBtn.addEventListener("click", clickCallback);
 }
 
 export function clearLogs() {
@@ -59,9 +61,13 @@ export function addLogEntry(nbTour: number, data: TourMetadata) {
 }
 
 export function hideLogs() {
-  logsPanel.style.display = "none";
+  if (logsPanel != null) {
+    logsPanel.style.display = "none";
+  }
 }
 
 export function showLogs() {
-  logsPanel.style.display = "flex";
+  if (logsPanel != null) {
+    logsPanel.style.display = "flex";
+  }
 }

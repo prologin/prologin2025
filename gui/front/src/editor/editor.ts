@@ -83,6 +83,8 @@ export class Editor extends Visualizer {
 
   colorMenu: HTMLElement = document.getElementById("colors")!;
 
+  editionTools: HTMLElement = document.getElementById("edition-tools")!;
+
   callHandleKeyUp: ((_arg0: KeyboardEvent) => void) | undefined;
   callHandleKeyDown: ((_arg0: KeyboardEvent) => void) | undefined;
 
@@ -141,6 +143,7 @@ export class Editor extends Visualizer {
     this.gainTexts = copy.gainTexts;
     this.editionMenu = copy.editionMenu;
     this.colorMenu = copy.colorMenu;
+    this.editionTools = copy.editionTools;
     this.callHandleKeyUp = copy.callHandleKeyUp;
     this.callHandleKeyDown = copy.callHandleKeyDown;
     this.master = copy.master;
@@ -437,6 +440,7 @@ export class Editor extends Visualizer {
   override draw(): void {
     if (this.editionMenu !== null) {
       this.editionMenu.style.display = "";
+      this.editionTools.style.display = "flex";
     }
 
     addListeners(this);
@@ -591,11 +595,14 @@ export class Editor extends Visualizer {
 
   override hide(): void {
     super.hide();
-    if (this.editionMenu !== null) {
+    if (this.editionMenu != null) {
       this.editionMenu.style.display = "none";
     }
-    if (this.colorMenu !== null) {
+    if (this.colorMenu != null) {
       this.colorMenu.style.display = "none";
+    }
+    if (this.editionTools != null) {
+      this.editionTools.style.display = "none";
     }
 
     removeListeners(this);

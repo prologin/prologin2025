@@ -150,7 +150,6 @@ export class Visualizer {
     this.container.position.set(point.x, point.y);
   }
 
-
   loadMap(map: MapData) {
     this.mapData = map;
     this.nodeTilemap = new NodeMap(this.mapData, Visualizer.nodeSpacing, Visualizer.nodeSpriteSize);

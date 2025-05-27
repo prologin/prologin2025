@@ -32,26 +32,38 @@ export function initScoreBar() {
 
 export function updateScore(data: TourMetadata) {
   const total = data.scoreJ1 + data.scoreJ2;
-  const j1Perc = total === 0 ? 5 : data.scoreJ1 / total * 10;
-  const j2Perc = total === 0 ? 5 : data.scoreJ2 / total * 10;
+  const j1Perc = total === 0 ? 50 : data.scoreJ1 / total * 100;
+  const j2Perc = total === 0 ? 50 : data.scoreJ2 / total * 100;
 
   console.debug(j1Perc, j2Perc, total);
 
-  scorePlayer1.style.width = `${j1Perc}em`;
-  scorePlayer2.style.width = `${j2Perc}em`;
+  scorePlayer1.style.width = `${j1Perc}%`;
+  scorePlayer2.style.width = `${j2Perc}%`;
 
   scoreRecap1.innerText = data.scoreJ1.toString();
   scoreRecap2.innerText = data.scoreJ2.toString();
 }
 
 export function hideScoreBar() {
-  scoreBar.style.display = "none";
-  scorePlayer1.style.display = "none";
-  scorePlayer2.style.display = "none";
+  if (scoreBar != null) {
+    scoreBar.style.display = "none";
+  }
+  if (scorePlayer1 != null) {
+    scorePlayer1.style.display = "none";
+  }
+  if (scorePlayer2 != null) {
+    scorePlayer2.style.display = "none";
+  }
 }
 
 export function showScoreBar() {
-  scoreBar.style.display = "flex";
-  scorePlayer1.style.display = "block";
-  scorePlayer2.style.display = "block";
+  if (scoreBar != null) {
+    scoreBar.style.display = "flex";
+  }
+  if (scorePlayer1 != null) {
+    scorePlayer1.style.display = "block";
+  }
+  if (scorePlayer2 != null) {
+    scorePlayer2.style.display = "block";
+  }
 }

@@ -12,32 +12,123 @@ html, body {
     font-weight: normal;
     font-style: normal;
     font-variation-settings: "wdth" 100;
-}
+    font-size: 16px;
 
-/* Menus */
+    width: 100%;
+    height: 100%;
 
-.main-menu {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-}
-
-.exit-menu {
-  position: absolute;
-  left: 0%;
-  top: 0%;
-  height: 2%;
-}
-
-.edition-menu {
-  position: absolute;
-  left: 20%;
-  top: 0%;
-  height: 2%;
+    background-color: #2d4f8c;
 }
 
 button {
-  border-radius: 4px;
+    cursor: pointer;
+}
+
+/* === Main Menu === */
+
+.main-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+#main-title {
+    font-size: 5em;
+    color: white;
+    text-shadow: 7px 0 black, -7px 0 black, 0 7px black, 0 -7px black, 6px 6px black, -6px -6px black, 6px -6px black, -6px 6px black;
+    text-align: center;
+}
+
+#main-menu__btn-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 18rem;
+}
+
+.main-menu__button {
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+
+    margin: 10px;
+    width: 21rem;
+    height: 3rem;
+
+    font-size: 1rem;
+    font-family: "Fredoka";
+
+    transition: width 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                height 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                margin 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.main-menu__button:hover {
+    width: 22rem;
+    height: 3.5rem;
+
+    margin: calc(10px - 0.25rem) 10px;
+}
+
+#backButton {
+    margin-left: 10px;
+}
+
+/* === Nav Bar === */
+
+nav {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 2%;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+nav div {
+    display: flex;
+    align-items: start;
+}
+
+.edition-menu {
+    margin-left: 20vw;
+}
+
+@media screen and (max-width: 1000px) {
+    .edition-menu {
+        margin-left: 0;
+    }
+}
+
+.menu-button {
+    background-color: white;
+    border: none;
+    border-radius: 0 0 10px 10px;
+
+    margin: 8px clamp(2px, 0.3vw, 8px);
+    margin-top: 0;
+    padding-bottom: 1em;
+
+    width: clamp(2.5rem, 3vw, 3rem);
+    height: clamp(2.5rem, 3vw, 3rem);
+
+    font-size: clamp(0.8rem, 1vw, 1rem);
+
+    display: flex;
+    justify-content: center;
+    align-items: end;
+
+    transition: height 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.menu-button:hover {
+    height: clamp(3.5rem, 3.5vw, 4rem);
 }
 
 .buttonSelected {
@@ -50,16 +141,13 @@ button {
 .colors {
   display: flex;
   align-items: start;
-  position: absolute;
-  right: 5%;
-  top: 0;
   box-sizing: border-box;
 }
 
 .oneColor {
   display: inline-block;
-  width: 60px;
-  height: 60px;
+  width: clamp(50px, 4vw, 60px);
+  height: clamp(50px, 4vw, 60px);
   border-top: 0;
   transition: border-top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -73,7 +161,7 @@ button {
   color: white;
   text-shadow: 3px 0 black, -3px 0 black, 0 3px black, 0 -3px black, 2px 2px black, -2px -2px black, 2px -2px black, -2px 2px black;
   font-weight: bold;
-  font-size: 250%;
+  font-size: clamp(220%, 3vw, 270%);
   position: relative;
   top: -105%;
   display: table;
@@ -82,6 +170,120 @@ button {
 
 .colorSelected {
     border-top: 1em solid color-mix(in srgb, transparent 60%, black);
+}
+
+/* Edition tools */
+
+#edition-tools {
+    position: absolute;
+    top: 7rem;
+    right: -18rem;
+
+    display: none;
+    flex-direction: column;
+
+    background-color: white;
+    border-radius: 0 0 0 10px;
+    width: 18rem;
+
+    transition: right 0.4s ease;
+}
+
+#edition-tools.open {
+    right: 0;
+}
+
+#edition-tools #edition-tools__toggle {
+    background-color: white;
+    border-radius: 10px 0 0 10px;
+    top: 0;
+    margin: 0;
+    font-size: 1rem;
+}
+
+#edition-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#edition-tools details {
+    border: 1px solid #bbb;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+#edition-tools .size-adjusted:open {
+    padding-bottom: 0;
+}
+
+#edition-tools details summary {
+    font-size: 1.2rem;
+    border-radius: 10px;
+    background-color: #e5e5e5;
+    margin: -11px;
+    padding: 10px;
+}
+
+#edition-tools details:open > summary {
+    border-radius: 10px 10px 0 0;
+}
+
+.number-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 1px;
+    box-sizing: border-box;
+}
+
+.number-input * {
+    flex: 1 1 0;
+    width: 100%;
+}
+
+.number-input input {
+    border: 1px solid #888;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-family: "Fredoka", serif
+}
+
+#gain-default {
+    margin-top: 1.5rem;
+}
+
+.edit-button {
+    background-color: #e5e5e5;
+    border: none;
+    border-radius: 10px;
+
+    padding: 8px 12px;
+    margin: 10px 0;
+    width: 100%;
+
+    font-family: "Fredoka", serif;
+
+    transition: background .2s ease-in-out, color .2s ease-in-out;
+}
+
+details .edit-button {
+    margin: 0;
+}
+
+
+.edit-button:hover {
+    background-color: #888;
+    color: white;
+}
+
+#centerButton {
+    font-size: 1.2rem;
+    box-sizing: border-box;
 }
 
 /* Hover info panel */
@@ -120,6 +322,26 @@ button {
 
 #child-stats {
     display: none;
+}
+
+/* Edition Info - Cursor position and node count */
+
+#edition-info {
+    position: absolute;
+    top: 2.7rem;
+    left: 10px;
+    padding: 8px 12px;
+
+    color: white;
+    text-shadow: 4px 0 black, -4px 0 black, 0 4px black, 0 -4px black, 3px 3px black, -3px -3px black, 3px -3px black, -3px 3px black;
+    font-weight: bold;
+    font-size: 1.2rem;
+
+    pointer-events: none;
+}
+
+#edition-info * {
+    margin: 0.8rem 0;
 }
 
 /* Replay Menu */
@@ -168,36 +390,71 @@ button {
     display: none;
 }
 
-#turn-selector__range {
-    width: 100%;
-}
-
-#turn-selector__range::-moz-range-track, #turn-selector::-webkit-slider-runnable-track {
-    height: 100%;
-    border: none;
-    border-radius: 0;
-    background-color: transparent;
-}
-
-#turn-selector__range::-moz-range-thumb, #turn-selector::-webkit-slider-thumb {
-    width: 1em;
-    height: 1em;
-    border: none;
-    border-radius: 0;
-    background-color: blue;
-}
-
-.selector {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
+.turn-button {
     background-color: white;
+    border: none;
     border-radius: 10px;
-    padding: 10px;
-    padding-bottom: 20px;
+
+    margin: 8px clamp(2px, 0.3vw, 8px);
+    width: clamp(2.5rem, 3vw, 3rem);
+    height: clamp(2.5rem, 3vw, 3rem);
+
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    transition: margin 0.1s ease-out;
+}
+
+.turn-button:hover {
+    margin: 4px clamp(2px, 0.3vw, 8px);
+}
+
+
+#turn-selector__range {
+    /* Appearance reset */
+    -webkit-appearance: none;
+    background: white;
+
+    width: 100%;
+    height: 10px;
+    outline: none;
+    border-radius: 15px;
+
+    /* Fill bar */
+    background-image: linear-gradient(#b3f0fe, #b3f0fe);
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+}
+
+#turn-selector__range::-moz-range-thumb {
+    /* Appearance reset */
+    -webkit-appearance: none;
+
+    width: 15px;
+    height: 15px;
+    margin-top: 0;
+
+    background: #6d8788;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+/* NOTE(daif): si c'est dupliqué, c'est parce que le parser CSS de Chrome est
+ * codé avec cul. Il refuse de reconnaitre la règle si on OSE écrire une virgule
+ * pour mettre plusieurs règles ensemble. */
+#turn-selector__range::-webkit-slider-thumb {
+    /* Appearance reset */
+    -webkit-appearance: none;
+
+    width: 15px;
+    height: 15px;
+    margin-top: 0;
+
+    background: #6d8788;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
 }
 
 .error {
@@ -205,17 +462,78 @@ button {
   overflow-wrap: break-all;
 }
 
-#dump-selector {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+/* === Dump selector === */
 
+#dump-selector {
     background-color: white;
     border-radius: 10px;
     padding: 10px;
-    padding-bottom: 20px;
+    width: 21rem;
+    box-sizing: border-box;
+}
+
+#dump-selector__drop {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    position: relative;
+    padding: 20px;
+    cursor: pointer;
+
+    border: 2px dashed #555;
+    transition: background .2s ease-in-out;
+}
+
+#dump-selector__drop:hover {
+    background: #e5e5e5;
+}
+
+#dump-selector__drop.drag-active {
+    background-color: #888;
+    color: white;
+}
+
+input[type="file"] {
+    font-family: "Fredoka";
+    padding: 8px 12px;
+    border: 1px solid #888;
+    background-color: white;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+input[type="file"]::file-selector-button {
+    font-family: "Fredoka";
+    border: none;
+    padding: 8px 12px;
+    background-color: #e5e5e5;
+    transition: background .2s ease-in-out, color .2s ease-in-out;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #888;
+    color: white;
+}
+
+#dump-selector__submit {
+    border: none;
+    width: 100%;
+
+    margin-top: 10px;
+    padding: 10px 0;
+    box-sizing: border-box;
+
+    font-family: "Fredoka";
+    background-color: #dfdfdf;
+    transition: background .2s ease-in-out;
+}
+
+#dump-selector__submit:hover {
+    background-color: #888;
+    color: white;
 }
 
 /* === Metadata logs menu === */
@@ -245,15 +563,61 @@ button {
     margin-right: 0;
 }
 
-#metadata-toggle {
+.tab-toggle {
     background-color: white;
     border: none;
     border-radius: 0 0 0 10px;
     position: absolute;
 
-    width: 3em;
-    height: 3em;
-    left: -3em;
+    width: clamp(2.5rem, 3vw, 3rem);
+    height: clamp(2.5rem, 3vw, 3rem);
+    left: clamp(-3rem, -3vw, -2.5rem);
+
+    text-align: left;
+    padding-left: 17px;
+
+    transition: width 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                left 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tab-toggle i {
+    margin-left: 0;
+}
+
+.tab-toggle:hover {
+    width: clamp(3.5rem, 3.5vw, 4rem);
+    left: clamp(-4rem, -3.5vw, -3.5rem);
+}
+
+.open .tab-toggle:hover {
+    width: clamp(2.5rem, 3vw, 3rem);
+    left: clamp(-3rem, -3vw, -2.5rem);
+}
+
+.open .tab-toggle:hover i {
+    animation: 1s look-left infinite;
+}
+
+@keyframes look-left {
+    0% {
+        margin-left: 0;
+    }
+    
+    25% {
+        margin-left: 7px;
+    }
+
+    50% {
+        margin-left: 0;
+    }
+
+    75% {
+        margin-left: 7px;
+    }
+
+    100% {
+        margin-left: 0;
+    }
 }
 
 #logs-content {
@@ -320,20 +684,33 @@ button {
     width: fit-content;
     padding: 0px 20px;
 
-    background-color: white;
     border-radius: 0 0 10px 10px;
     z-index: 1;
+    font-size: 1.8em;
 }
 
 #game-score span {
     font-size: 1.4em;
     font-weight: bold;
-    margin: 10px;
+    margin: 10px 0.5em;
+    text-shadow: 5px 0 black, -5px 0 black, 0 5px black, 0 -5px black, 4px 4px black, -4px -4px black, 4px -4px black, -4px 4px black;
 }
 
-.score-bar {
-    width: 5em;
-    height: 2em;
+#score-bar {
+    display: flex;
+    width: 10em;
+    height: 1.35em;
+
+    box-sizing: border-box;
+    border: 5px solid black;
+    border-radius: 0.6em;
+
+    overflow: hidden;
+}
+
+.score-bar__component {
+    width: 50%;
+    height: 100%;
 }
 
 #score-bar__player-1 {
@@ -346,9 +723,9 @@ button {
 
 #score-recap {
     position: absolute;
-    top: 0;
+    top: 1.1em;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-54%);
 
     background-color: white;
     border-radius: 10px;
@@ -363,7 +740,7 @@ button {
 }
 
 #score-recap.visible {
-    top: 3.6em;
+    top: 4.5em;
     opacity: 100;
 }
 
@@ -375,4 +752,44 @@ button {
 
     font-size: 2em;
     color: white;
+}
+
+/* === Warning box === */
+
+#warning-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background-color: white;
+    border-radius: 10px;
+
+    width: 20%;
+    padding: 15px;
+}
+
+#warning-box h2 {
+    text-align: center;
+    color: #F2830D;
+}
+
+#warning-box__close {
+    background: transparent;
+    border: none;
+    position: absolute;
+    right: 1rem;
+    font-size: 1.2rem;
+}
+
+#box-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
 }

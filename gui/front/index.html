@@ -8,10 +8,125 @@
   </head>
   <body>
     <script type="module" src="/src/main.ts"></script>
-    <div id="dump-selector">
-      <p>Choisis un fichier de dump</p>
-      <input type="file" id="dump-selector__input" accept=".toml"></input>
+
+    <!-- Nav bar. Mainly used with the editor -->
+    <nav>
+      <div>
+        <button id="backButton" class="menu-button">
+          <i class="fa-solid fa-house"></i>
+        </button>
+        <button id="helpButton" class="menu-button">
+          <i class="fa-solid fa-question"></i>
+        </button>
+      </div>
+      <div class="edition-menu" id="edition-menu">
+        <button id="nodeButton" class="menu-button">
+          <i class="fa-regular fa-pen-to-square"></i>
+        </button>
+        <button id="trashButton" class="menu-button">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button id="areteButton" class="menu-button">
+          <i class="fa-solid fa-lines-leaning"></i>
+        </button>
+        <button id="moveButton" class="menu-button">
+          <i class="fa-solid fa-up-down-left-right"></i>
+        </button>
+        <button id="exportButton" class="menu-button">
+          <i class="fa-solid fa-download"></i>
+        </button>
+      </div>
+      <div class="colors" id="colors"></div>
+    </nav>
+    <div id="help-container"></div>
+    <div id="edition-info">
+      <div id="coordCursor">
+        <p id="coordCursorInt"></p>
+      </div>
+      <div id="stats">
+        <p id="nodeStats"></p>
+        <p id="edgeStats"></p>
+      </div>
     </div>
+
+    <!-- App Utils - Warning boxes -->
+    <div id="box-overlay">
+      <div id="warning-box">
+        <button id="warning-box__close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;Attention !</h2>
+        <p id="warning-box__content"></p>
+      </div>
+    </div>
+
+    <!-- Edition Utils - Generation forms and map loader -->
+    <div id="edition-tools" class="open">
+      <div id="edition-content">
+        <button id="edition-tools__toggle" class="tab-toggle">
+          <i id="edition-tools__icon" class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button id="centerButton" class="edit-button">
+          Centrer la carte
+        </button>
+        <details open>
+          <summary>Gain par défaut</summary>
+          <div class="number-input" id="gain-default">
+            <label for="gainInput">Gain :</label>
+            <input id="gainInput" type="number" value="0"></input>
+          </div>
+        </details>
+        <details>
+          <summary>Charger une carte</summary>
+          <div id="map-selector">
+            <p>Choisis un fichier de carte</p>
+            <input type="file" id="map-selector__input" accept=".toml"></input>
+          </div>
+        </details>
+        <details class="size-adjusted">
+          <summary>Couleur aléatoire</summary>
+          <div id="random-color-selector">
+            <p>Choisis un interval de couleur (ID)</p>
+            <div id="random-color-selector__error" class="error"></div>
+            <p>
+              <div class="number-input">
+                <label for="random-color-selector__end">Maximum :</label>
+                <input type="number" id="random-color-selector__end" min="0"></input>
+              </div>
+              <div class="number-input">
+                <label for="random-color-selector__begin">Minimum :</label>
+                <input type="number" id="random-color-selector__begin" min="0"></input>
+              </div>
+            </p>
+            <p>
+              <button id="random-color-selector__input" class="edit-button">Go !</button>
+            </p>
+          </div>
+        </details>
+        <details class="size-adjusted">
+          <summary>Gain aléatoire</summary>
+          <div id="random-gain-selector">
+            <p>Choisis un interval de gain</p>
+            <div id="random-gain-selector__error" class="error"></div>
+            <p>
+              <div class="number-input">
+                <label for="random-gain-selector__end">Maximum :</label>
+                <input type="number" id="random-gain-selector__end" min="0"></input>
+              </div>
+              <div class="number-input">
+                <label for="random-gain-selector__begin">Minimum :</label>
+                <input type="number" id="random-gain-selector__begin" min="0"></input>
+              </div>
+            </p>
+            <p>
+              <button id="random-gain-selector__input" class="edit-button">Go !</button>
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Visualizer UI -->
     <div id="replay-menu">
       <div id="map-preview">
         <div id="game-score-container">
@@ -21,8 +136,10 @@
             <span class="player-2">J2 : <span id="score-recap__j2">0</span></span></div>
           <div id="game-score">
             <span class="player-1">J1</span>
-            <div id="score-bar__player-1" class="score-bar"></div>
-            <div id="score-bar__player-2" class="score-bar"></div>
+            <div id="score-bar">
+              <div id="score-bar__player-1" class="score-bar__component"></div>
+              <div id="score-bar__player-2" class="score-bar__component"></div>
+            </div>
             <span class="player-2">J2</span>
           </div>
         </div>
@@ -31,17 +148,17 @@
           <div id="turn-selector">
             <input type="range" id="turn-selector__range" step=1 min=0 max=0></input>
             <div id="turn-selector__controls">
-              <button id="turn-selector__back-btn">Step</button>
-              <button id="turn-selector__play-btn">Play</button>
-              <button id="turn-selector__pause-btn">Pause</button>
-              <button id="turn-selector__step-btn">Step</button>
+              <button id="turn-selector__back-btn" class="turn-button"><i class="fa-solid fa-backward-step"></i></button>
+              <button id="turn-selector__play-btn" class="turn-button"><i class="fa-solid fa-play"></i></button>
+              <button id="turn-selector__pause-btn" class="turn-button"><i class="fa-solid fa-pause"></i></button>
+              <button id="turn-selector__step-btn" class="turn-button"><i class="fa-solid fa-forward-step"></i></button>
             </div>
           </div>
         </div>
       </div>
-
+2px
       <div id="metadata-logs" class="open">
-        <button id="metadata-toggle">
+        <button id="metadata-toggle" class="tab-toggle">
           <i id="metadata-toggle__icon" class="fa-solid fa-arrow-right"></i>
         </button>
         <h1>Logs</h1>
@@ -49,94 +166,7 @@
         </div>
       </div>
     </div>
-    <div class="exit-menu">
-      <button id="backButton">
-        <img
-        src="https://img.icons8.com/?size=256&id=73&format=png"
-        alt="Back" width="24" height="16"/>
-      </button>
-      <button id="helpButton">
-        ?
-      </button>
-      <div id="coordCursor">
-        <p id="coordCursorInt"></p>
-      </div>
-      <div id="stats">
-        <p id="nodeStats"></p>
-        <p id="edgeStats"></p>
-      </div>
-    </div>
-    <div id="help-container">
-    </div>
-    <div class="colors" id="colors">
-    </div>
-    <div class="edition-menu" id="edition-menu">
-      <label for="gainInput">Gain :</label>
-      <input id="gainInput" type="number" value="0"></input>
-      <button id="nodeButton">
-        Édition
-      </button>
-      <button id="trashButton">
-        <img
-        src="https://cdn-icons-png.flaticon.com/512/10319/10319444.png"
-        alt="Suppression" width="24" height="16"/>
-      </button>
-      <button id="areteButton">
-        Corde
-      </button>
-      <button id="moveButton">
-        Déplacement
-      </button>
-      <button id="centerButton">
-        Centrer
-      </button>
-      <button id="exportButton">
-        Exporter
-      </button>
-      <button id="loadButton">
-        Charger
-      </button>
-      <button id="randomColorButton">
-        Couleur aléatoire
-      </button>
-      <button id="randomGainButton">
-        Gain aléatoire
-      </button>
-    </div>
-    <div id="map-selector" class="selector">
-      <p>Choisis un fichier de carte</p>
-      <input type="file" id="map-selector__input" accept=".toml"></input>
-    </div>
-    <div id="random-gain-selector" class="selector">
-      <p>Choisis un interval de gain</p>
-      <div id="random-gain-selector__error" class="error"></div>
-      <p>
-        <label for="random-gain-selector__begin">Minimum :</label>
-        <input type="number" id="random-gain-selector__begin" min="0"></input>
-        <label for="random-gain-selector__end">Maximum :</label>
-        <input type="number" id="random-gain-selector__end" min="0"></input>
-      </p>
-      <p>
-        <button id="random-gain-selector__input">Go !</button>
-      </p>
-    </div>
-    <div id="random-color-selector" class="selector">
-      <p>Choisis un interval de couleur (ID)</p>
-      <div id="random-color-selector__error" class="error"></div>
-      <p>
-        <label for="random-color-selector__begin">Minimum :</label>
-        <input type="number" id="random-color-selector__begin" min="0"></input>
-        <label for="random-color-selector__end">Maximum :</label>
-        <input type="number" id="random-color-selector__end" min="0"></input>
-      </p>
-      <p>
-        <button id="random-color-selector__input">Go !</button>
-      </p>
-    </div>
-    <div class="main-menu">
-      <input id="editorButton" class="editor-button" type="button" value="Editeur"/>
-      <input id="visualizerButton" class="visualizer-button" type="button" value="Visualiseur"/>
-    </div>
+
     <div id="node-info-hover">
       <div id="node-stats">
         <div class="info-title">Noeud</div>
@@ -155,6 +185,21 @@
         <div class="info-title">Arête</div>
         <div class="edge-stats--info">ID :<span id="edge-stats--id"></span></div>
         <div class="edge-stats--info">Couleur :<img id="edge-stats--color"></img> (ID :&nbsp;<span id="edge-stats--color-id"></span>)</div>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div class="main-menu">
+      <h1 id="main-title">Prologin 2025</h1>
+      <div id="main-menu__btn-container">
+        <form id="dump-selector">
+          <label for="dump-selector__input" id="dump-selector__drop">
+            <span>Faites glisser un fichier TOML</span>
+            ou
+            <input type="file" id="dump-selector__input" accept=".toml"></input>
+          </label>
+        </form>
+        <button id="editorButton" class="main-menu__button" />Créer une nouvelle carte</button>
       </div>
     </div>
   </body>

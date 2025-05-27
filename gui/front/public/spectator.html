@@ -3,10 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
     <title>Front Finale 2025</title>
   </head>
   <body>
     <script type="module" src="/src/spectator/main.ts"></script>
+
+    <div id="edition-info">
+      <div id="coordCursor">
+        <p id="coordCursorInt"></p>
+      </div>
+    </div>
+
+    <!-- App Utils - Warning boxes -->
+    <div id="box-overlay">
+      <div id="warning-box">
+        <button id="warning-box__close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;Attention !</h2>
+        <p id="warning-box__content"></p>
+      </div>
+    </div>
+
+    <!-- Visualizer UI -->
     <div id="replay-menu">
       <div id="map-preview">
         <div id="game-score-container">
@@ -16,8 +36,10 @@
             <span class="player-2">J2 : <span id="score-recap__j2">0</span></span></div>
           <div id="game-score">
             <span class="player-1">J1</span>
-            <div id="score-bar__player-1" class="score-bar"></div>
-            <div id="score-bar__player-2" class="score-bar"></div>
+            <div id="score-bar">
+              <div id="score-bar__player-1" class="score-bar__component"></div>
+              <div id="score-bar__player-2" class="score-bar__component"></div>
+            </div>
             <span class="player-2">J2</span>
           </div>
         </div>
@@ -26,17 +48,17 @@
           <div id="turn-selector">
             <input type="range" id="turn-selector__range" step=1 min=0 max=0></input>
             <div id="turn-selector__controls">
-              <button id="turn-selector__back-btn">Step</button>
-              <button id="turn-selector__play-btn">Play</button>
-              <button id="turn-selector__pause-btn">Pause</button>
-              <button id="turn-selector__step-btn">Step</button>
+              <button id="turn-selector__back-btn" class="turn-button"><i class="fa-solid fa-backward-step"></i></button>
+              <button id="turn-selector__play-btn" class="turn-button"><i class="fa-solid fa-play"></i></button>
+              <button id="turn-selector__pause-btn" class="turn-button"><i class="fa-solid fa-pause"></i></button>
+              <button id="turn-selector__step-btn" class="turn-button"><i class="fa-solid fa-forward-step"></i></button>
             </div>
           </div>
         </div>
       </div>
-
+2px
       <div id="metadata-logs" class="open">
-        <button id="metadata-toggle">
+        <button id="metadata-toggle" class="tab-toggle">
           <i id="metadata-toggle__icon" class="fa-solid fa-arrow-right"></i>
         </button>
         <h1>Logs</h1>
@@ -44,11 +66,7 @@
         </div>
       </div>
     </div>
-    <div class="exit-menu">
-      <div id="coordCursor">
-        <p id="coordCursorInt"></p>
-      </div>
-    </div>
+
     <div id="node-info-hover">
       <div id="node-stats">
         <div class="info-title">Noeud</div>
@@ -69,5 +87,6 @@
         <div class="edge-stats--info">Couleur :<img id="edge-stats--color"></img> (ID :&nbsp;<span id="edge-stats--color-id"></span>)</div>
       </div>
     </div>
+
   </body>
 </html>
