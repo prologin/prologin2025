@@ -63,11 +63,12 @@ enum:
     enum_name: erreur
     enum_summary: "Erreurs possibles après avoir effectué une action"
     enum_field:
-      - [ok, "L'action a été effectuée avec succès"]
-      - [deja_capture, "Cet arête a déjà été capturé"]
-      - [a_deja_joue, "Vous avez déjà capturé pendant ce tour"]
-      - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer"]
-      - [arete_invalide, "L'arête est invalide : elle ne peut pas être prise ou n'existe pas"]
+      - [ok, "L'action a été effectuée avec succès."]
+      - [deja_capture, "Cet arête a déjà été capturé."]
+      - [a_deja_joue, "Vous avez déjà capturé pendant ce tour."]
+      - [couleur_invalide, "La couleur de l'arête ne correspond pas à une des couleurs à jouer."]
+      - [arete_invalide, "L'arête est invalide : elle ne peut pas être prise ou n'existe pas."]
+      - [position_invalide, "La position est à l'extérieur de la carte."]
   -
     enum_name: appartenance
     enum_summary: "Appartenance d'une arrête"
@@ -100,7 +101,7 @@ struct:
     str_summary: "Information d'un nœud"
     str_tuple: no
     str_field:
-      - [id_noeud, int, "Identifiant du nœud"]
+      - [id_noeud, int, "Identifiant du nœud, -1 si le nœud n'existe pas"]
       - [pos, position, "Position du nœud"]
       - [couleur_noeud, int, "Couleur de l'iceberg"]
       - [id_repr, int, "Identifiant du représentant"] # permet juste de vérifier si deux noeuds appartiennent au même super-noeud
@@ -110,9 +111,9 @@ struct:
     str_summary: "Information d'une arête"
     str_tuple: no
     str_field:
-      - [id_arete, int, "Identifiant de l'arête"]
-      - [bout_0, int, "Identifiant du noeud du bout 0 de l'arête"]
-      - [bout_1, int, "Identifiant du noeud du bout 1 de l'arête"]
+      - [id_arete, int, "Identifiant de l'arête, -1 si l'arête n'existe pas"]
+      - [bout_0, int, "Identifiant du nœud du bout 0 de l'arête"]
+      - [bout_1, int, "Identifiant du nœud du bout 1 de l'arête"]
       - [couleur_arete, int, "Couleur de l'arête"]
       - [proprietaire, appartenance, "Propriétaire de l'arête"]
   -
@@ -130,19 +131,12 @@ struct:
       - [couleur_0, int, "Couleur 0"]
       - [couleur_1, int, "Couleur 1"]
   -
-    str_name: tour_adverse
-    str_summary: "Informations quant au tour du joueur adverse"
-    str_tuple: no
-    str_field:
-      - [aretes_capturees, arete array, "Liste des arêtes capturées par l'adversaire"]
-      - [noeuds_fusionnes, int array, "Liste des indentifiants des nœuds qui ont été fusionnés pendant le tour adverse"] # On récupère les "nouveaux" noeuds en appelant info_noeud sur un noeud supprimé
-  -
     str_name: action_hist
     str_summary: "Un coup"
     str_tuple: yes
     str_field:
-      - [joueur, int, "Joueur ayant effectué le coup"]
-      - [arete_id, int, "Identifiant de l'arête ayant été capturée"]
+      - [joueur, int, "Joueur ayant effectué le coup."]
+      - [arete_id, int, "Identifiant de l'arête ayant été capturée."]
   -
     str_name: fusion
     str_summary: "Description d'une fusion"
@@ -151,7 +145,7 @@ struct:
       - [tour, int, "Tour de la fusion, -1 s'il n'y a jamais eu de fusion"]
       - [joueur_fusion, int, "Joueur ayant provoqué la fusion, -1 s'il n'y a jamais eu de fusion"]
       - [repr, int, "Reprentant de l'iceberg, -1 s'il n'y a jamais eu de fusion"]
-      - [noeuds_fusion, int array, "Identifiants des noeuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
+      - [noeuds_fusion, int array, "Identifiants des nœuds ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
       - [aretes_fusion, int array, "Identifiants des arêtes ayant été fusionnés, vide s'il n'y a jamais eu de fusion"]
 
 
@@ -188,7 +182,8 @@ function:
     fct_arg: []
   -
     fct_name: info_couleur_a_jouer
-    fct_summary: "Renvoie les deux couleurs à jouer."
+    fct_summary: "Renvoie les deux couleurs à jouer.
+                  Renvoie (-1, -1) si toutes les couleurs sont jouable."
     fct_ret_type: paire_couleurs
     fct_arg: []
   -
@@ -200,7 +195,7 @@ function:
       - [joueur, int, "Identifiant du joueur"]
   -
     fct_name: info_fusion
-    fct_summary: "Renvoie la précédente fusion"
+    fct_summary: "Renvoie la précédente fusion."
     fct_ret_type: fusion
     fct_arg: []
 
@@ -233,32 +228,35 @@ function:
 # Utilitaire
   -
     fct_name: constante_k
-    fct_summary: "Renvoie un nombre pseudo aléatoire."
+    fct_summary: "Renvoie un nombre pseudo aléatoire entre 0 et 42 inclus de manière déterministe."
     fct_ret_type: int
     fct_arg: []
   -
     fct_name: est_un_cycle
-    fct_summary: "Renvoie si une liste de noeuds forme un cycle. Il faut que les noeuds soient voisins."
+    fct_summary: "Renvoie si une liste de nœuds forme un cycle.
+                  Il faut que les nœuds soient voisins.
+                  Il n'y a pas besoin de répéter le premier nœud a la fin de la liste."
     fct_ret_type: bool
     fct_arg:
-      - [cycle, int array, "Liste des identifiants des noeuds du cycle"]
+      - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
   -
     fct_name: dans_cycle
-    fct_summary: "Renvoie si un noeud est à l'intérieur ou fait partie d'un cycle."
+    fct_summary: "Renvoie si un nœud est à l'intérieur ou fait partie d'un cycle."
     fct_ret_type: bool
     fct_arg:
-      - [n, int, "identifiant du noeud"]
-      - [cycle, int array, "Liste des identifiants des noeuds du cycle"]
+      - [n, int, "identifiant du nœud"]
+      - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
   -
     fct_name: dehors_cycle
-    fct_summary: "Renvoie si un noeud est à l'extérieur d'un cycle."
+    fct_summary: "Renvoie si un nœud est à l'extérieur d'un cycle et ne fait parti du cycle."
     fct_ret_type: bool
     fct_arg:
-      - [n, int, "identifiant du noeud"]
-      - [cycle, int array, "Liste des identifiants des noeuds du cycle"]
+      - [n, int, "identifiant du nœud"]
+      - [cycle, int array, "Liste des identifiants des nœuds du cycle"]
   -
     fct_name: aretes_libres
-    fct_summary: "Renvoie la liste des arêtes libres."
+    fct_summary: "Renvoie la liste des arêtes libres.
+                  Renvoie une liste vide si aucune arête n'est libre."
     fct_ret_type: arete array
     fct_arg: []
   -
