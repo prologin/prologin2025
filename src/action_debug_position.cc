@@ -10,7 +10,7 @@ int ActionDebugPosition::check(const GameState& st) const
         caillou_ != CAILLOU_VERT)
         return COULEUR_INVALIDE;
     if (pos_.x < X_MIN || pos_.x > X_MAX || pos_.y < Y_MIN || pos_.y > Y_MAX)
-        return NOEUD_INVALIDE; //TODO change to POSITION_INVALIDE
+        return POSITION_INVALIDE;
     return OK;
 }
 
