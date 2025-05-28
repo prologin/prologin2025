@@ -1,17 +1,14 @@
 import { COLOR_MAP } from "../resources.ts";
 import { TourMetadata } from "../data/types.ts";
 
+const OPEN_LOGS_COOKIE = "dump.player.logs-open";
+
 let logsPanel: HTMLElement;
 let closeBtn: HTMLElement;
 let closeIcon: HTMLElement;
 let logsContent: HTMLElement;
 
 let isOpen = true;
-const clickCallback = () => {
-  isOpen = !isOpen;
-  closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
-  logsPanel.className = isOpen ? "open" : "";
-};
 
 export function initLogsTab() {
   logsPanel = document.getElementById("metadata-logs") as HTMLElement;
@@ -19,8 +16,25 @@ export function initLogsTab() {
   closeIcon = document.getElementById("metadata-toggle__icon") as HTMLElement;
   logsContent = document.getElementById("logs-content") as HTMLElement;
 
-  closeBtn.removeEventListener("click", clickCallback);
-  closeBtn.addEventListener("click", clickCallback);
+  closeBtn.addEventListener("click", toggleLogs);
+  const cookies = ("; " + document.cookie).split("; " + OPEN_LOGS_COOKIE + "=");
+  if (cookies.length === 2) {
+    const val = cookies.pop()?.split(";").shift();
+    if (val !== "true") {
+      toggleLogs();
+    }
+  } else {
+    const date = new Date(Date.now() + 365 * 24 * 60 * 60000);
+    document.cookie = OPEN_LOGS_COOKIE + "=" + isOpen + "; expires=" + date.toUTCString() + "; path=/";
+  }
+}
+
+function toggleLogs() {
+  isOpen = !isOpen;
+  closeIcon.className = "fa-solid " + (isOpen ? "fa-arrow-right" : "fa-bars");
+  logsPanel.className = isOpen ? "open" : "";
+  const date = new Date(Date.now() + 365 * 24 * 60 * 60000);
+  document.cookie = OPEN_LOGS_COOKIE + "=" + isOpen + "; expires=" + date.toUTCString() + "; path=/";
 }
 
 export function clearLogs() {
