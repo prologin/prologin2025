@@ -42,6 +42,7 @@ class ApiTestSanteny : public ::testing::Test {
         }
 
         auto st = std::make_unique<GameState>(players, maps);
+        st->tour = 0;
         api = std::make_unique<Api>(std::move(st), players[0]);
     }
 
