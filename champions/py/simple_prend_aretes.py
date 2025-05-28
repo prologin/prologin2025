@@ -12,7 +12,7 @@ def partie_init():
 def jouer_tour():
     print("TOUR")
     print ("Tour n =", tour_actuel())
-    aretes = aretes_a_jouer(info_couleur_a_jouer())
+    aretes = aretes_a_jouer(info_couleurs_a_jouer())
     if len(aretes) == 0:
         print("Pas d'arretes")
         return

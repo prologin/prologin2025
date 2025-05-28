@@ -13,7 +13,7 @@ let partie_init () : unit =
 let jouer_tour () : unit =
 (** Fonction appelée à chaque tour. *)
     Printf.printf "TOUR\n";
-    let couleurs = info_couleur_a_jouer() in
+    let couleurs = info_couleurs_a_jouer() in
     let aretes = aretes_a_jouer(couleurs) in
     if Array.length aretes > 0 then
         let resultat = capturer_arete aretes.(0).id_arete in

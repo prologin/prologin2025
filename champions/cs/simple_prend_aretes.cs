@@ -14,7 +14,7 @@ namespace Champion {
         void JouerTour()
         {
             Console.WriteLine("TOUR");
-            Arete[] aretes = Api.AretesAJouer(Api.InfoCouleurAJouer());
+            Arete[] aretes = Api.AretesAJouer(Api.InfoCouleursAJouer());
             if (aretes.Length == 0)
                 return;
             Api.CapturerArete(aretes[0].IdArete);

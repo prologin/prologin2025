@@ -21,7 +21,7 @@ jouer_tour = do
     printf "TOUR joueur=%d, tour=%d\n" joueur tour
     let pos = Position tour joueur
     debug_position pos Caillou_bleu
-    aretes <- aretes_a_jouer =<< info_couleur_a_jouer
+    aretes <- aretes_a_jouer =<< info_couleurs_a_jouer
     if null aretes
         then putStrLn "0 arete"
         else do

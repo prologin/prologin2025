@@ -1,6 +1,6 @@
-#include "api.h"
-
 #include <stdio.h>
+
+#include "api.h"
 
 // Fonction appelée au début de la partie.
 void partie_init(void)
@@ -13,9 +13,9 @@ void partie_init(void)
 void jouer_tour(void)
 {
     printf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
-    position pos = {tour_actuel(), moi()};
+    position pos = { tour_actuel(), moi() };
     debug_position(pos, CAILLOU_BLEU);
-    arete_array aretes = aretes_a_jouer(info_couleur_a_jouer());
+    arete_array aretes = aretes_a_jouer(info_couleurs_a_jouer());
     if (aretes.length == 0)
     {
         printf("0 arete\n");

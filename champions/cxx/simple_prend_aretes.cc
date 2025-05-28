@@ -15,7 +15,7 @@ void jouer_tour()
     std::cout << "TOUR" << std::endl;
     position p = {tour_actuel(), 0};
     debug_position(p, CAILLOU_JAUNE);
-    std::vector<arete> aretes = aretes_a_jouer(info_couleur_a_jouer());
+    std::vector<arete> aretes = aretes_a_jouer(info_couleurs_a_jouer());
     if (aretes.size() == 0)
     {
         std::cout << "Pas d'arete" << std::endl;

@@ -15,7 +15,7 @@ function jouer_tour()
     echo sprintf("TOUR joueur=%d, tour=%d\n", moi(), tour_actuel());
     $pos = array('tour' => tour_actuel(), 'joueur' => moi());
     debug_position($pos, CAILLOU_BLEU);
-    $aretes = aretes_a_jouer(info_couleur_a_jouer());
+    $aretes = aretes_a_jouer(info_couleurs_a_jouer());
 
     if (count($aretes) == 0) {
         echo "0 arete\n";
