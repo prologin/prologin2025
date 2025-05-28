@@ -51,7 +51,7 @@ constant:
     cst_val: 1
     cst_comment: "Nombre minimal de couleurs"
   -
-    cst_name: NBR_MAX_SAUT
+    cst_name: NBR_MAX_SAUTS
     cst_val: 3
     cst_comment: "Nombre maximal de tours sautés"
 

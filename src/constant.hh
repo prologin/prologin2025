@@ -38,7 +38,7 @@
 #define NBR_MIN_COULEURS 1
 
 /// Nombre maximal de tours sautés
-#define NBR_MAX_SAUT 3
+#define NBR_MAX_SAUTS 3
 
 
 /// Erreurs possibles après avoir effectué une action
