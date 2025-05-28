@@ -33,6 +33,11 @@ html, body {
   background-color: var(--background-color-bis);
   border: transparent;
   border-radius: 0;
+
+}
+
+.navbar-default .container {
+  display: block;
 }
 
 .table-striped > tbody > tr:nth-of-type(odd) {
