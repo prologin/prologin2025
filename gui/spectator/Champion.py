@@ -11,6 +11,7 @@ log = logging.getLogger("champion")
 def partie_init():
     loop.run_until_complete(start_server())
     log.info("Spectator started!")
+    loop.run_until_complete(next_turn(dump_tour_actuel()))
 
 
 def jouer_tour():

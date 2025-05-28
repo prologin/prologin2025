@@ -15,7 +15,7 @@ let currentVisualizer: Visualizer;
 
 export let clearSliderListeners = () => {};
 
-export async function initSlider(nbTours: number, visualizer: Visualizer, fetchTurnMethod: (_: number) => Promise<Tour>) {
+export async function initSlider(fetchNbTurn: () => Promise<number>, visualizer: Visualizer, fetchTurnMethod: (_: number) => Promise<Tour>) {
   turnContainer = document.getElementById("turn-selector") as HTMLElement;
 
   turnSelector = document.getElementById("turn-selector__range") as HTMLInputElement;
@@ -24,24 +24,30 @@ export async function initSlider(nbTours: number, visualizer: Visualizer, fetchT
   stepButton = document.getElementById("turn-selector__step-btn") as HTMLButtonElement;
   backButton = document.getElementById("turn-selector__back-btn") as HTMLButtonElement;
 
-  turnSelector.setAttribute("max", nbTours.toString());
+  turnSelector.setAttribute("max", (await fetchNbTurn() - 1).toString());
   currentVisualizer = visualizer;
 
   currentVisualizer.draw();
 
   const setTurn = async (value: number) => {
+    const nbTurn = await fetchNbTurn() - 1;
+    if (nbTurn !== parseInt(turnSelector.max))
+      turnSelector.setAttribute("max", nbTurn.toString());
+
     const map = (await fetchTurnMethod(value - 1)).map!;
     currentVisualizer.clearMap();
     currentVisualizer.loadMap(map);
     currentVisualizer.draw();
-    turnSelector.style.backgroundSize = (value / nbTours) * 100 + "% 100%";
+
+    turnSelector.value = value.toString();
+    turnSelector.style.backgroundSize = (value / nbTurn) * 100 + "% 100%";
   };
 
   const stepTurn = async () => {
     const val = parseInt(turnSelector.value) + 1;
-    turnSelector.value = val.toString();
+    const nbTurn = await fetchNbTurn() - 1;
 
-    if (val === nbTours) {
+    if (val === nbTurn) {
       playButton.style.display = "block";
       pauseButton.style.display = "none";
       clearInterval(interval);
