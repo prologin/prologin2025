@@ -456,7 +456,11 @@ details .edit-button {
     transition: margin 0.1s ease-out;
 }
 
-.turn-button:hover {
+.turn-button[disabled] {
+    cursor: not-allowed;
+}
+
+.turn-button:not([disabled]):hover {
     margin: 4px clamp(2px, 0.3vw, 8px);
 }
 

@@ -41,6 +41,19 @@ export async function initSlider(fetchNbTurn: () => Promise<number>, visualizer:
 
     turnSelector.value = value.toString();
     turnSelector.style.backgroundSize = (value / nbTurn) * 100 + "% 100%";
+
+    if (value === parseInt(turnSelector.min)) {
+      backButton.disabled = true;
+      stepButton.disabled = false;
+    }
+    else if (value === parseInt(turnSelector.max)) {
+      stepButton.disabled = true;
+      backButton.disabled = false;
+    }
+    else {
+      backButton.disabled = false;
+      stepButton.disabled = false;
+    }
   };
 
   const stepTurn = async () => {
