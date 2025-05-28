@@ -170,7 +170,7 @@ export class Editor extends Visualizer {
     nodeStats.innerText =
       "Nœuds : "+ this.mapData.nodes.length + " ("+
       (Visualizer.MAX_NODES - this.mapData.nodes.length) +" dispo.)";
-    edgeStats.innerText = "Cordes : " + this.master.allAretes.children.length;
+    edgeStats.innerText = "Arêtes : " + this.master.allAretes.children.length;
   }
 
 

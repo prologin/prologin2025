@@ -47,9 +47,9 @@ export function addLogEntry(nbTour: number, data: TourMetadata) {
 
 
   if (data.aretePrise !== -1)
-    entry += `<p>Le <em class="player-${data.joueur}">joueur ${data.joueur}</em> a sélectionné <button class="edge-btn" data-id="${data.aretePrise}">l'arête ${data.aretePrise}</button></p>`;
+    entry += `<p>Le <em class="player-${data.joueur}">joueur ${data.joueur}</em> a capturé <button class="edge-btn" data-id="${data.aretePrise}">l'arête ${data.aretePrise}</button></p>`;
   else
-    entry += `<p>Le <em class="player-${data.joueur}">joueur ${data.joueur}</em> n'a pas pu jouer.`;
+    entry += `<p>Le <em class="player-${data.joueur}">joueur ${data.joueur}</em> n'a pas joué.`;
 
   if (data.couleur1 === -1 && data.couleur2 === -1)
     entry += "<p>Toutes les couleurs peuvent être jouées au prochain tour.</p>";
@@ -66,7 +66,7 @@ export function addLogEntry(nbTour: number, data: TourMetadata) {
       </ul>`;
 
   if (data.noeudsFusionnes.noeuds != null)
-    entry += `<p>Les noeuds ${data.noeudsFusionnes.noeuds.join(", ")} ont été fusionnés sous le noeud ${data.noeudsFusionnes.representant}.`;
+    entry += `<p>Les noeuds ${data.noeudsFusionnes.noeuds.join(", ")} ont été contractés sous un iceberg de représentant ${data.noeudsFusionnes.representant}.`;
 
   entry += "</div>";
 
