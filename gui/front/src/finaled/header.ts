@@ -1,35 +1,39 @@
 import "./theme.css";
 
-function setThemeDark() {
+function setThemeDark(btn: HTMLElement) {
   localStorage.theme = "dark";
   document.body.classList.add("dark");
+  btn.innerHTML = "<i class=\"fa-solid fa-sun\"></i> Changer thème";
 }
 
-function setThemeLight() {
+function setThemeLight(btn: HTMLElement) {
   localStorage.theme = "light";
   document.body.classList.remove("dark");
+  btn.innerHTML = "<i class=\"fa-solid fa-moon\"></i> Changer thème";
 }
 
-function changeTheme() {
+function changeTheme(btn: HTMLElement) {
   if (localStorage.theme === "dark") {
-    setThemeLight();
+    setThemeLight(btn);
   } else {
-    setThemeDark();
+    setThemeDark(btn);
   }
 }
 
 function main() {
   const darkTheme = localStorage.theme === "dark";
-  if (darkTheme) {
-    setThemeDark();
-  }
   const navbar = document.querySelector(".navbar-nav") as HTMLElement;
   navbar.innerHTML += `<li><a>${darkTheme ? "<i class=\"fa-solid fa-sun\"></i>" : "<i class=\"fa-solid fa-moon\"></i>"} Changer thème</a></li>`;
 
-  const button = navbar.getElementsByTagName("a")[4];
-  button.addEventListener("click", function () {
-    changeTheme();
+  const buttons = navbar.getElementsByTagName("a");
+  const btn = buttons[buttons.length - 1];
+  btn.addEventListener("click", function () {
+    changeTheme(btn);
   });
+
+  if (darkTheme) {
+    setThemeDark(btn);
+  }
 
   const iconContainer = document.querySelector("[role=complementary] h1") as HTMLElement;
   iconContainer.innerHTML = `<img src="${import.meta.env.BASE_URL}img/prologin2025.png" style="width:100%;" />`;
