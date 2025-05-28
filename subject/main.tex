@@ -70,7 +70,7 @@
 \def\pmonth{Mai}
 \def\pyear{2025}
 
-\def\ptitle{\textsc{Lune et loutres}} %% Subject's main title
+\def\ptitle{\textsc{Barbotage Glacé}} %% Subject's main title
 \def\psubtitle{Assemblage macro de molécules d'eau par des mustélidés en pleine étendue d'eau salée} %% Subject's sub title
 
 \def\plogo{img/logo2025.pdf} %% Logo FIXME
@@ -162,6 +162,8 @@ $\bullet$ \underline{\textbf{#1}}
 \input{img/icons}
 \input{img/tikz_settings}
 \input{img/tikz_macros}
+\input{settings}
+\usepackage{lipsum}
 
 \begin{document}
 \pagestyle{empty}
@@ -169,7 +171,7 @@ $\bullet$ \underline{\textbf{#1}}
 
 \lhead[\thepage]{\nouppercase \leftmark}
 \rhead[\textsl{Prologin \pyear{}} --- Sujet de la finale]{\thepage}
-%%\cfoot{\color{red}TOP SECRET//SI//ORCON//NOFORN}
+% \cfoot{\color{red}TOP SECRET//SI//ORCON//NOFORN}
 
 \sethlcolor{black}
 

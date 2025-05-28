@@ -1,9 +1,13 @@
 \tikzset{
     noeud/.style = {draw, circle, inner sep = 0pt, minimum size = 5mm, preaction={fill, white}},
     arete/.style = {draw, patterned edge, shorten >= 10mm, shorten <= 10mm},
-    color0/.style = {pattern=mycheckerboard, pattern color=COLOR0!20},
-    color1/.style = {pattern={Dots[distance=2pt]}, preaction={fill, COLOR1!50}, pattern color=white},
-    color2/.style = {pattern={Dots[distance=2pt]}, pattern color=COLOR2!50},
+    color0/.style = {pattern=mycheckerboard, pattern color=COLOR0!50},
+    color1/.style = {pattern={Dots[distance=2pt]}, preaction={fill, COLOR1!100}, pattern color=white},
+    color2/.style = {pattern={Dots[distance=2pt]}, pattern color=COLOR2!100},
+    joueur1/.style = {draw=JOUEUR1, line width=2pt},
+    joueur2/.style = {draw=JOUEUR2, line width=2pt},
+    iceberg/.style = {draw=none},
+    gain/.style = {font=\scriptsize, color=JOUEUR1},
 }
 \newcommand{\santeny}{
     \node[noeud, color0] (N0) at (1, 3) {};
@@ -64,6 +68,6 @@
 
 \newcommand{\showedgeid}{
     \foreach \i in {0, ..., 17} {
-        \node at (A\i) {\i};
+        \node[font=\scriptsize] at (A\i) {\i};
     }
 }

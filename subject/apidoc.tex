@@ -78,7 +78,7 @@
 \vspace{0.2cm} \\
 
 \noindent \begin{tabular}{lp{11cm}}
-\textbf{Constante:} & NBR\_MAX\_SAUT \\
+\textbf{Constante:} & NBR\_MAX\_SAUTS \\
 \textbf{Valeur:} & 3 \\
 \textbf{Description:} & Nombre maximal de tours sautés \\
 \end{tabular}
@@ -130,7 +130,7 @@ Valeurs~: &
 \end{tabular} \\
 \end{tabular}
 
-
+\newpage
 
 \functitle{position}
 \begin{lst-c++}
@@ -198,6 +198,8 @@ Champs~: &
 \end{tabular} \\
 \end{tabular}
 
+\newpage
+
 \functitle{carte}
 \begin{lst-c++}
 struct carte {
@@ -218,7 +220,7 @@ Champs~: &
 
 \functitle{paire\_couleurs}
 \begin{lst-c++}
-struct paire\_couleurs {
+struct paire_couleurs {
     int couleur_0;
     int couleur_1;
 };
@@ -236,7 +238,7 @@ Champs~: &
 
 \functitle{action\_hist}
 \begin{lst-c++}
-struct action\_hist {
+struct action_hist {
     int joueur;
     int arete_id;
 };
@@ -251,6 +253,8 @@ Champs~: &
     \textsl{arete\_id}~: & Identifiant de l'arête ayant été capturée \\
 \end{tabular} \\
 \end{tabular}
+
+\newpage
 
 \functitle{fusion}
 \begin{lst-c++}
@@ -285,7 +289,7 @@ erreur capturer_arete(int id)
 \end{lst-c++}
 \noindent
 \begin{tabular}[t]{@{\extracolsep{0pt}}>{\bfseries}lp{10cm}}
-Description~: & Capture d'une arête si possible, renvoie une erreur sinon. \\
+Description~: & Capture d'une arête si possible, renvoie une erreur correspondant à l'état de la capture. \\
 Paramètres~: &
 \begin{tabular}[t]{@{\extracolsep{0pt}}ll}
     \textsl{id}~: & Identifiant de l'arête à capturer \\

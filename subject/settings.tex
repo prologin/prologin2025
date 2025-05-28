@@ -1,0 +1,34 @@
+
+\usepackage[framemethod=tikz]{mdframed}
+
+\definecolor{lightred}{HTML}{FF6F59}
+\definecolor{lightblue}{HTML}{779FA1}
+% Important theorem's arguments
+\makeatletter
+\def\mdf@@title{}
+\define@key{mdf}{title}{\def\mdf@@title{#1}}
+\def\mdf@@color{}
+\define@key{mdf}{color}{\def\mdf@@color{#1}}
+
+% Theorem's style
+\mdfdefinestyle{mytheo}{
+    linewidth=1pt,
+    innertopmargin=1.5\baselineskip,
+    innerbottommargin=0.7\baselineskip,
+    roundcorner=5pt,
+    backgroundcolor=\mdf@@color!05,
+    linecolor=\mdf@@color,
+    singleextra={
+        \node[xshift=10pt,thick,draw=\mdf@@color,fill=\mdf@@color!65,rounded 
+            corners,text=white,anchor=west] at (P-|O) %
+        {\strut{\bfseries\mdf@@title}};
+    }
+}
+
+% Define the theme as environment
+\newmdenv[style=mytheo]{theor}
+
+% Environment but with parameters
+\newenvironment{theorem}[2][]
+  {\addcontentsline{toc}{subsubsection}{#2}\begin{theor}[color=#1, title=#2]}
+  {\end{theor}}
