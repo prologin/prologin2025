@@ -58,7 +58,7 @@ export class DumpPlayer
       return turn;
     };
 
-    await initSlider(async () => await strategy.getNombreTour(), this.visualizer, updateTurn);
+    await initSlider(this.visualizer, async () => await strategy.getNombreTour(), updateTurn, (turn) => this.strategy.isLastTurn(turn));
     this.show();
   }
 

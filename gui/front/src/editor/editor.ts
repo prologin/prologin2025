@@ -607,7 +607,6 @@ export class Editor extends Visualizer {
       }
     }
     if (this.master.startingPoint !== undefined) {
-      console.log("toto");
       const end = this.master.arete?.getPosFin()!;
       this.master.arete!.clear()
         .moveTo(this.master.startingPoint?.x, this.master.startingPoint?.y)

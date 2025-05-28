@@ -40,8 +40,6 @@ export function updateScore(data: TourMetadata) {
   const j1Perc = total === 0 ? 50 : data.scoreJ1 / total * 100;
   const j2Perc = total === 0 ? 50 : data.scoreJ2 / total * 100;
 
-  console.debug(j1Perc, j2Perc, total);
-
   scorePlayer1.style.width = `${j1Perc}%`;
   scorePlayer2.style.width = `${j2Perc}%`;
 

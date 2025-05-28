@@ -41,4 +41,8 @@ export class Replay implements IStrategy {
     async getNombreTour(): Promise<number> {
         return this.nombreTotalTours;
     }
+
+    isLastTurn(turn: number): boolean {
+        return turn === this.nombreTotalTours - 1;
+    }
 }

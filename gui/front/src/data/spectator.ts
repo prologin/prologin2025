@@ -61,4 +61,8 @@ export class Spectator implements IStrategy {
   async getNombreTour(): Promise<number> {
     return this.tours.length;
   }
+
+  isLastTurn(turn: number): boolean {
+      return this.ws.readyState === WebSocket.CLOSED && turn === this.tours.length - 1;
+  }
 }
