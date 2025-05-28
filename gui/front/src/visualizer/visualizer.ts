@@ -60,7 +60,12 @@ export class Visualizer {
     app.stage.on("mousemove", onMouseMove, this);
 
     const coordDiv: HTMLDivElement = document.getElementById("coordCursorInt") as
-                                      HTMLDivElement;
+      HTMLDivElement;
+
+    // Add default values
+    // Defaults to the mouse position is impossible, because it semms
+    // complicated to get the mouse position without the mouseevent event
+    coordDiv.innerText = "x : 0, y : 0";
 
     // eslint-disable-next-line no-unused-vars
     function onMouseMove(this: Visualizer, event: FederatedMouseEvent) {
@@ -68,14 +73,14 @@ export class Visualizer {
 
       point.x = Math.round(
         (((point.x - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) +
-           this.mapData.minX) * 100)
+          this.mapData.minX) * 100)
         / 100;
       point.y = -Math.round(
         (((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) +
-           this.mapData.minY - 1) * 100)
+          this.mapData.minY - 1) * 100)
         / 100;
 
-      coordDiv.innerText = "x : " + point.x + ", y : " + point.y;
+      coordDiv.innerText = "x : " + Math.round(point.x) + ", y : " + Math.round(point.y);
     }
 
     // eslint-disable-next-line no-unused-vars
@@ -189,7 +194,7 @@ export class Visualizer {
 
   draw() {
     while (this.container.children[0]) {
-        this.container.removeChild(this.container.children[0]);
+      this.container.removeChild(this.container.children[0]);
     }
     const outline = new Graphics();
 
@@ -230,13 +235,13 @@ export class Visualizer {
         const outlineColor = arete.getProprietaire() === 1 ? 0x00ff00 : 0xff0000;
 
         outline
-        .moveTo(start.x, height - start.y)
-        .lineTo(end.x, height - end.y)
-        .stroke({
-          color: outlineColor,
-          matrix: Matrix.IDENTITY.scale(spriteSize / texture.width, spriteSize / texture.height),
-          width: Visualizer.ARETE_WIDTH + 10,
-        });
+          .moveTo(start.x, height - start.y)
+          .lineTo(end.x, height - end.y)
+          .stroke({
+            color: outlineColor,
+            matrix: Matrix.IDENTITY.scale(spriteSize / texture.width, spriteSize / texture.height),
+            width: Visualizer.ARETE_WIDTH + 10,
+          });
       }
     }
 
@@ -306,7 +311,7 @@ export class Visualizer {
       parseInt(computedStyle.getPropertyValue("width"));
 
     const screenCenter = new Vector2(window.innerWidth - logsPanelSize,
-                                     window.innerHeight - nodeSize).divide(2);
+      window.innerHeight - nodeSize).divide(2);
 
 
     const edge = this.mapData.edges.find(e => e.getId() === id);
@@ -315,10 +320,10 @@ export class Visualizer {
     const spacing = Visualizer.nodeSpacing * this.scale;
 
     const pos = edge!.getDebut().getPosition().add(edge!.getFin().getPosition())
-                                              .divide(2)
-                                              .subtract(min);
+      .divide(2)
+      .subtract(min);
 
-    
+
     const yOffset = this.mapData.height - pos.y;
     const x = pos.x * spacing + (Math.ceil(pos.x / 2)) * nodeSize;
     const y = yOffset * spacing + (Math.ceil(yOffset / 2)) * nodeSize;
