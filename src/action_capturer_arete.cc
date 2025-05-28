@@ -11,7 +11,7 @@
 
 
 int ActionCapturerArete::check(const GameState& st) const {
-    if (st.arete_prise != -1 || !st.init)  // À déjà joué
+    if (st.arete_prise != -1 || st.tour == -1)  // À déjà joué
         return A_DEJA_JOUE;
     
     erreur e = st.carte.free_arete(id_);

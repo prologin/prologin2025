@@ -5,7 +5,7 @@
 
 int ActionDebugPosition::check(const GameState& st) const
 {
-    if (!st.init)
+    if (st.tour == -1)
         return A_DEJA_JOUE;
     if (caillou_ != PAS_DE_CAILLOU && caillou_ != CAILLOU_BLEU &&
         caillou_ != CAILLOU_JAUNE && caillou_ != CAILLOU_ROUGE &&
