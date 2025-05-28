@@ -2,10 +2,10 @@ import "./style.css";
 import "./dom/init.ts";
 
 import { COLOR_MAP, loadResources, switchMode } from "./resources";
+import { EditionMode, Editor } from "./editor/editor";
 import { app, initApp } from "./globals";
 
 import { DumpPlayer } from "./dump_player/dump_player.ts";
-import { Editor } from "./editor/editor";
 import { IStrategy } from "./data/iStrategy.ts";
 import { MapData } from "./data/mapData";
 import { Replay } from "./data/replay.ts";
@@ -53,7 +53,7 @@ const selectorCallback = async (file: File) => {
   app.canvas.style.display = "block";
   if (firstLine.includes("Carte")) {
     map = MapData.parseMap(TOML.parse(text)["Carte"]);
-    editor = new Editor(map);
+    editor = new Editor(map, EditionMode.Move);
     editor.draw();
   }
   else {
@@ -80,7 +80,7 @@ async function showMenu() {
     editorButton.style.display = "none";
     app.canvas.style.display = "block";
 
-    editor = new Editor(map);
+    editor = new Editor();
     editor.draw();
   });
 
