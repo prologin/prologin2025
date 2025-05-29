@@ -17,10 +17,12 @@ struct State {
     struct Edge { int id, u, v, color; bool free;
         Edge(int i,int a,int b,int c):id(i),u(a),v(b),color(c),free(true){}
     };
+
     vector<Node> nodes;
     vector<Edge> edges;
     paire_couleurs to_play_colors;
     int current_player;
+    array<int,2> scores; // 0: me, 1: opponent
 
     // Initialize from API snapshot
     void init() {
@@ -36,6 +38,7 @@ struct State {
         }
         to_play_colors = info_couleurs_a_jouer();
         current_player = moi();
+        scores = { score(moi()), score(adversaire()) };
     }
 
     // Clone for simulations
@@ -55,16 +58,21 @@ struct State {
         return moves;
     }
 
-    // Apply a move in simulation: capture edge, update colors, handle cycle only
+    // Apply a move in simulation: capture edge, update colors, handle cycle scoring
     void apply_move(int eid) {
         auto &e = edges[eid];
         e.free = false;
+        // Color constraint for next
         to_play_colors = { nodes[e.u].color, nodes[e.v].color };
-        // Only cycle detection; full contraction not simulated
+        // Check for cycle formation
         vector<int> cycle = { e.u, e.v };
         if (est_un_cycle(cycle)) {
-            // ignore detailed contraction in simulation
+            // approximate: sum gains of endpoints
+            int gain = nodes[e.u].gain + nodes[e.v].gain;
+            if (current_player == moi()) scores[0] += gain;
+            else scores[1] += gain;
         }
+        // switch player
         current_player = (current_player == moi() ? adversaire() : moi());
     }
 
@@ -78,9 +86,7 @@ struct State {
             int m = moves[gen() % moves.size()];
             sim.apply_move(m);
         }
-        int my_score = score(moi());
-        int opp_score = score(adversaire());
-        return (my_score > opp_score) ? 1 : 0;
+        return sim.scores[0] > sim.scores[1] ? 1 : 0;
     }
 };
 
@@ -97,8 +103,11 @@ void jouer_tour() {
     auto start = Clock::now();
     State root; root.init();
     auto moves = root.legal_moves();
+    if (moves.empty()) return; // no move
+
     vector<MCT> children;
     for (int m : moves) children.emplace_back(m);
+
     int iter = 0;
     while (chrono::duration<double>(Clock::now() - start).count() < 0.095 && iter < 100000) {
         // Selection with UCT
@@ -121,23 +130,19 @@ void jouer_tour() {
         iter++;
     }
     // Sort moves by win rate
-    sort(children.begin(), children.end(), [](const MCT&a,const MCT&b){
+    sort(children.begin(), children.end(), [](auto &a, auto &b){
         return (a.w/a.n) > (b.w/b.n);
     });
     // Debug: win rates
-    for (auto &c : children) cerr << "Move "<<c.move<<": win_rate="<<(c.w/c.n)<<"\n";
+    for (auto &c : children)
+        cerr << "Move "<<c.move<<": win_rate="<<c.w<<"/"<<c.n<<"="<<(c.w/c.n)<<"\n";
+
     // Try best valid capture
-    int chosen = -1;
     for (auto &c : children) {
-        erreur e = capturer_arete(c.move);
-        if (e == OK) { chosen = c.move; break; }
-        // if invalid, skip to next
+        if (capturer_arete(c.move) == OK) return;
     }
-    if (chosen == -1 && !children.empty()) {
-        // fallback random
-        chosen = children[0].move;
-        capturer_arete(chosen);
-    }
+    // fallback random
+    capturer_arete(children[0].move);
 }
 
 /// Called at end
