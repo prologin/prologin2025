@@ -258,8 +258,10 @@ void GameState::debute_tour(int joueur) {
     historique_debugs.clear();
     if (arete_prise != -1) {
         Arete prec = carte.get_arete(arete_prise);
-        char c1 = carte.get_noeud(prec.get_noeuds().first).get_couleur();
-        char c2 = carte.get_noeud(prec.get_noeuds().second).get_couleur();
+        Noeud& bout0 = carte.get_noeud(prec.get_noeuds().first);
+        Noeud& bout1 = carte.get_noeud(prec.get_noeuds().second);
+        char c1 = carte.get_noeud(bout0.get_representant_id()).get_couleur();
+        char c2 = carte.get_noeud(bout1.get_representant_id()).get_couleur();
         DEBUG("  c1 = %d", c1);
         DEBUG("  c2 = %d", c1);
         couleurs_a_jouer = {c1, c2};
