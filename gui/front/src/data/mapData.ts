@@ -7,6 +7,13 @@ import { MapTOMLData } from "./types.ts";
 import { Noeud } from "./noeud/noeud.ts";
 
 export class MapData {
+  static EMPTY_MAP: string;
+  static {
+    this.EMPTY_MAP = "[Carte]\nNoeuds = \"\"\"\n";
+    this.EMPTY_MAP += "\"\"\"\n";
+    this.EMPTY_MAP += "Aretes = \"\"\"\n";
+    this.EMPTY_MAP += "\"\"\"";
+  }
   nodes: Array<INoeud>;
   edges: Array<IArete>;
   bords: Array<IArete>; // Aretes qui forment le contour des noeuds fusionnés

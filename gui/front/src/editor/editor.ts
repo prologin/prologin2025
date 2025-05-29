@@ -65,6 +65,8 @@ const edgeStats = document.getElementById("edgeStats")!;
 
 export class Editor extends Visualizer {
 
+  static mapSaved: string | undefined;
+
   opacity: number = 0.5;
 
   allAretesByRect: ObjectByCollision = [];

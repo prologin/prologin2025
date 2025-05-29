@@ -1,4 +1,5 @@
 import { EditionMode, Editor } from "./editor";
+import { closeCallback, showWarningBeforeQuit, showWarningBox } from "../dom/warningBox";
 import { COLOR_MAP } from "../resources";
 import { EditorArete } from "./editorArete";
 import { EditorNoeud } from "./editorNoeud";
@@ -6,7 +7,6 @@ import { MapData } from "../data/mapData";
 import TOML from "toml";
 import { Visualizer } from "../visualizer/visualizer";
 import { resetToolsListeners } from "../dom/edition-tools";
-import { showWarningBox } from "../dom/warningBox";
 
 function colorPickerListener(editor: Editor) {
   if (editor.colorMenu !== null) {
@@ -62,33 +62,8 @@ function modeButtonListener(editor: Editor) {
 
 function exportButtonListener(editor: Editor) {
   document.getElementById("exportButton")
-    ?.addEventListener("mousedown", () => {
-      const map = editor.exporter()!;
-      if (map.edges.length === 0) {
-        showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
-                       "contenir 1 arête");
-        return;
-      }
-      if (map.nodes.length < 3) {
-        showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
-                       "contenir 3 nœuds");
-        return;
-      }
-      const content = map.toString();
-      const file = "carte.toml";
-
-      const blob = new Blob([content], { type: "application/toml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = file;
-
-      // Trigger the download
-      document.body.appendChild(a);
-      a.click();
-
-      // Cleanup
-      document.body.removeChild(a);
-      URL.revokeObjectURL(a.href);
+    ?.addEventListener("mousedown", (e) => {
+      saveFunc(e, editor);
     });
 }
 
@@ -241,24 +216,72 @@ function randomGainSelectorListener(editor: Editor) {
     });
 }
 
+async function loadMap(e: Event, editor: Editor) {
+  const target = e.target! as HTMLInputElement;
+  const file: File = target.files![0];
+  let map;
+  if (file !== undefined) {
+    try {
+      map = MapData.parseMap(TOML.parse(await file.text())["Carte"]);
+    } catch {
+      showWarningBox("Une erreur est survenue lors de la lecture de la carte.");
+      return;
+    }
+  }
+  const copy: Editor = new Editor(map);
+  editor.hide();
+  editor.copy(copy);
+  editor.draw();
+  Editor.mapSaved = editor.exporter()?.toString();
+}
+
+function saveFunc(_e: Event, editor: Editor) {
+  const map = editor.exporter()!;
+  if (map.edges.length === 0) {
+    showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
+                   "contenir 1 arête");
+    return;
+  }
+  if (map.nodes.length < 3) {
+    showWarningBox("La map exportée est invalide. Celle-ci doit au moins " +
+                   "contenir 3 nœuds");
+    return;
+  }
+  const content = map.toString();
+  const file = "carte.toml";
+
+  const blob = new Blob([content], { type: "application/toml" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = file;
+
+  // Trigger the download
+  document.body.appendChild(a);
+  a.click();
+
+  // Cleanup
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  Editor.mapSaved = map.toString();
+}
+
 function mapSelectorListener(editor: Editor) {
   (document.getElementById("map-selector__input") as HTMLInputElement)
-  ?.addEventListener("change", async (e) => {
-    const target = e.target! as HTMLInputElement;
-    const file: File = target.files![0];
-    let map;
-    if (file !== undefined) {
-      try {
-        map = MapData.parseMap(TOML.parse(await file.text())["Carte"]);
-      } catch {
-        showWarningBox("Une erreur est survenue lors de la lecture de la carte.");
-        return;
-      }
+  ?.addEventListener("change", (e) => {
+    if (Editor.mapSaved !== editor.exporter()?.toString()) {
+      showWarningBeforeQuit("Es-tu sûr de vouloir chargé une nouvelle carte" +
+                            " sans sauvegardé celle-ci ?",
+      () => {
+        saveFunc(e, editor);
+        closeCallback();
+        loadMap(e, editor);
+      }, () => {
+        closeCallback();
+        loadMap(e, editor);
+      });
+      return;
     }
-    const copy: Editor = new Editor(map);
-    editor.hide();
-    editor.copy(copy);
-    editor.draw();
+    loadMap(e, editor);
   });
 }
 

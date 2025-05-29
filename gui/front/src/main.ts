@@ -4,6 +4,7 @@ import "./dom/init.ts";
 import { COLOR_MAP, loadResources, switchMode } from "./resources";
 import { EditionMode, Editor } from "./editor/editor";
 import { app, initApp } from "./globals";
+import { closeCallback, showWarningBeforeQuit, showWarningBox } from "./dom/warningBox.ts";
 
 import { DumpPlayer } from "./dump_player/dump_player.ts";
 import { IStrategy } from "./data/iStrategy.ts";
@@ -38,7 +39,6 @@ window.addEventListener("wheel", (event) => {
 document.oncontextmenu = () => false;
 
 let editor: Editor | undefined;
-let map: MapData | undefined;
 
 const editorButton = document.getElementById("editorButton");
 const backButton = document.getElementById("backButton");
@@ -52,7 +52,8 @@ const selectorCallback = async (file: File) => {
 
   app.canvas.style.display = "block";
   if (firstLine.includes("Carte")) {
-    map = MapData.parseMap(TOML.parse(text)["Carte"]);
+    const map = MapData.parseMap(TOML.parse(text)["Carte"]);
+    Editor.mapSaved = map.toString();
     editor = new Editor(map, EditionMode.Move);
     editor.draw();
   }
@@ -61,6 +62,7 @@ const selectorCallback = async (file: File) => {
     DumpPlayer.setStrategy(replay);
     replayMenu.style.display = "flex";
   }
+  document.body.focus();
 };
 
 initDumpSelector(selectorCallback);
@@ -82,13 +84,20 @@ async function showMenu() {
 
     editor = new Editor();
     editor.draw();
+    Editor.mapSaved = editor.exporter()?.toString();
   });
 
   backButton?.addEventListener("click", () => {
-    app.canvas.style.display = "none";
+    let temp;
     if (editor) {
-      map = editor?.exporter();
+      temp = editor?.exporter();
     }
+    if (temp != null && (Editor.mapSaved == null || temp.toString() !== Editor.mapSaved)) {
+      showWarningBeforeQuit("Es-tu sûr de vouloir quitter ta carte n'a pas été sauvegardé !", () => closeSave(editor!), () => closeUnSave(editor!));
+      return;
+    }
+    Editor.mapSaved = MapData.EMPTY_MAP;
+    app.canvas.style.display = "none";
     editor?.hide();
     DumpPlayer.hide();
     if (editorButton != null)
@@ -171,3 +180,45 @@ if (cookies.length === 2) {
     DumpPlayer.redrawLogs();
   }
 });
+
+function closeSave(editor: Editor) {
+  const map = editor.exporter()!;
+  if (map.edges.length === 0) {
+    showWarningBox("La map sauvegardée est invalide. Celle-ci doit au moins " +
+                   "contenir 1 arête");
+    return;
+  }
+  if (map.nodes.length < 3) {
+    showWarningBox("La map sauvegardée est invalide. Celle-ci doit au moins " +
+                   "contenir 3 nœuds");
+    return;
+  }
+  const content = map.toString();
+  const file = "carte.toml";
+
+  const blob = new Blob([content], { type: "application/toml" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = file;
+
+  // Trigger the download
+  document.body.appendChild(a);
+  a.click();
+
+  // Cleanup
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  Editor.mapSaved = map.toString();
+  closeUnSave(editor);
+}
+
+function closeUnSave(editor: Editor) {
+  closeCallback();
+  Editor.mapSaved = MapData.EMPTY_MAP;
+  app.canvas.style.display = "none";
+  editor.hide();
+  const editorButton = document.getElementById("editorButton");
+  if (editorButton != null)
+    editorButton.style.display = "";
+  Editor.mapSaved = MapData.EMPTY_MAP;
+}

@@ -843,6 +843,11 @@ input[type="file"]::file-selector-button:hover {
     font-size: 1.2rem;
 }
 
+#warning-box__buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
 #box-overlay {
     position: absolute;
     top: 0;
@@ -853,4 +858,33 @@ input[type="file"]::file-selector-button:hover {
     display: none;
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 10;
+}
+
+#warning-box button {
+    border: none;
+    border-radius: 10px;
+
+    padding: 8px 12px;
+
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    font-weight: bold;
+    transition: margin 0.1s ease-out;
+}
+
+#warning-box__saveButton {
+    background-color: green;
+    color: white;
+}
+
+#warning-box__saveButton:hover {
+    background-color: color-mix(in srgb, 80% green, black);
+}
+
+#warning-box__notSaveButton {
+    background-color: #EB5547;
+    color: white;
+}
+
+#warning-box__notSaveButton:hover {
+    background-color: color-mix(in srgb, 80% #EB5547, black);
 }
