@@ -191,6 +191,7 @@ bool Carte::free_arete_exists(char couleur) const
         }
         if (free_arete(a.get_id()) == OK)
         {
+            DEBUG("free_arete_exists: found free arete %d", a.get_id());
             return true;
         }
     }

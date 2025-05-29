@@ -29,15 +29,14 @@ class GameState final : public rules::GameState {
     enum appartenance joueur_actuel =
         JOUEUR_1;  // TODO tester avec des champions qu'ils ont chacun le « bon
                    // joueur » au début et à la fin du jeu.
-    std::pair<char, char> couleurs_a_jouer = {
-        -1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
+    std::pair<char, char> couleurs_a_jouer = {-1, -1};  // -1 signifie qu'on joue la couleur qu'on veut
     int arete_prise = -1;
     fusion contraction = {};
     std::vector<Debug> historique_debugs;
     std::vector<action_hist> historique_actions;
     std::vector<int> scores = {0, 0};
     std::array<int, 2> sauts = {0, 0};
-    bool finished = false;
+    int tour_finished = -1;
 
     GameState(const rules::Players& players);
     GameState(const rules::Players& players, const std::string& tomlfile);

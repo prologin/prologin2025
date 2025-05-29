@@ -168,8 +168,8 @@ TEST_F(ApiTestSanteny, TestApiCapturerArete) {
     EXPECT_EQ(api->capturer_arete(18), ARETE_INVALIDE);
     EXPECT_EQ(api->capturer_arete(-1), ARETE_INVALIDE);
     EXPECT_EQ(api->capturer_arete(0), OK);
-    EXPECT_EQ(api->game_state().couleurs_a_jouer.first, -1);
-    EXPECT_EQ(api->game_state().couleurs_a_jouer.second, -1);
+    EXPECT_EQ(api->game_state().couleurs_a_jouer.first, 0);
+    EXPECT_EQ(api->game_state().couleurs_a_jouer.second, 1);
 }
 
 TEST_F(ApiTestSanteny, TestApiEstUnCycle) {

@@ -31,10 +31,10 @@ int ActionCapturerArete::check(const GameState& st) const {
         }
 
         // Gurvan : Je pense que ceci ne sert effectivement à rien :eyes:
-        if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first) &&
-            !st.carte.free_arete_exists(st.couleurs_a_jouer.second))
-            throw std::out_of_range(
-                "check: On devrait pas arriver là. Aucune arête n'est valide.");
+        // if (!st.carte.free_arete_exists(st.couleurs_a_jouer.first) &&
+        //     !st.carte.free_arete_exists(st.couleurs_a_jouer.second))
+        //     throw std::out_of_range(
+        //         "check: On devrait pas arriver là. Aucune arête n'est valide.");
 
         return OK;
     }
@@ -44,6 +44,15 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     Arete& arete = st->carte.get_arete(id_);
     st->arete_prise = id_;
     arete.set_proprietaire(st->joueur_actuel);
+
+    {
+    unsigned int bout0 = st->carte.get_noeud(arete.get_noeuds().first).get_representant_id();
+    unsigned int bout1 = st->carte.get_noeud(arete.get_noeuds().second).get_representant_id();
+    char c1 = st->carte.get_noeud(bout0).get_couleur();
+    char c2 = st->carte.get_noeud(bout1).get_couleur();
+
+    st->couleurs_a_jouer = {c1, c2};
+    }
 
     // Vérifie s'il y a besoin de faire une contraction
     const std::vector<unsigned int> cycle = get_cycle_from_arete(id_, st->carte);
