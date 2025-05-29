@@ -8,22 +8,25 @@ export class Replay implements IStrategy {
     nombreTotalTours: number;
     fileContent: any; // TOML Format
     tours: Array<Tour | undefined>;
-    
+
     constructor(filename: string) {
+        // Throws exception when TOML error
         this.fileContent = TOML.parse(filename);
         this.nombreTotalTours = Object.getOwnPropertyNames(this.fileContent).length;
         this.tours = new Array<Tour | undefined>();
         for (let i = 0; i < this.nombreTotalTours; i++)
             this.tours.push(undefined);
     }
-    
+
+    // Throws exception when error while parsing the dump
     async fetchTourMetadata(number: number): Promise<TourMetadata> {
         if (this.tours[number] === undefined)
             this.tours[number] = new Tour(Tour.parseMetadata(this.fileContent[`Tour_${number}`]["Metadonnees"]));
 
         return this.tours[number]?.metadata;
     }
-    
+
+    // Throws exception when error while parsing the dump
     async fetchTour(number: number): Promise<Tour> {
         // If the map is not null, nothing is null
         if (this.tours[number]?.map != null)
@@ -37,7 +40,7 @@ export class Replay implements IStrategy {
 
         return this.tours[number];
     }
-    
+
     async getNombreTour(): Promise<number> {
         return this.nombreTotalTours;
     }

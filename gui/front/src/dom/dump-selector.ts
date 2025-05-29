@@ -1,15 +1,16 @@
 const dropContainer = document.getElementById("dump-selector__drop") as HTMLElement;
 const fileInput = document.getElementById("dump-selector__input") as HTMLInputElement;
 
-let submitForm = () => {};
+let submitForm = () => { };
 
-export function initDumpSelector(callback: (_: File) => void) {
+export function initDumpSelector(callback: (_: File) => Promise<void>) {
   submitForm = () => {
     const file: File = fileInput.files![0];
     if (file == null)
       return;
-    callback(file);
-    fileInput.files = null;
+    callback(file).then(() => {
+      fileInput.files = null;
+    });
   };
 
   fileInput.addEventListener("change", (e: Event) => {

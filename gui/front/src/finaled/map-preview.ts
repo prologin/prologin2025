@@ -27,7 +27,7 @@ function initFullscreenMode(canvas: HTMLCanvasElement, btn: HTMLButtonElement, v
     const fullscreened = document.fullscreenElement != null;
 
     const width = fullscreened ? window.outerWidth : canvasWidth;
-    const height = fullscreened ? window.outerHeight : canvasHeight;    
+    const height = fullscreened ? window.outerHeight : canvasHeight;
 
     app.renderer.resize(width, height);
     btn.innerHTML = `<i class="fa-solid ${fullscreened ? "fa-compress" : "fa-expand"}">`;
@@ -38,12 +38,12 @@ function initFullscreenMode(canvas: HTMLCanvasElement, btn: HTMLButtonElement, v
 async function main() {
   document.onkeydown = (ev) => {
     if (ev.ctrlKey === true &&
-        (ev.which === 61 ||
-         ev.which === 107 ||
-         ev.which === 173 ||
-         ev.which === 109 ||
-         ev.which === 187 ||
-         ev.which === 189)) {
+      (ev.which === 61 ||
+        ev.which === 107 ||
+        ev.which === 173 ||
+        ev.which === 109 ||
+        ev.which === 187 ||
+        ev.which === 189)) {
       return false;
     }
     return true;
@@ -61,14 +61,14 @@ async function main() {
   const html = await resp.text();
   previewDiv.innerHTML = html;
   previewDiv.innerHTML += "<button id=\"fullscreen-btn\" class=\"btn\"><i class=\"fa-solid fa-expand\"></i></button>";
-  
+
   initPanel();
 
   await initApp(previewDiv);
 
   const canvas = document.getElementsByTagName("canvas")[0] as HTMLCanvasElement;
   const btn = document.getElementById("fullscreen-btn") as HTMLButtonElement;
-  
+
   await loadResources();
 
   const tomlData = TOML.parse(mapContent);
