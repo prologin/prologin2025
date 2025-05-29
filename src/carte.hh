@@ -20,7 +20,8 @@ class Carte {
     Carte(std::vector<Noeud>&& noeuds, std::vector<Arete>&& aretes);
     Carte() = default;
 
-    [[nodiscard]] std::vector<Arete> get_aretes() const;
+    [[nodiscard]] const std::vector<Arete>& get_aretes() const;
+
     [[nodiscard]] bool arete_exists(unsigned int id) const;
 
     [[nodiscard]] const Arete& get_arete(unsigned int id) const;
@@ -29,7 +30,7 @@ class Carte {
     [[nodiscard]] const Arete& get_arete(unsigned int a, unsigned int b) const;
     Arete& get_arete(unsigned int a, unsigned int b);
 
-    [[nodiscard]] std::vector<Noeud> get_noeuds() const;
+    [[nodiscard]] const std::vector<Noeud> &get_noeuds() const;
     [[nodiscard]] bool noeud_exists(unsigned int id) const;
 
     [[nodiscard]] const Noeud& get_noeud(unsigned int id) const;

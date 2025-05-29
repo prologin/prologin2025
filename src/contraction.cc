@@ -229,8 +229,8 @@ std::vector<Noeud*> find_shortest_path(GameState* st,
  * This function should return a fully correct polygon, that means really the
  * outer border of the merging cycle : vector of id of noeud
  */
-std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
-                                       const std::vector<unsigned int> raw_cycle)
+static std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
+                                       const std::vector<unsigned int>& raw_cycle)
 {
     // Find pseudo polygon (sections from amas might not be correct in that
     // polygon, that's fixed just after)...
@@ -437,7 +437,7 @@ std::vector<Noeud*> get_polygon_from_cycle(GameState* st,
 }
 
 // FIXME Opti this function.
-int contract_cycle(const std::vector<unsigned int> cycle,
+int contract_cycle(const std::vector<unsigned int> &cycle,
                    GameState* st,
                    unsigned char couleur) {
     // cycle is the result of a call to get_cycle_from_arete
@@ -495,7 +495,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     arete.set_proprietaire(INEXISTANT);
 
     // Rendre les arêtes (internes) contractées inexistantes
-    for (Arete& arete : st->carte.get_aretes())
+    for (const Arete& arete : st->carte.get_aretes())
     {
         Noeud noeud_a = st->carte.get_noeud(arete.get_noeuds().first);
         Noeud noeud_b = st->carte.get_noeud(arete.get_noeuds().second);
@@ -518,7 +518,7 @@ int contract_cycle(const std::vector<unsigned int> cycle,
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
     noeud.set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
-    noeud.set_polygon_amas(polygon);
+    noeud.set_polygon_amas(std::move(polygon));
     for (unsigned int n : noeuds_concernes)
     {
         st->carte.get_noeud(n).set_representant(rep_id);

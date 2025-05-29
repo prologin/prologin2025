@@ -9,6 +9,6 @@
 bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon);
 std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
                                                const Carte& carte);
-int contract_cycle(const std::vector<unsigned int> cycle,
+int contract_cycle(const std::vector<unsigned int> &cycle,
                    GameState* st,
                    unsigned char couleur);

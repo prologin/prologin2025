@@ -63,7 +63,7 @@ std::vector<Noeud*> Noeud::get_polygon_amas() const {
 }
 
 void Noeud::set_polygon_amas(std::vector<Noeud*> polygon) {
-    polygon_amas = polygon;
+    polygon_amas = std::move(polygon);
 }
 
 std::array<Noeud*, 2> Noeud::get_voisins_amas() const {

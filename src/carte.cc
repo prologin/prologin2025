@@ -20,11 +20,11 @@ Carte::Carte(const std::vector<Noeud>& noeuds, const std::vector<Arete>& aretes)
     }
 }
 
-std::vector<Arete> Carte::get_aretes() const {
+const std::vector<Arete>& Carte::get_aretes() const {
     return aretes;
 }
 
-std::vector<Noeud> Carte::get_noeuds() const {
+const std::vector<Noeud>& Carte::get_noeuds() const {
     return noeuds;
 }
 
@@ -98,7 +98,7 @@ bool Carte::noeud_exists(unsigned int id) const {
 bool Carte::free_noeud(unsigned int id) const {
     unsigned int nbr = 0;
     const auto& noeud = get_noeud(id);
-    for (Arete a : aretes) {
+    for (const Arete &a : aretes) {
         if ((get_noeud(a.get_noeuds().first).get_representant_id() ==
                  noeud.get_representant_id() ||
              get_noeud(a.get_noeuds().second).get_representant_id() ==
@@ -167,7 +167,7 @@ std::vector<int> Carte::free_aretes(char couleur) const
 {
     std::vector<int> ars;
     DEBUG("Carte::free_aretes(%d)", couleur);
-    for (Arete a : aretes)
+    for (const Arete &a : aretes)
     {
         if (a.get_couleur() != couleur && couleur != -1)
         {
@@ -183,7 +183,7 @@ std::vector<int> Carte::free_aretes(char couleur) const
 
 bool Carte::free_arete_exists(char couleur) const
 {
-    for (Arete a : aretes)
+    for (const Arete &a : aretes)
     {
         if (a.get_couleur() != couleur && couleur != -1)
         {
@@ -219,7 +219,7 @@ std::vector<unsigned int> Carte::get_aretes_around_noeud(
     unsigned int id) const {
     std::vector<unsigned int> ars;
     const auto& noeud = get_noeud(id);
-    for (Arete a : aretes) {
+    for (const Arete &a : aretes) {
         if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                 noeud.get_representant_id() ||
             get_noeud(a.get_noeuds().second).get_representant_id() ==
@@ -237,7 +237,7 @@ bool Carte::is_cycle(std::vector<int> cycle) {
         const auto& noeud = get_noeud(cycle[i]);
         const auto& noeud_suivant = get_noeud(cycle[i + 1]);
 
-        for (Arete& a : aretes) {
+        for (const Arete& a : aretes) {
             if (get_noeud(a.get_noeuds().first).get_representant_id() ==
                     noeud.get_representant_id() &&
                 get_noeud(a.get_noeuds().second).get_representant_id() ==
@@ -259,7 +259,7 @@ bool Carte::is_cycle(std::vector<int> cycle) {
     }
 
     // Vérifie si le premier et le dernier forment bien un cycle
-    for (Arete& a : aretes) {
+    for (const Arete& a : aretes) {
         const auto& noeud = get_noeud(cycle[0]);
         const auto& noeud_autre = get_noeud(cycle.back());
         if (get_noeud(a.get_noeuds().first).get_representant_id() ==
@@ -299,7 +299,7 @@ bool Carte::is_in_cycle(int n, std::vector<int> cycle) {
 
 bool Carte::is_bord(int id_arete) const
 {
-    Arete arete = aretes[id_arete];
+    const Arete& arete = aretes[id_arete];
     if (arete.get_proprietaire() != INEXISTANT)
         return false;
     
@@ -309,7 +309,7 @@ bool Carte::is_bord(int id_arete) const
     if (n1.get_representant_id() != n2.get_representant_id())
         return false;
     
-    Noeud repr = noeuds[n1.get_representant_id()];
+    const Noeud &repr = noeuds[n1.get_representant_id()];
 
     for (int i = 0; i < repr.get_polygon_amas().size() - 1; i++)
     {

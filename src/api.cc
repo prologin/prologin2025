@@ -58,13 +58,13 @@ arete Api::info_arete(int id) {
 carte Api::info_carte() {
     std::vector<arete> liste_aretes;
 
-    for (Arete& arete : game_state_->carte.get_aretes()) {
+    for (const Arete& arete : game_state_->carte.get_aretes()) {
         liste_aretes.push_back(this->info_arete(arete.get_id()));
     }
 
     std::vector<noeud> liste_noeuds;
 
-    for (Noeud& noeud : game_state_->carte.get_noeuds()) {
+    for (const Noeud& noeud : game_state_->carte.get_noeuds()) {
         liste_noeuds.push_back(this->info_noeud(noeud.get_id()));
     }
 
