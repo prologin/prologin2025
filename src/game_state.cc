@@ -239,7 +239,6 @@ bool GameState::est_termine()
       && scores[1 - get_joueur_actuel()] < scores[get_joueur_actuel()])
     {
       // set the scores to give the victory to the good player
-      set_scores(1 - get_joueur_actuel());
 
       INFO("FIN: TOUR SAUTÉ");
       tour_finished = tour;
