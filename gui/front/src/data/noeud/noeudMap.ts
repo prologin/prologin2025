@@ -138,7 +138,6 @@ export class NodeMap {
       const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
 
       path = path.moveTo(x, y);
-      this.buildNodeHover(currentNode, node, x, y, container);
 
       while (!meet.includes(currentNode.getId())) {
         meet.push(currentNode.getId());
@@ -149,7 +148,6 @@ export class NodeMap {
         const x = pos.x * this.spacing + this.spacing / 2;
         const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
 
-        this.buildNodeHover(currentNode, node, x, y, container);
 
         path = path.lineTo(x, y);
         edges[currentNode.getId()].splice(edges[currentNode.getId()].indexOf(ed), 1);
@@ -201,6 +199,7 @@ export class NodeMap {
       iceberg.scale.set(this.spriteSize / texture.width, this.spriteSize / texture.height);
       const flag = new Sprite({
         anchor: 0.5,
+        interactive: false,
         position: {
           x: x + this.spriteSize * 0.2,
           y: y - this.spriteSize * 0.3,
@@ -211,6 +210,8 @@ export class NodeMap {
         },
         texture: FLAG_MAP[node.getCouleur()],
       });
+
+      this.buildNodeHover(n, node, x, y, container);
 
       container.addChild(iceberg);
       container.addChild(flag);
