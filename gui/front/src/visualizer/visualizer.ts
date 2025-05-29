@@ -192,7 +192,7 @@ export class Visualizer {
   }
 
 
-  draw() {
+  draw(showGain?: boolean) {
     while (this.container.children[0]) {
       this.container.removeChild(this.container.children[0]);
     }
@@ -248,7 +248,7 @@ export class Visualizer {
     outline.zIndex = -2;
     this.container.addChild(outline);
 
-    this.nodeTilemap.drawNodes(this.mapData.bords, this.container);
+    this.nodeTilemap.drawNodes(this.mapData.bords, this.container, showGain);
 
     for (var deb of this.mapData.debugs) {
       let x: number, y: number;

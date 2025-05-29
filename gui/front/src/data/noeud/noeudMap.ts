@@ -1,4 +1,4 @@
-import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Shader, Sprite, Text, Texture } from "pixi.js";
+import { Assets, Container, FederatedPointerEvent, Graphics, GraphicsPath, Matrix, Shader, Sprite, Text, TextStyle, Texture } from "pixi.js";
 import { COLOR_MAP, FLAG_MAP } from "../../resources";
 import { onHoverChildEnter, onHoverChildExit, onHoverEnter, onHoverExit } from "../../dom/hover-panel.js";
 import { IArete } from "../iArete.js";
@@ -70,7 +70,7 @@ export class NodeMap {
    * Ajoute un sprite pour un noeud donné
    * @param node: Noeud à process
    */
-  private drawOneNode(node: INoeud, bords : Array<IArete>, container : Container) {
+  private drawOneNode(node: INoeud, bords : Array<IArete>, container : Container, showGain?: boolean) {
     if (node.getParent()) return;
 
     const height = this.mapData.height;
@@ -108,6 +108,26 @@ export class NodeMap {
 
       container.addChild(gr);
       container.addChild(iceberg);
+      if (showGain) {
+        const text: Text = new Text({
+          alpha: 0.8,
+          anchor: 0.5,
+          eventMode: "none",
+          position: {
+            x: x,
+            y: y + this.spriteSize / (divFactor * 4),
+          },
+          style: new TextStyle({
+            align: "center",
+            fill: "#FFFFFF",
+            fontSize: 32,
+            stroke: { color: "#000000", join: "round", width: 3 },
+          }),
+          text: node.getGain(),
+        });
+        container.addChild(text);
+      }
+
     } else {
       this.buildAmas(node, min, height, container, bords);
     }
@@ -221,9 +241,9 @@ export class NodeMap {
   /**
    * @brief Affiche les id si en mode debug
    */
-  drawNodes(bords : Array<IArete>, container : Container) {
+  drawNodes(bords : Array<IArete>, container : Container, showGain?: boolean) {
     for (const node of this.mapData.nodes)
-      this.drawOneNode(node, bords, container);
+      this.drawOneNode(node, bords, container, showGain);
 
     if (window.location.hash !== "#debug")
       return;

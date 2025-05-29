@@ -78,7 +78,7 @@ async function main() {
   const visualizer = new Visualizer(map);
   visualizer.allowScroll = (e) => e.ctrlKey;
   initFullscreenMode(canvas, btn, visualizer);
-  visualizer.draw();
+  visualizer.draw(true);
 }
 
 main();
