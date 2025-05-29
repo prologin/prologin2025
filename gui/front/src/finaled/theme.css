@@ -215,3 +215,16 @@ details pre {
   left: 10px;
   border: none;
 }
+
+#replay .logs-turn p {
+    color: black;
+}
+
+#replay .logs-turn ul {
+    margin-top: 0;
+}
+
+#replay .logs-turn img {
+    transform: 0;
+    margin-top: 0;
+}
