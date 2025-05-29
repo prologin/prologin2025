@@ -88,4 +88,5 @@ kbd:active,
   display: block;
   margin: auto;
   margin-bottom: 15px;
+  max-width: 100%;
 }

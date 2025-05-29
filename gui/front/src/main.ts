@@ -5,6 +5,7 @@ import { COLOR_MAP, loadResources, switchMode } from "./resources";
 import { EditionMode, Editor } from "./editor/editor";
 import { addOptionContainer, initOptions } from "./option.ts";
 import { app, initApp } from "./globals";
+import { changeHelpPage, initHelpPanel } from "./dom/help-panel.ts";
 import { closeCallback, showWarningBeforeQuit, showWarningBox } from "./dom/warningBox.ts";
 
 import { DumpPlayer } from "./dump_player/dump_player.ts";
@@ -58,6 +59,7 @@ const selectorCallback = async (file: File): Promise<void> => {
       editor = new Editor(map, EditionMode.Move);
       editor.draw();
       app.canvas.style.display = "block";
+      changeHelpPage((sources) => sources["editor"]);
     } catch (e) {
       showWarningBox("Le format de la carte fournie est invalide");
       console.error("The following error occured:", e);
@@ -69,6 +71,7 @@ const selectorCallback = async (file: File): Promise<void> => {
       await DumpPlayer.setStrategy(replay);
       replayMenu.style.display = "flex";
       app.canvas.style.display = "block";
+      changeHelpPage((sources) => sources["visualizer"]);
     } catch (e) {
       showWarningBox("Le format du dump fourni est invalide");
       console.error("The following error occured:", e);
@@ -94,6 +97,7 @@ async function showMenu() {
     editorButton.style.display = "none";
     app.canvas.style.display = "block";
 
+    changeHelpPage((sources) => sources["editor"]);
     editor = new Editor();
     editor.draw();
     Editor.mapSaved = editor.exporter()?.toString();
@@ -108,6 +112,8 @@ async function showMenu() {
       showWarningBeforeQuit("Es-tu sûr de vouloir quitter ta carte n'a pas été sauvegardé !", () => closeSave(editor!), () => closeUnSave(editor!));
       return;
     }
+
+    changeHelpPage((sources) => sources["main"]);
     Editor.mapSaved = MapData.EMPTY_MAP;
     app.canvas.style.display = "none";
     editor?.hide();
@@ -121,34 +127,12 @@ async function showMenu() {
 
 showMenu();
 
-async function addHelpContainer() {
-  const container = document.getElementById("help-container")!;
-
-  const resp = await fetch("/pages/help.html");
-  const html = await resp.text();
-  container.innerHTML = html;
-
-  const helpBtn = document.getElementById("helpButton") as HTMLButtonElement;
-  const helpOverlay = document.getElementById("help-overlay") as HTMLDivElement;
-  helpOverlay.style.display = "none";
-  const helpContent = document.getElementById("helpContent") as HTMLDivElement;
-
-  helpBtn.addEventListener("click", () => {
-    helpOverlay.style.display = "";
-  });
-
-  helpOverlay.addEventListener("click", () => {
-    helpOverlay.style.display = "none";
-  });
-
-  // Prevent closing when clicking inside the modal box
-  helpContent.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
-}
-
 document.addEventListener("DOMContentLoaded", async () => {
-  await addHelpContainer();
+  initHelpPanel([
+    { name: "main", url: "/pages/help-main.html" },
+    { name: "editor", url: "/pages/help-editor.html" },
+    { name: "visualizer", url: "/pages/help-visualizer.html" },
+  ]);
   await addOptionContainer();
   initOptions();
 });
