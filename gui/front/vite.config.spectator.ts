@@ -3,7 +3,7 @@ export default {
     minify: false,
     outDir: "dist/spectator",
     rollupOptions: {
-      input: "/public/spectator.html"
+      input: "/public/pages/spectator.html"
     },
     target: "esnext",
   },

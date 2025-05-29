@@ -38,7 +38,7 @@ carte.
 Pour poser un nœud, rien de plus simple : faites un clic gauche lorsqu'un nœud
 apparait en transparence sur la grille !
 
-![Pose nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/Pose-Noeud.webp)
+![Pose nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Pose-Noeud.webp)
 
 :::info
 Un gain par défaut de 0 est directement inscrit sur le nœud.
@@ -52,7 +52,7 @@ Le gain d'un iceberg peut être modifié de 3 façons :
 - en utilisant la touche <kbd>Ctrl</kbd> et en entrant un nombre (la souris doit survoler le nœud devant être modifié) ;
 - en double cliquant sur un nœud et en entrant un nombre sur le clavier.
 
-![Modification gain](https://storage.finale.prod.prologin.eu/concours-static/static/game/Modifie-Gain.webp)
+![Modification gain](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Modifie-Gain.webp)
 
 :::note
 
@@ -67,7 +67,7 @@ Pour ce faire, rien de plus simple. Il suffit de :
 1. sélectionner la couleur voulue ;
 2. cliquer sur le nœud dont la couleur doit être modifiée.
 
-![Modification couleur](https://storage.finale.prod.prologin.eu/concours-static/static/game/Couleur-Mode-Noeud.webp)
+![Modification couleur](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Couleur-Mode-Noeud.webp)
 
 ### Poser une zone de cordage (une arête)
 
@@ -80,7 +80,7 @@ Pour cela, il suffit de :
 2. sélectionner un iceberg ;
 3. sélectionner un nouvel iceberg.
 
-![Pose zone de cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/Pose-Arete-Mode-Noeud.webp)
+![Pose zone de cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Pose-Arete-Mode-Noeud.webp)
 
 :::warning
 Le jeu se basant sur un graphe simple planaire, il est impossible pour une zone
@@ -90,7 +90,7 @@ Ces cas sont signalés par un contour rouge autour des éléments entrant en
 collision avec les éléments voulant être placés, et la création de ces derniers
 n'est pas finalisée.
 
-![Erreur arête](https://storage.finale.prod.prologin.eu/concours-static/static/game/Erreur-Pose-Arete-Mode-Noeud.webp)
+![Erreur arête](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Erreur-Pose-Arete-Mode-Noeud.webp)
 :::
 
 ### Poser un iceberg **et** une zone de cordage
@@ -104,7 +104,7 @@ Pour cela, il suffit de :
 2. sélectionner un iceberg et rester appuyé sur le clic gauche ;
 3. relâcher le clic à l'emplacement du nouvel iceberg.
 
-![Pose arête et nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/Pose-Arete-Et-Noeud.webp)
+![Pose arête et nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Pose-Arete-Et-Noeud.webp)
 
 :::info
 
@@ -124,7 +124,7 @@ auxquelles il est relié.
 
 :::
 
-![Suppression nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/Supprimer-Noeud.webp)
+![Suppression nœud](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Supprimer-Noeud.webp)
 
 ## Le mode *Corde*
 
@@ -137,7 +137,7 @@ Pour ce faire, il suffit de :
 1. sélectionner un premier iceberg ;
 2. sélectionner un second iceberg.
 
-![Ajout zone de cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/Pose-Arete-Mode-Arete.webp)
+![Ajout zone de cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Pose-Arete-Mode-Arete.webp)
 
 ### Modifier la couleur d'une zone de cordage
 
@@ -146,11 +146,11 @@ Pour ce faire, il suffit de :
 1. sélectionner la couleur voulue ;
 2. cliquer sur la zone de cordage à modifier.
 
-![Couleur zone cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/Couleur-Mode-Arete.webp)
+![Couleur zone cordage](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Couleur-Mode-Arete.webp)
 
 ## Mode suppression
 
 Le mode suppression permet uniquement de supprimer des éléments, à l'aide du
 **clic gauche**.
 
-![Suppression](https://storage.finale.prod.prologin.eu/concours-static/static/game/Supprimer-Mode-Delete.webp)
+![Suppression](https://storage.finale.prod.prologin.eu/concours-static/static/game/img/Supprimer-Mode-Delete.webp)
