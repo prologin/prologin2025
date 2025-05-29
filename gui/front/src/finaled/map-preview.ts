@@ -59,6 +59,12 @@ async function main() {
 
   const resp = await fetch(import.meta.env.BASE_URL + "index.html");
   const html = await resp.text();
+
+  const tip = document.createElement("i");
+  tip.innerHTML = "Utilisez <kbd>Ctrl</kbd>+molette pour zoomer/dézoomer.";
+  tip.classList.add("zoom-tip");
+  previewDiv.parentElement!.insertBefore(tip, previewDiv);
+
   previewDiv.innerHTML = html;
   previewDiv.innerHTML += "<button id=\"fullscreen-btn\" class=\"btn\"><i class=\"fa-solid fa-expand\"></i></button>";
 
