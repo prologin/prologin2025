@@ -21,7 +21,7 @@ export class DumpPlayer
     clearSliderListeners();
     this.strategy = strategy;
     this.visualizer = new Visualizer((await strategy.fetchTour(-1)).map!);
-    this.currentTurn = 0;
+    this.currentTurn = -1;
 
     initLogsTab();
     initScoreBar();
