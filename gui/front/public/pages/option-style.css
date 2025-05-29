@@ -16,7 +16,7 @@
 .optionContent {
   background: white;
   width: 40vw; /* 3/5 of the viewport width */
-  height: 80vh; /* You can adjust as needed */
+  height: fit-content;
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
