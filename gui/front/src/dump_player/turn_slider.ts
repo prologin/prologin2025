@@ -13,7 +13,7 @@ let interval: number | undefined = undefined;
 
 let currentVisualizer: Visualizer;
 
-export let clearSliderListeners = () => {};
+export let clearSliderListeners = () => { };
 
 export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Promise<number>, fetchTurnMethod: (_: number) => Promise<Tour>, isLastTurn: (_: number) => boolean) {
   turnContainer = document.getElementById("turn-selector") as HTMLElement;
@@ -70,6 +70,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
 
   const updateInput = async (event: Event) => {
     const target: HTMLInputElement = event.target! as HTMLInputElement;
+    pauseUpdate();
     await setTurn(parseInt(target.value));
   };
   turnSelector.addEventListener("input", updateInput);
