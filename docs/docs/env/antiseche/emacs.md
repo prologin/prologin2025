@@ -1,25 +1,12 @@
 # Emacs
 
-Ouvrir un nouveau fichier
+Vous trouverez des commandes qui sont utiles pour programmer sur *Emacs*.
 
-:   `C-x C-f`
-
-Sauvegarder
-
-:   `C-x C-s`
-
-Enregistrer sous
-
-:   `C-x C-w`
-
-Changer de buffer
-
-:   `C-x b`
-
-Lister les buffers
-
-:   `C-x C-b`
-
-Tuer un buffer
-
-:   `C-x k`
+| Action | Raccourci |
+| ------------- | -------------- |
+| Ouvrir un nouveau fichier | <kbd>Ctrl</kbd> <kbd>x</kbd> + <kbd>Ctrl</kbd> <kbd>f</kbd> |
+| Sauvegarder | <kbd>Ctrl</kbd> <kbd>x</kbd> + <kbd>Ctrl</kbd> <kbd>s</kbd> |
+| Enregistrer sous | <kbd>Ctrl</kbd> <kbd>x</kbd> + <kbd>Ctrl</kbd> <kbd>w</kbd> |
+| Changer de buffer | <kbd>Ctrl</kbd> <kbd>x</kbd>+ <kbd>b</kbd> |
+| Lister les buffers | <kbd>Ctrl</kbd> <kbd>x</kbd>+ <kbd>Ctrl</kbd> <kbd>b</kbd> |
+| Tuer un buffer | <kbd>Ctrl</kbd> <kbd>x</kbd> + <kbd>Ctrl</kbd> <kbd>k</kbd> |

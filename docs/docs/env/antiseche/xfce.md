@@ -1,5 +1,7 @@
 # XFCE
 
-Verouiller sa session
+Cette page est dédiée à l'environnement XFCE et ses raccourcis.
 
-:   `Ctrl` + `Alt` + `L`
+| Action | Raccourci |
+| ------------- | -------------- |
+| Verrouiller sa session | <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>l</kbd> |

@@ -2,8 +2,9 @@
 sidebar_position: 0
 ---
 
-# Finale Prologin 2025 !
+# Finale Prologin 2025
 
-Bienvenu a la finale !
+Bienvenue à la Finale du Concours Prologin, édition 2025 !
 
-Vous trouverez ici la documentation utile pour la finale.
+Ce site récapitule l'ensemble de la documentation utile pour la Finale. Si vous
+avez la moindre question, n'hésitez pas à contacter un.e organisateur.rice !

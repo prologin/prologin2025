@@ -2,6 +2,6 @@
 sidebar_position: 0
 ---
 
-# Jeu de finale
+# Jeu de Finale
 
-Vous trouverez ici la documentation sur le jeu de finale et ses outils.
+Vous trouverez ici la documentation sur le jeu de Finale et ses outils.

@@ -1,67 +1,24 @@
 # Unix
 
-:::tip
-Le signe `$` correspond au prompt de votre shell.
-:::
+Cette page regroupe l'ensemble des commandes utiles sur un Shell Unix.
 
-**Lister les dossiers et les fichiers du dossier courant ou d'un dossier
-donné**
 
-```bash
-$ ls
-$ ls mon_dossier
-```
-
-**Se déplacer dans un dossier**
-
-```bash
-$ cd mon_dossier
-```
-
-**Créer un dossier**
-
-```bash
-$ mkdir perdu
-```
-
-**Créer un fichier**
-
-```bash
-$ touch prologin.php
-```
-
-**Copier un fichier vers un dossier**
-
-```bash
-$ cp prologin.php perdu/
-```
-
-**Déplacer un fichier vers un dossier**
-
-```bash
-$ mv prologin.php perdu/
-```
-
-**Renomer un ficher**
-
-```bash
-$ mv 41.py 42.py
-```
-
-**Supprimer un dossier. L'option supprime -r récursivement.**
-
-```bash
-$ rm test.py
-$ rm -rf perdu/
-```
+| Action | Commande |
+| ------------- | -------------- |
+| Lister les dossiers et fichiers du dossier courant | `ls` |
+| Lister les dosisers et fichiers du dossier *mon_dossier* | `ls mon_dossier` |
+| Se déplacer dans le dossier *mon_dossier* | `cd mon_dossier` |
+| Créer un dossier | `mkdir perdu` |
+| Créer un fichier | `touch prologin.js` |
+| Copier un fichier vers un dossier | `cp prologin.js perdu/` |
+| Déplacer un fichier dans un dossier  | `mv prologin.js perdu/` |
+| Renommer un fichier | `mv 41.py 42.py` |
+| Supprimer un fichier | `rm prologin.js` |
+| Supprimer un dossier | `rm -rf perdu/` |
+| Changer le mapping du clavier en français | `setxkbmap fr` |
 
 :::warning
-Cette opération est irréversible
+
+La suppression est irréversible, fais attention à ce que tu fais !
+
 :::
-
-**Changer le mapping du clavier**
-
-```bash
-$ setxkbmap fr
-$ setxkbmap us
-```
