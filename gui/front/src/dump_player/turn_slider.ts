@@ -68,6 +68,11 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     await setTurn(val);
   };
 
+  const stepUpdate = async () => {
+    stepTurn();
+    pauseUpdate();
+  };
+
   const updateInput = async (event: Event) => {
     const target: HTMLInputElement = event.target! as HTMLInputElement;
     pauseUpdate();
@@ -76,6 +81,10 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
   turnSelector.addEventListener("input", updateInput);
 
   const playUpdate = () => {
+    if (isLastTurn(parseInt(turnSelector.value))) {
+      return;
+    }
+
     pauseButton.style.display = "block";
     playButton.style.display = "none";
 
@@ -91,10 +100,11 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
   };
   pauseButton.addEventListener("click", pauseUpdate);
 
-  stepButton.addEventListener("click", stepTurn);
+  stepButton.addEventListener("click", stepUpdate);
 
   const backUpdate = async () => {
     const val = parseInt(turnSelector.value) - 1;
+    pauseUpdate();
     await setTurn(val);
   };
   backButton.addEventListener("click", backUpdate);
@@ -103,7 +113,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     turnSelector.removeEventListener("input", updateInput);
     playButton.removeEventListener("click", playUpdate);
     pauseButton.removeEventListener("click", pauseUpdate);
-    stepButton.removeEventListener("click", stepTurn);
+    stepButton.removeEventListener("click", stepUpdate);
     backButton.removeEventListener("click", backUpdate);
   };
 }
