@@ -3,6 +3,7 @@ import "./dom/init.ts";
 
 import { COLOR_MAP, loadResources, switchMode } from "./resources";
 import { EditionMode, Editor } from "./editor/editor";
+import { addOptionContainer, initOptions } from "./option.ts";
 import { app, initApp } from "./globals";
 import { closeCallback, showWarningBeforeQuit, showWarningBox } from "./dom/warningBox.ts";
 
@@ -120,7 +121,7 @@ async function showMenu() {
 
 showMenu();
 
-document.addEventListener("DOMContentLoaded", async () => {
+async function addHelpContainer() {
   const container = document.getElementById("help-container")!;
 
   const resp = await fetch("/pages/help.html");
@@ -144,6 +145,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   helpContent.addEventListener("click", (event) => {
     event.stopPropagation();
   });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await addHelpContainer();
+  await addOptionContainer();
+  initOptions();
 });
 
 // Set the limit dynamically

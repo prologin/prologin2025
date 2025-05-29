@@ -1,5 +1,6 @@
 import { Tour } from "../data/tour";
 import { Visualizer } from "../visualizer/visualizer";
+import { sliderValues } from "../option";
 
 let turnContainer: HTMLElement;
 
@@ -13,7 +14,9 @@ let interval: number | undefined = undefined;
 
 let currentVisualizer: Visualizer;
 
-export let clearSliderListeners = () => { };
+let speed: number = 500;
+
+export let clearSliderListeners = () => {};
 
 export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Promise<number>, fetchTurnMethod: (_: number) => Promise<Tour>, isLastTurn: (_: number) => boolean) {
   turnContainer = document.getElementById("turn-selector") as HTMLElement;
@@ -28,6 +31,19 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
   currentVisualizer = visualizer;
 
   currentVisualizer.draw();
+
+  const speedSlider = (document.getElementById("speed-slider__input") as HTMLInputElement);
+  speedSlider.addEventListener("change", () => {
+    const index = parseInt(speedSlider.value);
+    let speedV: number = 1;
+    if (0 <= index && index < sliderValues.length)
+      speedV = parseFloat(sliderValues[index]);
+    speed = 500 / speedV;
+    if (interval) {
+      clearInterval(interval);
+      interval = setInterval(() => stepTurn(), speed);
+    }
+  });
 
   const setTurn = async (value: number) => {
     const nbTurn = await fetchNbTurn() - 1;
@@ -63,6 +79,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
       playButton.style.display = "block";
       pauseButton.style.display = "none";
       clearInterval(interval);
+      interval = undefined;
     }
 
     await setTurn(val);
@@ -88,7 +105,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     pauseButton.style.display = "block";
     playButton.style.display = "none";
 
-    interval = setInterval(() => stepTurn(), 500);
+    interval = setInterval(() => stepTurn(), speed);
   };
   playButton.addEventListener("click", playUpdate);
 
@@ -97,6 +114,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     pauseButton.style.display = "none";
 
     clearInterval(interval);
+    interval = undefined;
   };
   pauseButton.addEventListener("click", pauseUpdate);
 
@@ -120,6 +138,7 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
 
 export function hideSlider() {
   clearInterval(interval);
+  interval = undefined;
 
   currentVisualizer?.hide();
 
