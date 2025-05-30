@@ -68,9 +68,7 @@ clients:
 names:
     - Player 1
     - Player 2
-spectators:
-    - /run/prologin2025-spectator/lib/prologin2025-spectator/libprologin2025-spectator.so
-dump: dump.json
+dump: dump.toml
 ```
 
 où :
@@ -88,6 +86,18 @@ Tu peux télécharger des cartes sur le site de Finale :
 [https://finale.prologin.eu/maps/all](https://finale.prologin.eu/maps/all/).
 
 :::
+
+## Spectateur
+
+Si jamais vous voulez visualiser votre partie en temps réel, il faut ajouter à
+la configuration :
+
+```
+spectators:
+    - /run/prologin2025-spectator/lib/prologin2025-spectator/libprologin2025-spectator.so
+```
+
+## Lancer une partie
 
 Pour lancer la partie, entre la commande suivante dans un terminal :
 
