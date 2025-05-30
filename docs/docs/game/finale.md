@@ -9,7 +9,7 @@ sidebar_position: 10
 Dans ton dossier `afs`, exécute la commande suivante :
 
 ```sh
-prologin2025-player-environment champions
+player-environment champions
 ```
 
 Un dossier `champions` est alors généré. Il contient des sous-dossiers
