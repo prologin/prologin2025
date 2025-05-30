@@ -1,8 +1,8 @@
 {
-  "label": "Frontend",
+  "label": "Outils",
   "position": 5,
   "link": {
     "type": "generated-index",
-    "description": "Documentation sur l'utilisation du frontend."
+    "description": "Documentation sur l'utilisation des outils."
   }
 }
