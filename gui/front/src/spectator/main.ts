@@ -1,5 +1,6 @@
 import "../style.css";
 
+import { addOptionContainer, initOptions } from "../option.ts";
 import { app, initApp } from "../globals";
 import { loadResources, switchMode } from "../resources";
 
@@ -44,4 +45,9 @@ if (cookies.length === 2) {
     DumpPlayer.visualizer.draw();
     DumpPlayer.redrawLogs();
   }
+});
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await addOptionContainer();
+  initOptions();
 });

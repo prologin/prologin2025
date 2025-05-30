@@ -10,11 +10,16 @@
     <script type="module" src="/src/spectator/main.ts"></script>
 
     <nav>
+      <button id="optionButton" class="menu-button" title="Options">
+        <i class="fa-solid fa-gear"></i>
+      </button>
       <label for="colorBlindInput" id="daltonian-mode" class="menu-button"><span>Mode daltonien :</span>
         <input id="colorBlindInput" type="checkbox">
         </input>
-        </label>
+      </label>
     </nav>
+
+    <div id="option-container"></div>
 
     <div id="edition-info">
       <div id="coordCursor">
@@ -35,6 +40,9 @@
 
     <div id="winning-overlay">
       <div id="winning-screen">
+        <button id="winning-screen__close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
         <h2>Partie Terminée !</h2>
         <p>Victoire du <span id="winning-player">Joueur 0</span> en <span id="recap-turn-count">n</span> tour(s).</p>
         <h4>Score final :</h4>

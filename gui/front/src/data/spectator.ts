@@ -19,14 +19,16 @@ export class Spectator implements IStrategy {
     // while the websocket is alive, listen for incoming turns
     this.ws.onmessage = (event: MessageEvent<string>) => {
       try {
-        const data: any = TOML.parse(event.data);
-        const t = Tour.ofTOMLWithMap(data[Object.keys(data)[0]]);
-        this.tours.push(t);
+        if (event.data !== "") {
+          const data: any = TOML.parse(event.data);
+          const t = Tour.ofTOMLWithMap(data[Object.keys(data)[0]]);
+          this.tours.push(t);
 
-        // if the viewer is waiting for a turn, resolve the promise
-        if (this.resolver != null) {
-          if (this.tours.length > this.requestedTurn)
-            this.resolver(t);
+          // if the viewer is waiting for a turn, resolve the promise
+          if (this.resolver != null) {
+            if (this.tours.length > this.requestedTurn)
+              this.resolver(t);
+          }
         }
       } catch (e) {
         showWarningBox("Une erreur inattendue est survenue...");
