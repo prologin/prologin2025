@@ -261,7 +261,6 @@ bool GameState::est_termine()
 void GameState::tour_suivant()
 {
   DEBUG("GameState::tour_suivant()");
-  std::ignore = est_termine();
   if (arete_prise == -1)
     {
       INFO("GameState::tour_suivant(): Saut du joueur %d", get_joueur_actuel());
@@ -276,6 +275,7 @@ void GameState::tour_suivant()
     {
       joueur_actuel = JOUEUR_1;
     }
+  std::ignore = est_termine();
   // TODO
 }
 
