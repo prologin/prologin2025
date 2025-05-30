@@ -22,7 +22,7 @@ if (currentConfig === undefined) {
 export default {
   base: "http://localhost:9000/concours-static/static/public/",
   build: {
-    minify: false,
+    minify: true,
     outDir: "dist/finaled",
     lib: {
       ...currentConfig,

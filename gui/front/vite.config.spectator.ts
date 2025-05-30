@@ -1,6 +1,6 @@
 export default {
   build: {
-    minify: false,
+    minify: true,
     outDir: "dist/spectator",
     rollupOptions: {
       input: "/public/pages/spectator.html"
