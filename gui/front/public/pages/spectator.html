@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
-    <title>Front Finale 2025</title>
+    <title>Finale 2025</title>
   </head>
   <body>
     <script type="module" src="/src/spectator/main.ts"></script>
@@ -65,19 +65,24 @@
             <span class="player-1">J1 : <span id="score-recap__j1">0</span></span>,
             <span class="player-2">J2 : <span id="score-recap__j2">0</span></span></div>
           <div id="game-score">
-            <span id="player-1__score">0</span>
-            <span class="player-1">J1</span>
+            <span id="player-1__score" class="text-highlight">0</span>
+            <div class="player player-1">J1
+              <span id="player-1__me" class="text-highlight">Toi</span>
+            </div>
             <div id="score-bar">
               <div id="score-bar__player-1" class="score-bar__component"></div>
               <div id="score-bar__player-2" class="score-bar__component"></div>
             </div>
-            <span class="player-2">J2</span>
-            <span id="player-2__score">0</span>
+            <div class="player player-2">J2
+              <span id="player-2__me" class="text-highlight">Toi</span>
+            </div>
+            <span id="player-2__score" class="text-highlight">0</span>
           </div>
         </div>
 
         <div id="turn-container">
           <div id="turn-selector">
+            <p id="play-hint" class="text-highlight">À toi de jouer !</p>
             <input type="range" id="turn-selector__range" step=1 min=0 max=0></input>
             <div id="turn-selector__controls">
               <button id="turn-selector__back-btn" class="turn-button" disabled><i class="fa-solid fa-backward-step" title="Afficher le tour précédent"></i></button>

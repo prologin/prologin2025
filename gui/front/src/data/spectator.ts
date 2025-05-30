@@ -40,14 +40,14 @@ export class Spectator implements IStrategy {
           showWarningBox(`Erreur reçue du spectateur : ${data.error}`);
         }
         if (data.action_allowed !== undefined) {
-          IGUI.canPlay = data.action_allowed;
+          IGUI.setCanPlay(data.action_allowed);
           console.info(`Can play: ${IGUI.canPlay}`);
         }
         if (data.igui !== undefined) {
           this.playerId = data.player_id;
           this.readyResolver(data.igui === true);
           if (data.igui === true) {
-            IGUI.enable();
+            IGUI.enable(data.player_id);
             console.info(`Connected to interactive GUI! Player ID: ${this.playerId}`);
           } else {
             console.info(`Connected to spectator! Player ID: ${this.playerId}`);
