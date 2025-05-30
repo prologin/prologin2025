@@ -59,7 +59,7 @@ YAML de configuration pour stechec2, le programme jouant la partie.
 Ce fichier doit être rempli comme suit :
 
 ```yaml
-rules: /run/current-system/sw/lib/libprologin2025.so
+rules: /run/prologin2025/lib/libprologin2025.so
 verbose: 3
 map: ./path/to/map.json
 clients:
@@ -68,6 +68,8 @@ clients:
 names:
     - Player 1
     - Player 2
+spectators:
+    - /run/prologin2025-spectator/lib/prologin2025-spectator/libprologin2025-spectator.so
 dump: dump.json
 ```
 
