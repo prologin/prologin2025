@@ -1,5 +1,6 @@
 import "./theme.css";
 
+import { addOptionContainer, initOptions } from "../option.js";
 import { app, initApp } from "../globals";
 
 import { DumpPlayer } from "../dump_player/dump_player.js";
@@ -86,5 +87,11 @@ async function main() {
   initFullscreenMode(canvas, btn);
   DumpPlayer.show();
 }
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await addOptionContainer();
+  initOptions();
+});
+
 
 main();

@@ -36,17 +36,19 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
   currentVisualizer.draw();
 
   const speedSlider = (document.getElementById("speed-slider__input") as HTMLInputElement);
-  speedSlider.addEventListener("change", () => {
-    const index = parseInt(speedSlider.value);
-    let speedV: number = 1;
-    if (0 <= index && index < sliderValues.length)
-      speedV = parseFloat(sliderValues[index]);
-    speed = 500 / speedV;
-    if (interval) {
-      clearInterval(interval);
-      interval = setInterval(() => stepTurn(), speed);
-    }
-  });
+  if (speedSlider != null) {
+    speedSlider.addEventListener("change", () => {
+      const index = parseInt(speedSlider.value);
+      let speedV: number = 1;
+      if (0 <= index && index < sliderValues.length)
+        speedV = parseFloat(sliderValues[index]);
+      speed = 500 / speedV;
+      if (interval) {
+        clearInterval(interval);
+        interval = setInterval(() => stepTurn(), speed);
+      }
+    });
+  }
 
   const setTurn = async (value: number) => {
     const nbTurn = await fetchNbTurn() - 1;
