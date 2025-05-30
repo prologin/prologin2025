@@ -138,25 +138,25 @@ erreur Carte::free_arete(int id) const
     }
 
     // On vérifie que les deux noeuds n'ont pas déjà 2 voisins
-    if (repr_zero.get_voisins_amas()[0] != nullptr &&
-        repr_zero.get_voisins_amas()[1] != nullptr)
+    if (repr_zero.get_voisins_amas()[0] != repr_zero.get_id() &&
+        repr_zero.get_voisins_amas()[1] != repr_zero.get_id())
     {
         return ARETE_INVALIDE;
     }
 
     // On vérifie que les deux noeuds n'ont pas déjà 2 voisins
-    if (repr_one.get_voisins_amas()[0] != nullptr &&
-        repr_one.get_voisins_amas()[1] != nullptr)
+    if (repr_one.get_voisins_amas()[0] != repr_one.get_id() &&
+        repr_one.get_voisins_amas()[1] != repr_one.get_id())
     {
         return ARETE_INVALIDE;
     }
 
     // Check if the two amas are already connected
-    if (repr_zero.is_noeud_voisin(&repr_one))
+    if (repr_zero.is_noeud_voisin(repr_one.get_id()))
     {
         return ARETE_INVALIDE;
     }
-    if (repr_one.is_noeud_voisin(&repr_zero))
+    if (repr_one.is_noeud_voisin(repr_zero.get_id()))
     {
         return ARETE_INVALIDE;
     }

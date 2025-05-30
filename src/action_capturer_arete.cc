@@ -67,8 +67,8 @@ void ActionCapturerArete::apply_on(GameState* st) const {
             st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().second).get_representant_id());
 
         // On met à jour les voisins des amas
-        repr_zero.add_voisins_amas(&repr_one);
-        repr_one.add_voisins_amas(&repr_zero);
+        repr_zero.add_voisins_amas(repr_one.get_id());
+        repr_one.add_voisins_amas(repr_zero.get_id());
 
         return;
     }

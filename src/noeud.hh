@@ -20,7 +20,7 @@ class Noeud {
     std::vector<unsigned int> polygon_amas;
 
     // Les (maximum 2) voisins directs de l'amas (valables uniquement pour les représentants)
-    std::array<Noeud*, 2> voisins_amas;
+    std::array<unsigned int, 2> voisins_amas;
 
    public:
     Noeud(unsigned int id,
@@ -43,8 +43,8 @@ class Noeud {
     // Fonction pour modifier le polygone de l'amas (d'un représentant)
     void set_polygon_amas(std::vector<unsigned int> polygon);
     // Fonctions utilitaires pour manipuler les voisins de l'amas
-    std::array<Noeud*, 2> get_voisins_amas() const;
+    std::array<unsigned int, 2> get_voisins_amas() const;
     void reset_voisins_amas();
-    void add_voisins_amas(Noeud* voisin);
-    bool is_noeud_voisin(const Noeud* voisin) const;
+    void add_voisins_amas(unsigned int voisin);
+    bool is_noeud_voisin(unsigned int voisin) const;
 };
