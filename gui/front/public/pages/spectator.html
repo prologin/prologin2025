@@ -10,13 +10,15 @@
     <script type="module" src="/src/spectator/main.ts"></script>
 
     <nav>
-      <button id="optionButton" class="menu-button" title="Options">
-        <i class="fa-solid fa-gear"></i>
-      </button>
-      <label for="colorBlindInput" id="daltonian-mode" class="menu-button"><span>Mode daltonien :</span>
-        <input id="colorBlindInput" type="checkbox">
-        </input>
-      </label>
+      <div>
+        <button id="optionButton" class="menu-button" title="Options">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <label for="colorBlindInput" id="daltonian-mode" class="menu-button"><span>Mode daltonien :</span>
+          <input id="colorBlindInput" type="checkbox">
+          </input>
+        </label>
+      </div>
     </nav>
 
     <div id="option-container"></div>
@@ -82,6 +84,7 @@
               <button id="turn-selector__play-btn" class="turn-button"><i class="fa-solid fa-play" title="Faire défiler les tours"></i></button>
               <button id="turn-selector__pause-btn" class="turn-button"><i class="fa-solid fa-pause" title="Arrêter le défilement des tours"></i></button>
               <button id="turn-selector__step-btn" class="turn-button"><i class="fa-solid fa-forward-step" title="Afficher le tour suivant"></i></button>
+              <button id="turn-skip-btn" class="turn-button">Passer le tour</button>
             </div>
           </div>
         </div>

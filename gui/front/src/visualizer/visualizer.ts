@@ -3,6 +3,7 @@ import { Container, FederatedMouseEvent, FederatedPointerEvent, FederatedWheelEv
 import initHoverPanel, { onHoverEnter, onHoverExit } from "../dom/edge-hover-panel";
 import { Arete } from "../data/arete";
 import { DebugPoint } from "../data/debugPoint";
+import { IGUI } from "../dump_player/igui_info";
 import { INoeud } from "../data/iNoeud";
 import { MapData } from "../data/mapData";
 import { NodeMap } from "../data/noeud/noeudMap";
@@ -24,6 +25,8 @@ export class Visualizer {
   allowMove: ((_arg0: FederatedMouseEvent) => boolean) = () => true;
 
   allowScroll: ((_arg0: FederatedMouseEvent) => boolean) = () => true;
+
+  currentArete: number = -1;
 
   static nodeSpriteSize: number = 100;
   static nodeSpacing: number = Visualizer.nodeSpriteSize * 1.4;
@@ -222,9 +225,24 @@ export class Visualizer {
       graphics.interactive = true;
       graphics.on("pointermove", (event: FederatedPointerEvent) => {
         onHoverEnter(arete, event.globalX, event.globalY);
+        this.currentArete = arete.getId();
+        if (IGUI.isActive && IGUI.canPlay)
+          graphics.alpha = 0.5;
+        else
+          graphics.alpha = 1.0;
       });
+
+      graphics.on("click", () => {
+        if (!IGUI.isActive || !IGUI.canPlay)
+          return;
+
+        IGUI.selectEdge(arete.getId());
+      });
+
       graphics.on("pointerleave", () => {
         onHoverExit();
+        this.currentArete = -1;
+        graphics.alpha = 1.0;
       });
 
       this.container.addChild(graphics);

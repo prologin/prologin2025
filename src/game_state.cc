@@ -152,8 +152,6 @@ void GameState::dump_contraction(std::ostream& dumposs) const
 
 void GameState::dump(std::ostream& dumposs) const
 {
-    if (tour_finished > 0 && tour_finished < tour)
-    return;
     dumposs << "[Tour_" << tour << "]\n";
     dump_carte(dumposs);
     dump_debug(dumposs);
@@ -178,6 +176,8 @@ void GameState::dump(std::ostream& dumposs) const
 
 void Rules::dump_state(std::ostream& ss)
 {
+  if (api_->game_state().tour_finished > 0 && api_->game_state().tour_finished < api_->game_state().tour)
+    return;
   INFO("dump_state()");
   INFO("  tour = %d", api_->game_state().tour);
   INFO("  joueur_actuel = %d", api_->game_state().joueur_actuel);

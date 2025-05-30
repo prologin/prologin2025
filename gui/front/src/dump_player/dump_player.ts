@@ -1,10 +1,13 @@
 import { addLogEntry, clearLogs, hideLogs, initLogsTab, showLogs } from "./logs.js";
 import { clearSliderListeners, hideSlider, initSlider, showSlider } from "./turn_slider.ts";
 import { hideScoreBar, initScoreBar, showScoreBar, updateScore } from "./score-bar.ts";
+import { IGUI } from "./igui_info.ts";
 import { IStrategy } from "../data/iStrategy.ts";
+import { Spectator } from "../data/spectator.ts";
 import { Visualizer } from "../visualizer/visualizer.ts";
 import { onHoverChildExit } from "../dom/hover-panel.ts";
 import { onHoverExit } from "../dom/edge-hover-panel.ts";
+import { showWarningBox } from "../dom/warningBox.ts";
 
 export class DumpPlayer
 {
@@ -16,6 +19,14 @@ export class DumpPlayer
     this.strategy = undefined!;
     this.visualizer = undefined!;
   }
+
+  static errorCodeToMsg: { [code: number]: string } = {
+    1: "cette arête a déjà été capturée.",
+    2: "vous avez déjà joué pendant ce tour.",
+    3: "la couleur de l'arête ne correspond pas à une des couleurs à jouer.",
+    4: "l'arête est invalide. Elle ne peut pas être prise ou n'existe pas.",
+    5: "la position est à l'extérieur de la carte",
+  };
 
   static async setStrategy(strategy: IStrategy) {
     clearSliderListeners();
@@ -59,6 +70,7 @@ export class DumpPlayer
     };
 
     await initSlider(this.visualizer, async () => await strategy.getNombreTour(), updateTurn, (turn) => this.strategy.isLastTurn(turn));
+
     this.show();
   }
 
@@ -80,5 +92,31 @@ export class DumpPlayer
     for (let i = 0; i <= this.currentTurn; i++) {
       addLogEntry(i, await this.strategy.fetchTourMetadata(i));
     }
+  }
+
+  static async selectEdge(id: number) {
+    if (!(this.strategy instanceof Spectator))
+      return;
+
+    let status: number;
+    try {
+      status = await this.strategy.capturerArete(id);
+    } catch (error) {
+      showWarningBox((<Error>error).message);
+      return;
+    }
+    if (status !== 0) {
+      showWarningBox(`Arête invalide : ${this.errorCodeToMsg[status]}`);
+      return;
+    }
+
+    this.strategy.loadTurns();
+  }
+
+  static async skipTurn() {
+    if (!IGUI.isActive)
+      return;
+
+    await (<Spectator> this.strategy).loadTurns();
   }
 };

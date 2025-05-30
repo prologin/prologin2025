@@ -1,11 +1,19 @@
 import asyncio
-from http import server
 import logging
 import logging.config
 import os
 from pathlib import Path
 import sys
 import webbrowser
+from api import (
+    adversaire,
+    capturer_arete,
+    historique,
+    info_couleurs_a_jouer,
+    moi,
+    dump_tour_actuel,
+    tour_actuel,
+)
 
 champion_path = Path(os.environ["CHAMPION_PATH"])
 sys.path.append(str(champion_path / "site-packages"))
@@ -54,6 +62,12 @@ ws = web.WebSocketResponse()
 turns = 0
 spectator_future = asyncio.get_event_loop().create_future()
 
+igui_has_played = False
+
+
+def is_igui():
+    return player_id < 3
+
 
 # simple redirect from / to /index.html (aiohttp's static server doesn't redirect to index.html)
 @routes.get("")
@@ -64,7 +78,7 @@ async def root_handler(request: BaseRequest):
 # this is where the websocket connection happens
 @routes.get("/spectator")
 async def spectator_ws(request: BaseRequest):
-    global spectator_future, turns  # allows re-creating a new future when done, and edit turns
+    global spectator_future, igui_has_played, turns  # allows re-creating a new future when done, and edit turns
 
     if ws.prepared and not ws.closed:
         ws_log.error("A client attempted WS connection when there is an active connection")
@@ -72,6 +86,7 @@ async def spectator_ws(request: BaseRequest):
 
     await ws.prepare(request)
     ws_log.info("Frontend connected!")
+    await ws.send_json({"igui": is_igui(), "player_id": player_id})
 
     # infinite loop that will read any incoming message
     # if the loop breaks, the websocket connection dies
@@ -100,12 +115,39 @@ async def spectator_ws(request: BaseRequest):
                 turns = float("inf") if t == -1 else t
             else:
                 turns += 1
+            if is_igui() and turns == float("inf"):
+                await ws.send_json({"error": "Cannot indefinitely skip turns in IGUI mode"})
+                continue
             spectator_future.set_result(True)
             spectator_future = asyncio.get_event_loop().create_future()
         # pause
         elif op == 2:
             ws_log.debug("Received op=2, pausing the spectator")
             turns = 0
+        # action
+        elif op == 3:
+            ws_log.debug("Received op=3, performing action")
+            if not is_igui():
+                await ws.send_json(
+                    {"error": "Cannot perform action, champion is running in spectator mode"}
+                )
+                continue
+            try:
+                arete_id = data["data"]["arete_id"]
+            except KeyError:
+                await ws.send_json({"error": "No arete_id given"})
+                continue
+            ws_log.debug(f"Capturing arete {arete_id}")
+            result = capturer_arete(arete_id)
+            await ws.send_json(
+                {
+                    "callback": result,
+                    "map": dump_tour_actuel().replace(
+                        f"Joueur={adversaire()}", f"Joueur={player_id}"
+                    ),
+                }
+            )
+            igui_has_played = True
         else:
             ws_log.warning(f"Unknown opcode received: {op}")
             await ws.send_json({"error": "Unknown opcode"})
@@ -122,6 +164,9 @@ runner = web.AppRunner(app)
 
 
 async def start_server():
+    global player_id
+    player_id = moi()
+
     async def wait_for_connection(delta: float = 0.1):
         while True:
             if ws.prepared:
@@ -150,21 +195,51 @@ async def stop_server():
     await runner.cleanup()
 
 
-async def next_turn(data: str):
+async def next_turn(force_ending: bool = False):
     if not ws.prepared:
         server_log.error("WebSockets server not started!")
         return
-    await ws.send_str(data)
-    await wait_for_unlock()
+    dump = dump_tour_actuel()
+    tour = tour_actuel()
+    if is_igui() and tour >= 0:
+        couleur_1, couleur_2 = info_couleurs_a_jouer()
+        prev_dump = (
+            dump.replace(f"Tour_{tour}", f"Tour_{tour-1}")
+            .replace("Arete_prise=-1", f"Arete_prise={historique()[-1][1] if tour > 0 else -1}")
+            .replace("Couleur_1=-1", f"Couleur_1={couleur_1}")
+            .replace("Couleur_2=-1", f"Couleur_2={couleur_2}")
+        )
+        await ws.send_json({"map": prev_dump})
+    else:
+        await ws.send_json({"map": dump})
+    await wait_for_unlock(force_ending)
 
 
-async def wait_for_unlock():
-    global turns
+async def next_turn_in_game():
+    await ws.send_json({"action_allowed": is_igui()})
+    try:
+        await next_turn()
+    finally:
+        await ws.send_json({"action_allowed": False})
+
+
+async def wait_for_unlock(bypass: bool = False):
+    global turns, igui_has_played
     await asyncio.sleep(0)
+
+    if is_igui() and not igui_has_played:
+        # the turn data is normally sent with op=3
+        # if a turn is skipped, the igui still needs the current turn
+        await ws.send_json(
+            {"map": dump_tour_actuel().replace(f"Joueur={adversaire()}", f"Joueur={player_id}")}
+        )
+
     if turns > 0:
         turns -= 1
         spectator_log.debug(f"Consuming one turn, {turns} turns left to play")
         return
-    spectator_log.debug("No more turns, blocking until next request")
-    await spectator_future
-    await wait_for_unlock()
+    if not bypass:
+        spectator_log.debug("No more turns, blocking until next request")
+        await spectator_future
+        await wait_for_unlock()
+    igui_has_played = False

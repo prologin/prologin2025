@@ -1,5 +1,6 @@
 import { hideWinningScreen, showWinningScreen } from "./winning-screen";
 
+import { IGUI } from "./igui_info";
 import { Tour } from "../data/tour";
 import { Visualizer } from "../visualizer/visualizer";
 import { sliderValues } from "../option";
@@ -52,15 +53,6 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     if (nbTurn !== parseInt(turnSelector.max))
       turnSelector.setAttribute("max", nbTurn.toString());
 
-    const turn = await fetchTurnMethod(value - 1);
-    const map = turn.map!;
-    currentVisualizer.clearMap();
-    currentVisualizer.loadMap(map);
-    currentVisualizer.draw();
-
-    turnSelector.value = value.toString();
-    turnSelector.style.backgroundSize = (value / nbTurn) * 100 + "% 100%";
-
     if (value === parseInt(turnSelector.min)) {
       backButton.disabled = true;
       stepButton.disabled = false;
@@ -73,6 +65,19 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
       backButton.disabled = false;
       stepButton.disabled = false;
     }
+
+    if (IGUI.isActive && value - 1 === nbTurn) {
+      return;
+    }
+
+    const turn = await fetchTurnMethod(value - 1);
+    const map = turn.map!;
+    currentVisualizer.clearMap();
+    currentVisualizer.loadMap(map);
+    currentVisualizer.draw();
+
+    turnSelector.value = value.toString();
+    turnSelector.style.backgroundSize = (value / nbTurn) * 100 + "% 100%";
 
     if (isLastTurn(value))
       showWinningScreen(turn.metadata, nbTurn);
@@ -142,6 +147,9 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     stepButton.removeEventListener("click", stepUpdate);
     backButton.removeEventListener("click", backUpdate);
   };
+
+  if (IGUI.isActive)
+    playUpdate();
 }
 
 export function hideSlider() {
@@ -167,7 +175,7 @@ export function showSlider() {
   if (currentVisualizer != null) {
     currentVisualizer.draw();
   }
-  if (playButton != null) {
+  if (playButton != null && !IGUI.isActive) {
     playButton.style.display = "block";
   }
   if (turnContainer != null) {
