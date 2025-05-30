@@ -29,7 +29,12 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
         auto [ax, ay] = a.get_coord();
         auto [bx, by] = b.get_coord();
 
-        if ((ay > py) != (by > py)) {
+        if (ay < by) {
+            std::swap(ax, bx);
+            std::swap(ay, by);
+        }
+
+        if ((ay > py) && (by <= py)) {
             double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
 
             if (intersectionX >= px) {
@@ -62,8 +67,12 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon)
         auto [ax, ay] = a->get_coord();
         auto [bx, by] = b->get_coord();
 
-        if ((ay > py) != (by > py))
-        {
+        if (ay < by) {
+            std::swap(ax, bx);
+            std::swap(ay, by);
+        }
+
+        if ((ay > py) && (by <= py)) {
             double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
 
             if (intersectionX >= px)
@@ -91,8 +100,12 @@ bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygo
         double bx = b->get_coord().first;
         double by = b->get_coord().second;
 
-        if ((ay > py) != (by > py))
-        {
+        if (ay < by) {
+            std::swap(ax, bx);
+            std::swap(ay, by);
+        }
+
+        if ((ay > py) && (by <= py)) {
             double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
 
             if (intersectionX >= px)
