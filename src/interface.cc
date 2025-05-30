@@ -47,8 +47,9 @@ extern "C" int api_score(int joueur) {
     return api->score(joueur);
 }
 
-extern "C" void api_info_fusion() {
-    api->info_fusion();
+extern "C" fusion api_info_fusion()
+{
+    return api->info_fusion();
 }
 
 extern "C" erreur api_debug_position(position pos, caillou_debug caillou) {
