@@ -19,7 +19,7 @@ export function showWinningScreen(metadata: TourMetadata, turnNumber: number) {
     exitButton = document.getElementById("winning-screen__close") as HTMLElement;
   }
 
-  winningPlayer.innerText = `Joueur ${metadata.scoreJ1 < metadata.scoreJ2 ? "1" : "2"}`;
+  winningPlayer.innerText = `Joueur ${metadata.scoreJ1 > metadata.scoreJ2 ? "1" : "2"}`;
   player1Score.innerText = metadata.scoreJ1.toString();
   player2Score.innerText = metadata.scoreJ2.toString();
   winningScreen.style.display = "block";
