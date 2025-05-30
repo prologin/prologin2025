@@ -835,7 +835,7 @@ input[type="file"]::file-selector-button:hover {
     color: #F2830D;
 }
 
-#warning-box__close {
+#warning-box__close, #winning-screen__close {
     background: transparent;
     border: none;
     position: absolute;
@@ -848,7 +848,7 @@ input[type="file"]::file-selector-button:hover {
   justify-content: space-between;
 }
 
-#box-overlay {
+#box-overlay, #winning-overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -887,4 +887,52 @@ input[type="file"]::file-selector-button:hover {
 
 #warning-box__notSaveButton:hover {
     background-color: color-mix(in srgb, 80% #EB5547, black);
+}
+
+/* === Winning screen === */
+
+#winning-screen {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background-color: white;
+    border-radius: 10px;
+
+    width: 20%;
+    padding: 15px;
+
+    text-align: center;
+    z-index: 10;
+}
+
+#recap-score {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+#winning-overlay {
+    z-index: 5;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  background: var(--confetti-color, red);
+  opacity: 0.9;
+  animation: confetti-fall var(--fall-duration, 4s) linear infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0.8;
+  }
 }

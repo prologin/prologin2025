@@ -1,3 +1,5 @@
+import { hideWinningScreen, showWinningScreen } from "./winning-screen";
+
 import { Tour } from "../data/tour";
 import { Visualizer } from "../visualizer/visualizer";
 import { sliderValues } from "../option";
@@ -50,7 +52,8 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
     if (nbTurn !== parseInt(turnSelector.max))
       turnSelector.setAttribute("max", nbTurn.toString());
 
-    const map = (await fetchTurnMethod(value - 1)).map!;
+    const turn = await fetchTurnMethod(value - 1);
+    const map = turn.map!;
     currentVisualizer.clearMap();
     currentVisualizer.loadMap(map);
     currentVisualizer.draw();
@@ -70,6 +73,11 @@ export async function initSlider(visualizer: Visualizer, fetchNbTurn: () => Prom
       backButton.disabled = false;
       stepButton.disabled = false;
     }
+
+    if (isLastTurn(value))
+      showWinningScreen(turn.metadata, nbTurn);
+    else
+      hideWinningScreen();
   };
 
   const stepTurn = async () => {
