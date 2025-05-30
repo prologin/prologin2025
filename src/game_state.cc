@@ -215,14 +215,14 @@ bool GameState::est_termine()
       return true;
     }
 
-  if (sauts[0] > NBR_MAX_SAUTS)
+  if (sauts[0] >= NBR_MAX_SAUTS)
     {
       INFO("FIN: JOUEUR 0 MAX SAUTS");
       set_scores(1);
       tour_finished = tour;
       return true;
     }
-  if (sauts[1] > NBR_MAX_SAUTS)
+  if (sauts[1] >= NBR_MAX_SAUTS)
     {
       INFO("FIN: JOUEUR 1 MAX SAUTS");
       set_scores(0);
