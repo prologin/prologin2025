@@ -196,7 +196,6 @@ export class Visualizer {
     while (this.container.children[0]) {
       this.container.removeChild(this.container.children[0]);
     }
-    const outline = new Graphics();
 
     const min = new Vector2(this.mapData.minX, this.mapData.minY);
 
@@ -210,7 +209,7 @@ export class Visualizer {
       const end = arete.getFin().getPosition().subtract(min).multiply(Visualizer.nodeSpacing).add(strokeOffset);
 
       const texture = COLOR_MAP[arete.getCouleur()];
-      const graphics = new Graphics();
+      const graphics = new Graphics({ zIndex: -1 });
       graphics
         .moveTo(start.x, height - start.y)
         .lineTo(end.x, height - end.y)
@@ -228,8 +227,14 @@ export class Visualizer {
         onHoverExit();
       });
 
-      graphics.zIndex = -1;
       this.container.addChild(graphics);
+
+
+      const outlineLabel = arete.getDebut().getId() + "_" + arete.getFin().getId();
+      const outline = new Graphics({
+        label: outlineLabel,
+        zIndex: -2,
+      });
 
       if (arete.getProprietaire() > 0) {
         const outlineColor = arete.getProprietaire() === 1 ? 0x00ff00 : 0xff0000;
@@ -243,10 +248,9 @@ export class Visualizer {
             width: Visualizer.ARETE_WIDTH + 10,
           });
       }
+      this.container.addChild(outline);
     }
 
-    outline.zIndex = -2;
-    this.container.addChild(outline);
 
     this.nodeTilemap.drawNodes(this.mapData.bords, this.container, showGain);
 
@@ -303,32 +307,48 @@ export class Visualizer {
       this.container.removeChild(this.container.children[0]);
   }
 
-  focusOnEdge(id: number) {
-    const nodeSize = Visualizer.nodeSpriteSize * this.scale;
+  interval: number | undefined;
+  timeout: number | undefined;
 
+  focusOnEdge(id: number) {
     const computedStyle = window.getComputedStyle(logsPanel);
     const logsPanelSize = parseInt(computedStyle.getPropertyValue("margin-right")) +
       parseInt(computedStyle.getPropertyValue("width"));
 
-    const screenCenter = new Vector2(window.innerWidth - logsPanelSize,
-      window.innerHeight - nodeSize).divide(2);
-
+    const centerX = (app.renderer.width / this.container.scale.x) / 2;
+    const centerY = (app.renderer.height / this.container.scale.y) / 2;
 
     const edge = this.mapData.edges.find(e => e.getId() === id);
 
-    const min = new Vector2(this.mapData.minX, this.mapData.minY);
-    const spacing = Visualizer.nodeSpacing * this.scale;
+    if (edge != null) {
+      const startPos = this.getTechnicalPosition(edge.getDebut());
+      const endPos = this.getTechnicalPosition(edge.getFin());
+      const x = startPos.x < endPos.x ? startPos.x + (endPos.x - startPos.x) / 2 :
+        endPos.x + (startPos.x - endPos.x) / 2;
+      const y = startPos.y < endPos.y ? startPos.y + (endPos.y - startPos.y) / 2 :
+        endPos.y + (startPos.y - endPos.y) / 2;
 
-    const pos = edge!.getDebut().getPosition().add(edge!.getFin().getPosition())
-      .divide(2)
-      .subtract(min);
+      this.container.pivot.set(x - centerX + logsPanelSize / 2, y - centerY);
+      this.container.position.set(0, 0);
+    }
 
-
-    const yOffset = this.mapData.height - pos.y;
-    const x = pos.x * spacing + (Math.ceil(pos.x / 2)) * nodeSize;
-    const y = yOffset * spacing + (Math.ceil(yOffset / 2)) * nodeSize;
-
-    this.container.pivot.set(x, y);
-    this.container.position.set(screenCenter.x, screenCenter.y);
+    const outline = this.container
+      .getChildByLabel(edge?.getDebut().getId() + "_" + edge?.getFin().getId());
+    if (outline != null) {
+      clearTimeout(this.timeout);
+      clearInterval(this.interval);
+      const blinking = async () => {
+        this.container.removeChild(outline);
+        await new Promise(r => setTimeout(r, 500));
+        this.container.addChild(outline);
+      };
+      blinking();
+      this.interval = setInterval(() => blinking(), 1000);
+      const clear = async () => {
+        await new Promise(r => this.timeout = setTimeout(r, 8000));
+        clearInterval(this.interval);
+      };
+      clear();
+    }
   }
 }
