@@ -157,6 +157,10 @@ details pre {
     margin: 0;
 }
 
+.select2-container {
+    color: black;
+}
+
 /* === front gui === */
 
 #replay nav, #map-preview nav, .main-menu, .exit-menu, .edition-menu, .colors {
