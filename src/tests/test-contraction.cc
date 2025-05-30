@@ -2,11 +2,6 @@
 #include "contraction.hh"
 #include "test-helpers.hh"
 
-TEST_F(ApiTestSanteny, TestContractionGetVide) {
-    const auto& st = api->game_state();
-    ASSERT_EQ(get_cycle_from_arete(0, st.carte).size(), 0);
-}
-
 TEST_F(ApiTestSanteny, TestContractionGetTriangle) {
     auto& st = api->game_state();
     Carte& carte = st.carte;
