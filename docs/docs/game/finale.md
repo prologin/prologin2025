@@ -104,3 +104,17 @@ Pour lancer la partie, entre la commande suivante dans un terminal :
 ```bash
 stechec2-run config.yml
 ```
+
+## Jouer contre son champion
+
+Pour jouer contre son champion, il faut modifier le fichier de configuration.
+Pour ce faire, il faut remplacer un des clients par le spectateur, tel que :
+```
+clients:
+    - ./champion.so
+    - /run/prologin2025-spectator/lib/prologin2025-spectator/libprologin2025-spectator.so
+```
+:::info
+Il est possible de mettre 2 spectateurs pour lancer un match contre
+soi-même.
+:::
