@@ -4,6 +4,10 @@ sidebar_position: 1
 
 # Fonctionnement de l'application Finale 2025
 
+:::info
+Vous pouvez retrouver l'application dans `Applications > Développement > Prologin2025`
+:::
+
 L'application *Finale 2025* offre 2 options :
 
 - création et édition de carte;
