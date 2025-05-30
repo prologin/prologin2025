@@ -104,6 +104,58 @@ bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygo
     return (crossings % 2) != 0;
 }
 
+bool check_possible_contraction(unsigned int id_arete, const Carte& carte) {
+    std::vector<unsigned int> cycle;
+    if (carte.get_arete(id_arete).get_proprietaire() == PERSONNE)
+        return false;
+
+    cycle.push_back(
+        carte.get_noeud(carte.get_arete(id_arete).get_noeuds().first).get_id());
+    cycle.push_back(
+        carte.get_noeud(carte.get_arete(id_arete).get_noeuds().second).get_id());
+
+    while (
+        carte.get_noeud(cycle[0]).get_representant_id()
+        != carte.get_noeud(cycle[cycle.size() - 1]).get_representant_id()
+    ) {
+        unsigned int i = 0;
+        const Noeud& last_noeud = carte.get_noeud(cycle[cycle.size() - 1]);
+        const Noeud& last_last_noeud = carte.get_noeud(cycle[cycle.size() - 2]);
+        for (; i < carte.get_aretes().size(); i++) {
+            const Arete& cur_arete = carte.get_arete(i);
+            if (cur_arete.get_proprietaire() == PERSONNE
+                || cur_arete.get_proprietaire() == INEXISTANT)
+                continue;
+
+            if (
+                carte.get_noeud(cur_arete.get_noeuds().first).get_representant_id() == last_noeud.get_representant_id()
+                && carte.get_noeud(cur_arete.get_noeuds().second).get_representant_id() != last_last_noeud.get_representant_id()
+            ) {
+            // first est le noeud commun et second n'est pas relié à first
+                cycle.push_back(
+                carte.get_noeud(cur_arete.get_noeuds().second).get_id());
+                break;
+            }
+            if (
+                carte.get_noeud(cur_arete.get_noeuds().second).get_representant_id() == last_noeud.get_representant_id()
+                && carte.get_noeud(cur_arete.get_noeuds().first).get_representant_id() != last_last_noeud.get_representant_id()
+            ) {
+                // second est le noeud commun et first n'est pas relié à first
+                cycle.push_back(
+                carte.get_noeud(cur_arete.get_noeuds().first).get_id());
+                break;
+            }
+        }
+        if (i == carte.get_aretes().size()) {
+            // Il n'y a pas de cycle, on retour un cycle vide
+            cycle.clear();
+            return false;
+        }
+    }
+
+    return true;
+}
+
 const std::vector<unsigned int> get_aretes_around_noeud(unsigned int id_noeud, const Carte& carte) {
     std::vector<unsigned int> aretes;
     DEBUG("get_aretes_around_noeud(%u)", id_noeud);

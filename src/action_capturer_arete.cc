@@ -55,11 +55,12 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     }
 
     // Vérifie s'il y a besoin de faire une contraction
-    const std::vector<unsigned int> cycle = get_cycle_from_arete(id_, st->carte);
+    bool contraction_possible = check_possible_contraction(id_, st->carte);
+
     st->historique_actions.push_back({player_id_, id_});
 
     // Si y'a pas de contraction à faire, on sort
-    if (cycle.empty()) {
+    if (!contraction_possible) {
         Noeud& repr_zero =
             st->carte.get_noeud(st->carte.get_noeud(arete.get_noeuds().first).get_representant_id());
         Noeud& repr_one =
@@ -73,6 +74,8 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     }
 
     arete.set_proprietaire(INEXISTANT);
+
+    const std::vector<unsigned int> cycle = get_cycle_from_arete(id_, st->carte);
 
     // Sinon, on fait la contraction
     st->scores[st->joueur_actuel - 2] +=

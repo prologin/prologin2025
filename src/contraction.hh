@@ -12,3 +12,5 @@ std::vector<unsigned int> get_cycle_from_arete(unsigned int id_arete,
 int contract_cycle(const std::vector<unsigned int> &cycle,
                    GameState* st,
                    unsigned char couleur);
+
+bool check_possible_contraction(unsigned int id_arete, const Carte& carte);
