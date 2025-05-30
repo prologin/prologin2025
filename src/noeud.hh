@@ -17,7 +17,7 @@ class Noeud {
 
     /* Polygone de l'amas
     Par convention, un noeud seul est son propre polygone. */
-    std::vector<Noeud*> polygon_amas;
+    std::vector<unsigned int> polygon_amas;
 
     // Les (maximum 2) voisins directs de l'amas (valables uniquement pour les représentants)
     std::array<Noeud*, 2> voisins_amas;
@@ -39,9 +39,9 @@ class Noeud {
     bool is_part_of_cluster() const;
     // Renvoie le polygone de l'amas de ce noeud, valable uniquement sur les
     // représentants
-    std::vector<Noeud*> get_polygon_amas() const;
+    std::vector<unsigned int> get_polygon_amas() const;
     // Fonction pour modifier le polygone de l'amas (d'un représentant)
-    void set_polygon_amas(std::vector<Noeud*> polygon);
+    void set_polygon_amas(std::vector<unsigned int> polygon);
     // Fonctions utilitaires pour manipuler les voisins de l'amas
     std::array<Noeud*, 2> get_voisins_amas() const;
     void reset_voisins_amas();

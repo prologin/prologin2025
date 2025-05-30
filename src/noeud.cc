@@ -11,7 +11,7 @@ Noeud::Noeud(unsigned int id,
       coord(coord),
       polygon_amas{},
       voisins_amas{nullptr, nullptr} {
-    polygon_amas.push_back(this);
+    polygon_amas.push_back(this->id);
 }
 
 int Noeud::get_gain() const {
@@ -58,12 +58,12 @@ bool Noeud::is_part_of_cluster() const {
     return id != representant;
 }
 
-std::vector<Noeud*> Noeud::get_polygon_amas() const {
+std::vector<unsigned int> Noeud::get_polygon_amas() const {
     return polygon_amas;
 }
 
-void Noeud::set_polygon_amas(std::vector<Noeud*> polygon) {
-    polygon_amas = std::move(polygon);
+void Noeud::set_polygon_amas(std::vector<unsigned int> polygon) {
+    polygon_amas = polygon;
 }
 
 std::array<Noeud*, 2> Noeud::get_voisins_amas() const {

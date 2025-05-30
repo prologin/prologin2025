@@ -313,19 +313,19 @@ bool Carte::is_bord(int id_arete) const
 
     for (int i = 0; i < repr.get_polygon_amas().size() - 1; i++)
     {
-        Noeud* p1 = repr.get_polygon_amas()[i];
-        Noeud* p2 = repr.get_polygon_amas()[i + 1];
-        if (p1->get_id() == n1.get_id() && p2->get_id() == n2.get_id())
+        const Noeud& p1 = get_noeud(repr.get_polygon_amas()[i]);
+        const Noeud& p2 = get_noeud(repr.get_polygon_amas()[i + 1]);
+        if (p1.get_id() == n1.get_id() && p2.get_id() == n2.get_id())
             return true;
-        if (p2->get_id() == n1.get_id() && p1->get_id() == n2.get_id())
+        if (p2.get_id() == n1.get_id() && p1.get_id() == n2.get_id())
             return true;
     }
     
-    Noeud* p1 = repr.get_polygon_amas()[repr.get_polygon_amas().size() - 1];
-    Noeud* p2 = repr.get_polygon_amas()[0];
-    if (p1->get_id() == n1.get_id() && p2->get_id() == n2.get_id())
+    const Noeud& p1 = get_noeud(repr.get_polygon_amas()[repr.get_polygon_amas().size() - 1]);
+    const Noeud& p2 = get_noeud(repr.get_polygon_amas()[0]);
+    if (p1.get_id() == n1.get_id() && p2.get_id() == n2.get_id())
         return true;
-    if (p2->get_id() == n1.get_id() && p1->get_id() == n2.get_id())
+    if (p2.get_id() == n1.get_id() && p1.get_id() == n2.get_id())
         return true;
     
     return false;

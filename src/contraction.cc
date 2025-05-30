@@ -443,7 +443,7 @@ int contract_cycle(const std::vector<unsigned int>& cycle,
     auto& noeud = st->carte.get_noeud(rep_id);
     noeud.set_gain(gain_nouveau_noeud);
     noeud.set_couleur(st->carte.get_arete(st->historique_actions.back().arete_id).get_couleur());
-    noeud.set_polygon_amas(std::move(polygon));
+    noeud.set_polygon_amas(cycle);
     for (unsigned int n : noeuds_concernes)
     {
         st->carte.get_noeud(n).set_representant(rep_id);
