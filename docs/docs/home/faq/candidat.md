@@ -68,5 +68,5 @@ d'erreurs !
 ## Créer ses propres cartes
 
 Il est possible de créer vos propres cartes en utilisant l\'éditeur de map
-qui vous est fourni. Celui-ci est accessible en lançant `prologin2025`
+qui vous est fourni. Celui-ci est accessible en lançant `prologin2025-front`
 et en cliquant sur \"Éditeur de cartes\".
