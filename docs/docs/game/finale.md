@@ -89,7 +89,7 @@ Tu peux télécharger des cartes sur le site de Finale :
 
 ## Spectateur
 
-Si jamais vous voulez visualiser votre partie en temps réel, il faut ajouter à
+Pour visualiser une partie en temps réel, il faut ajouter la section suivante à
 la configuration :
 
 ```
