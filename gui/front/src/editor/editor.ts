@@ -117,7 +117,7 @@ export class Editor extends Visualizer {
     const newNodes: Array<INoeud> = [];
     this.mapData.nodes.sort((a, b) => a.getId() < b.getId() ? -1 : 1);
     for (const node of this.mapData.nodes) {
-      newNodes.push(EditorNoeud.ofINoeud(this.master, node, this.mapData.height));
+      newNodes.push(EditorNoeud.ofINoeud(this.master, node, this.mapData));
     }
     this.mapData.nodes = newNodes;
 

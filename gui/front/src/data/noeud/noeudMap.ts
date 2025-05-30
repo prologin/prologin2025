@@ -40,6 +40,7 @@ export class NodeMap {
 
   buildNodeHover(node: INoeud, parent: INoeud | null, x: number, y: number, container: Container)
   {
+    // A cause du 16:9 des écrans
     const divFactor = 1.8;
     const gr = new Graphics()
     .circle(x, y + this.spriteSize / (divFactor * 4), this.spriteSize / divFactor)

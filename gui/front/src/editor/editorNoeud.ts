@@ -3,6 +3,7 @@ import { EditionMode, MasterType, WAITING_ERR_SEC, isCollide } from "./editor";
 import { COLOR_MAP } from "../resources";
 import { EditorArete } from "./editorArete";
 import { INoeud } from "../data/iNoeud";
+import { MapData } from "../data/mapData";
 import { Vector2 } from "../utils/vector2";
 import { Visualizer } from "../visualizer/visualizer";
 
@@ -77,11 +78,12 @@ export class EditorNoeud extends Graphics implements INoeud {
     this.errorStroke = { nb: 0, val: { alpha: 1, color: 0xff0000, width: 10 } };
   }
 
-  static ofINoeud(master: MasterType, node: INoeud, height: number): EditorNoeud {
+  static ofINoeud(master: MasterType, node: INoeud, mapData: MapData): EditorNoeud {
     var target = new EditorNoeud(master, COLOR_MAP[node.getCouleur()]);
+    const pos = node.getPosition().subtract(new Vector2(mapData.minX, mapData.minY));
     target.setPosition(
-      node.getPosition().x * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2,
-      (height - node.getPosition().y) * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2);
+      pos.x * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2,
+      (mapData.height - pos.y) * Visualizer.nodeSpacing + Visualizer.nodeSpacing / 2);
     target.gain = node.getGain();
     target.isSet = true;
     return target;

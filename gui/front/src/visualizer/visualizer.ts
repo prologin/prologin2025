@@ -79,9 +79,8 @@ export class Visualizer {
           this.mapData.minX) * 100)
         / 100;
       point.y = -Math.round(
-        (((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing) +
-          this.mapData.minY - 1) * 100)
-        / 100;
+        (((point.y - Visualizer.nodeSpacing / 2) / Visualizer.nodeSpacing)) * 100)
+        / 100 + this.mapData.height + this.mapData.minY;
 
       coordDiv.innerText = "x : " + Math.round(point.x) + ", y : " + Math.round(point.y);
     }
