@@ -51,9 +51,9 @@ void GameState::debug_pos(position pos, caillou_debug caillou)
 {
   if (caillou == PAS_DE_CAILLOU)
     {
-      std::remove_if(
+      historique_debugs.erase(std::remove_if(
         historique_debugs.begin(), historique_debugs.end(),
-        [&pos](const Debug& d) { return pos.x == d.x && pos.y == d.y; });
+        [&pos](const Debug& d) { return pos.x == d.x && pos.y == d.y; }));
       return;
     }
   historique_debugs.push_back(Debug{pos.x, pos.y, 0, caillou, true});
