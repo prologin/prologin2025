@@ -35,9 +35,9 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud>& polygon) {
         }
 
         if ((ay > py) && (by <= py)) {
-            double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
+            double intersectionX = static_cast<double>(ax) + (static_cast<double>(py) - static_cast<double>(ay)) * (static_cast<double>(bx) - static_cast<double>(ax)) / (static_cast<double>(by) - static_cast<double>(ay));
 
-            if (intersectionX >= px) {
+            if (intersectionX >= static_cast<double>(px)) {
                 crossings++;
             }
         }
@@ -73,9 +73,9 @@ bool is_noeud_in_polygon(const Noeud& p, const std::vector<Noeud*>& polygon)
         }
 
         if ((ay > py) && (by <= py)) {
-            double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
+            double intersectionX = static_cast<double>(ax) + (static_cast<double>(py) - static_cast<double>(ay)) * (static_cast<double>(bx) - static_cast<double>(ax)) / (static_cast<double>(by) - static_cast<double>(ay));
 
-            if (intersectionX >= px)
+            if (intersectionX >= static_cast<double>(px))
             {
                 crossings++;
             }
@@ -106,9 +106,9 @@ bool is_noeud_in_polygon(double px, double py, const std::vector<Noeud*>& polygo
         }
 
         if ((ay > py) && (by <= py)) {
-            double intersectionX = ax + (py - ay) * (bx - ax) / (by - ay);
+            double intersectionX = static_cast<double>(ax) + (static_cast<double>(py) - static_cast<double>(ay)) * (static_cast<double>(bx) - static_cast<double>(ax)) / (static_cast<double>(by) - static_cast<double>(ay));
 
-            if (intersectionX >= px)
+            if (intersectionX >= static_cast<double>(px))
             {
                 crossings++;
             }
