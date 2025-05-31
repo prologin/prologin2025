@@ -192,7 +192,7 @@ export class NodeMap {
           }
         }
       }
-      if (edges[currentNode.getId()] === null) {
+      if (edges[currentNode.getId()] == null) {
         currentNode = this.mapData.nodes[imax];
       }
 
