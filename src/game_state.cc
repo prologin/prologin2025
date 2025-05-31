@@ -261,11 +261,12 @@ bool GameState::est_termine()
 void GameState::tour_suivant()
 {
   DEBUG("GameState::tour_suivant()");
-  if (arete_prise == -1)
+  if (arete_prise == -1 && last_saut[get_joueur_actuel()] != tour)
     {
       INFO("GameState::tour_suivant(): Saut du joueur %d", get_joueur_actuel());
       historique_actions.push_back({get_joueur_actuel(), -1});
       sauts[get_joueur_actuel()]++;
+      last_saut[get_joueur_actuel()] = tour;
     }
   if (JOUEUR_1 == joueur_actuel)
     {

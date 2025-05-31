@@ -36,6 +36,7 @@ class GameState final : public rules::GameState {
     std::vector<action_hist> historique_actions;
     std::vector<int> scores = {0, 0};
     std::array<int, 2> sauts = {0, 0};
+    std::array<int, 2> last_saut = {-1, -1};
     int tour_finished = -1;
 
     GameState(const rules::Players& players);

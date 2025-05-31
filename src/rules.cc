@@ -108,7 +108,11 @@ void Rules::player_turn() {
     else
     {
         INFO("player_turn: Saut of player %d", api_->game_state().get_joueur_actuel());
-        api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
+        if (api_->game_state().last_saut[api_->game_state().get_joueur_actuel()] != api_->game_state().tour)
+        {
+            api_->game_state().sauts[api_->game_state().get_joueur_actuel()]++;
+            api_->game_state().last_saut[api_->game_state().get_joueur_actuel()] = api_->game_state().tour;
+        }
     }
 }
 
