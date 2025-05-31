@@ -121,8 +121,8 @@ export class Visualizer {
         this.container.scale.x *= 0.9;
         this.container.scale.y *= 0.9;
       }
-      this.container.scale.x = Math.max(0.4, Math.min(this.container.scale.x, 1.5));
-      this.container.scale.y = Math.max(0.4, Math.min(this.container.scale.y, 1.5));
+      this.container.scale.x = Math.max(0.2, Math.min(this.container.scale.x, 1.5));
+      this.container.scale.y = Math.max(0.2, Math.min(this.container.scale.y, 1.5));
 
       // call DragMove to avoid scrolling out of bound
       this.onDragMove.call(this, event);
