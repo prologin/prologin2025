@@ -60,7 +60,7 @@ Ce fichier doit être rempli comme suit :
 
 ```yaml
 rules: /run/prologin2025/lib/libprologin2025.so
-verbose: 3
+verbose: 2
 map: ./path/to/map.json
 clients:
     - ./champion.so
