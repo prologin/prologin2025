@@ -149,43 +149,52 @@ export class NodeMap {
       }
     }
     const meshes = new Container();
-    let path = new GraphicsPath();
     let currentNode = this.mapData.nodes[imax];
-    let meet: Array<number> = [];
+    const stack = [];
+    const meet: Array<number> = [];
     while (Object.keys(edges).length !== 0) {
+      while (!meet.includes(currentNode.getId())) {
+        meet.push(currentNode.getId());
+        const ed = edges[currentNode.getId()].splice(0, 1)[0];
+        stack.push(ed);
+        currentNode = ed.getFin().getId() === currentNode.getId() ? ed.getDebut() : ed.getFin();
+        edges[currentNode.getId()].splice(edges[currentNode.getId()].indexOf(ed), 1);
+      }
+
+      let path = new GraphicsPath();
+
       let pos = currentNode.getPosition().subtract(min);
 
       const x = pos.x * this.spacing + this.spacing / 2;
       const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
 
       path = path.moveTo(x, y);
-
-      while (!meet.includes(currentNode.getId())) {
-        meet.push(currentNode.getId());
-        const ed = edges[currentNode.getId()].splice(0, 1)[0];
+      const meet2: Array<number>  = [];
+      while (stack.length !== 0 && !meet2.includes(currentNode.getId())) {
+        meet.splice(meet.indexOf(currentNode.getId()), 1);
+        meet2.push(currentNode.getId());
+        const ed = stack.pop()!;
         currentNode = ed.getFin().getId() === currentNode.getId() ? ed.getDebut() : ed.getFin();
         pos = currentNode.getPosition().subtract(min);
 
         const x = pos.x * this.spacing + this.spacing / 2;
         const y = (height - pos.y) * this.spacing + this.spacing / 2 + Visualizer.nodeSpriteSize / 4;
-
-
         path = path.lineTo(x, y);
-        edges[currentNode.getId()].splice(edges[currentNode.getId()].indexOf(ed), 1);
       }
 
       imax = -1;
-      for (var edg in edges) {
-        if (edges[edg].length === 0) {
-          delete edges[edg];
+      for (var index in edges) {
+        if (edges[index].length === 0) {
+          delete edges[index];
         } else {
-          if (imax < 0 || edges[imax].length < edges[edg].length) {
-            imax = parseInt(edg);
+          if (imax < 0 || edges[imax].length < edges[index].length) {
+            imax = parseInt(index);
           }
         }
       }
-      currentNode = this.mapData.nodes[imax];
-      meet = [];
+      if (edges[currentNode.getId()] === null) {
+        currentNode = this.mapData.nodes[imax];
+      }
 
       const tex = Assets.get("iceberg_multiple_center") as Texture;
 
