@@ -57,7 +57,7 @@ void ActionCapturerArete::apply_on(GameState* st) const {
     // Vérifie s'il y a besoin de faire une contraction
     bool contraction_possible = check_possible_contraction(id_, st->carte);
 
-    st->historique_actions.push_back({player_id_, id_});
+    st->historique_actions.push_back({player_id_ + 1, id_});
 
     // Si y'a pas de contraction à faire, on sort
     if (!contraction_possible) {
