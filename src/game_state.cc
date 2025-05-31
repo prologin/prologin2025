@@ -288,6 +288,9 @@ void GameState::debute_tour(int joueur)
   historique_debugs.clear();
   if (arete_prise == -1)
     {
+      if (tour > 0) {
+        historique_actions.push_back({1 - joueur, -1});
+      }
       couleurs_a_jouer = {-1, -1};
     }
   arete_prise = -1;
