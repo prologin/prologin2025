@@ -11,6 +11,11 @@ with a tournament where each AIs compete against each other.
 
 The pdf subject can be found [here](./subject/subject.pdf).
 
+## License
+
+Free use of this software is granted under the terms of the GNU General Public
+License version 3+ (GPLv3+). For details see the [LICENSE](LICENSE) file.
+
 ## How to build using Nix
 
 Install [Nix](https://nixos.org/download/) on your computer and
