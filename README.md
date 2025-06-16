@@ -9,7 +9,7 @@ This is the final game (2025 edition) of the French national computing contest
 hours for this specific game. The final ranking will be determined at the end
 with a tournament where each AIs compete against each other.
 
-The pdf subject can be found [here](docs/sujet.pdf).
+The pdf subject can be found [here](subject/subject.pdf).
 
 ## How to build using Nix
 
