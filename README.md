@@ -1,6 +1,15 @@
-# Prologin 2025
+# Prologin 2025 - Barbotage Glacé
 
-This repository holds the game for the Prologin 2025 final event.
+<div align="center">
+<img src="./www/static/img/Prologin2025.png" alt="logo prologin 2025" height="380">
+</div>
+
+This is the final game (2025 edition) of the French national computing contest
+[Prologin](https://prologin.org/). Candidates are asked to create an AI in 36
+hours for this specific game. The final ranking will be determined at the end
+with a tournament where each AIs compete against each other.
+
+The pdf subject can be found [here](docs/sujet.pdf).
 
 ## How to build using Nix
 
